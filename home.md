@@ -1,3 +1,7 @@
+Welcome to the DlgSystem wiki!
+
+1. [Introduction](introduction)
+
 
 |  |  |
 |------:|------:|
