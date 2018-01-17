@@ -1,6 +1,9 @@
 Welcome to the DlgSystem wiki!
 
 1. [Introduction](introduction)
+2. [Creating Dialogues](creating-dialogues)
+3. [Integration and usage](integration-and-usage)
+4. [Helper tools](helper-tools)
 
 
 |  |  |
