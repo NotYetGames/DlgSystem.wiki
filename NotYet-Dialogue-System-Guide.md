@@ -1,0 +1,213 @@
+[[_TOC_]]
+
+# 1. Introduction
+
+The plugin contains a dialogue backend system with proper editor support for unreal engine. We tried to make it as general as possible, but the main design decisions were made based on the needs of our own game. The source code is public though - even if your needs are different you may find it a good starting point.
+
+This document is describing both the integration and the usage of the system, however it expects some general knowledge about the engine from you.
+
+Using the plugin you will create **Dialogue Assets** in the content browser - they contain the static data with some logical expressions (they are similar to behaviour trees, but not that complex). In those you will reference **Dialogue Participants** - they are objects implementing the proper interface functions.
+
+In order to start a dialogue runtime you will need to provide an array of Dialogue Participants matching the ones referenced inside the dialogue. If the dialogue is started successfully you will get a **Dialogue Context** which can be used to control the dialogue and get information from its current state.
+
+The **Dialogue Memory** will contain the visited nodes for each dialogue - this can be used for some of the conditions.
+
+Both UI and serialization are outside of the scope of this plugin - we found them way too game specific to be included.
+
+# 2. Creating Dialogues
+
+## Getting started
+
+You can create a Dialogue Asset in content browser using **Right Click -> Dialogue System -> Dialogue**. Doing this will also create a text file in the same folder by default - it contains exactly the same data as the .uasset. You can change the format of the text file or disable it completely in the dialogue editor settings (**Edit -> Editor Preferences -> Content Editors -> Dialogue Editor**).
+
+Create and open a Dialogue to open the graph editor.
+
+The dialogue graph consists of different nodes and the edges between them. Some node contains text or texts, others are only there to construct more complicated logical behaviour. The edges can represent player choices or in some case they are simply there to modify the flow of the dialogue.
+
+Just like in behaviour tree, the **children** of a node are **sorted** based on the **horizontal location** of their visual representation: the one in the left is the first, and the one in the right is the last.
+
+Each node has a number in the top right corner: that is the index of the node.
+
+![image_0](/uploads/49d3bac0fad678186b6063de74d8f620/image_0.png)
+
+## Node types
+
+### Start Node
+
+![Capture](/uploads/547eff458faccfe34a45339e7187cf24/Capture.PNG)
+
+Defines the entry point of the Dialogue - its children are evaluated at the beginning of the dialogue and the first successful child defines the first line of the dialogue. It does not contain any text, does not have any conditions, does not fire any event, and it is the only node without a node owner.
+The start node is already placed and can not be removed.
+
+
+### Speech Node
+
+![Capture1](/uploads/3d8a88e87f1fce8bd6be20103776f8d2/Capture1.PNG)
+
+A standard dialogue line - it has an **owner** (speaker) and a **text**. Optionally it can also contain a Sound Wave or a Dialogue Wave - you can select which to use (or hide both) globally in the dialogue editor settings (**Editor Preferences -> Content Editors -> Dialogue Editor**) 
+The node has a bool property **IsVirtualParent**. If it is set the Node will list the children of its first satisfied child as its own - it is useful when you want to give the user the same player choices after different NPC lines. Virtual Parent dialogue speech nodes are displayed with gray background.
+
+### Speech Sequence Node
+
+![Capture2](/uploads/90092c2306d5bcb85a1c5438e28c5325/Capture2.PNG)
+
+The purpose of this node is to make the graph more organized - a single speech sequence node contains the data of multiple speech nodes and can be used instead of those in linear cases.
+You can extract a speech sequence node to a series of speech nodes via **Right Click** on the node and choosing **Convert to speech nodes** in the context menu.
+You can also convert more speech nodes into a sequence node, but only if they are connected with each other without any branches. Simply select them, **right click on empty space** in the grid and select **Convert…** from the context menu. 
+
+### Selector
+
+![Capture3](/uploads/684e8e38429092a23aefc41642321ef4/Capture3.PNG)
+
+This node type does not contain any text to display and the dialogue is not supposed to stop reaching these. When the node is entered its children are evaluated and one of them is selected immediately.
+Depending on the Selector Type the selected node is either the first satisfied child or a randomly picked one.
+
+### End Node
+
+![Capture4](/uploads/a72ea56ac6fea6fa5db738ac131613c2/Capture4.PNG)
+
+The dialogue is terminated when the execution flow reaches an end node. This node type does not have any text attached, but it can have conditions and it can trigger events.
+
+## Edges
+
+Each edge can contain conditions and a text. The ones coming from a Selector node are evaluated and stepped over automatically. In other cases the game can get the data from the actual outgoing edges from the current node to provide them as choices to the player.
+
+Edges that are part of the shortest way from start node to the target node are called Primary Edges, the rest are called Secondary edges. This categorization is purely for visual clarity: they can be displayed with different colors and each category can be hidden.
+
+## Building the graph
+
+Base operations:
+
+**Add node**: right click in the grid and select the desired node type under Dialogue Node category in the context menu.
+
+**Add edge**: press and hold left mouse button on the (black) border area of the source node, then drag the mouse to the border of the target node.
+
+**Retarget edge**: hold Ctrl and drag the edge via left mouse button to change its target node.
+
+The graph editor also supports **undo/redo** and **copy/paste**.
+
+To edit a graph or an edge simply select it via left click, then you can use the details panel to change its properties.
+
+## Conditions
+
+Edges and nodes can contain enter conditions - a node is only reachable from an edge if the conditions belonging to the edge and to the node are all satisfied.
+
+You can add a condition in the details panel of the edge or node:
+
+![image_1](/uploads/cd4a8de7c99413d1f3c888e2b480c3b3/image_1.png)
+
+If a node or edge has a condition an icon is displayed in the graph:
+
+
+![image_2](/uploads/c9a97304165213515da37d3aaf9daa8f/image_2.png)![image_3](/uploads/1fde3a256408bfb6f42d9dd83ea46f9b/image_3.png)
+
+The conditions are stored in arrays and the content of those arrays are evaluated together. The **Strength** of a condition can be **strong** or **weak**.
+A condition array is satisfied if it only contains satisfied strong conditions, and it has at least one satisfied weak condition, or none at all. In other words the condition array fails (and the node cannot be entered) if there are any failed strong conditions or all the weak conditions are failed ones (or both).
+
+The **Condition Type** defines the behaviour of the condition
+
+![image_4](/uploads/8f3bc44ae9ce0c60fcfa92644d6ebe64/image_4.png)
+
+Some condition asks for a **variable** from the owner participant and performs a logical operation on it. The supported variable types are Integer, Float, Boolean and Name. (Managing these variables are outside of the scope of the plugin, it simply uses an interface to request those values from the participants).
+
+The **Check named condition** expects the participant to execute a more complicated logical expression identified by the Condition Name.
+
+![dlgcondition](/uploads/77c9caa4287271112d6208269f620562/dlgcondition.PNG)
+
+The **Was node already visited** condition checks if the node with the given index was already visited or not.
+
+If the **Long Term Memory** is checked the previous dialogues using the same Dialogue Asset are taken into account as well, otherwise the check is limited to the actual dialogue context.
+
+## Events
+
+![dlgevent](/uploads/4eb283352c83417eec0d3b842b22c47c/dlgevent.PNG)
+
+Nodes can have enter events - these are executed each time the node is reached in the active dialogue context. Nodes with events are also marked with an icon (see image).
+
+![image_5](/uploads/184887f50aa3e850a4781017e6bb1ef7/image_5.png)
+
+Similarly to Conditions, events can either modify (or set) the value of a supported variable type, or it can simply execute a named event the participant have to handle.
+
+# 3. Integration and usage
+
+## Participants
+
+To start a dialogue some of your objects (e.g. your player character class/blueprint) need to implement the DlgDialogueParticipant interface. It supports both C++ and blueprint. if you are working with C++ check DlgDialogueParticipant.h. In Blueprint you will get the functions you have to implement if you added the interface to the class using the Class Settings.
+
+![image_6](/uploads/1dd816eae8cd88de60c8858460b0df18/image_6.png)
+
+
+The only function you have to implement in all case is the GetParticipantName - this should return a Name variable which has to be unique inside any Dialogue Asset - the participant is identified with this inside the Dialogue Editor.
+
+The other functions are optional. The variable getters and the CheckCondition function are used by the conditions, the variable modifiers and the OnDialogueEvent function are used by the events. The rest (GetParticipantDisplayName, GetParticipantIcon, etc.) can be used to get those extra informations from the active participant from the dialogue context.
+
+## Dialogue Control
+
+To start a dialogue call the UDlgManager::**StartDialogue** static function. You will need to provide a dialogue asset and an array of objects (implementing the participant interface).
+
+It returns with the DialogueContext which can be used to control the ongoing dialogue.
+
+![image_7](/uploads/de6214fb0817c37d2df0780bbeb5131e/image_7.png)
+
+After the dialogue is started it is already executed to the point where the first player choice is required - selecting the only available option is also considered to be a choice in this case. 
+
+You can get the active node data and the currently available options from the context using the following DlgContext functions: GetOptionNum, GetOptionText, GetActiveNodeText, GetActiveParticipant.
+
+If it is possible that the result of the conditions can change during the dialogue after a node became available but before the user picked an option the active options can be refreshed via the ReevaluateChildren function.
+
+Once the player selected an option you can call ChooseChild() with the selected option index to proceed the dialogue. If the function returns with false the dialogue is ended and the context must be dropped.
+
+## Dialogue Memory
+
+If you use the long term memory of the dialogue system (for conditions checking if a certain dialogue node was visited or not during the whole game) you will have to serialize the dialogue history.
+
+When saving your game simply call UDlgManager::GetDlgHistory, and save the returned data structure. On load you can use the loaded value via UDlgManager::SetDlgHistory.
+
+![image_8](/uploads/aa3a6e0bd910339a784f42730bb7963e/image_8.png)
+
+When a new game is started (e.g. with a different player profile) you should also clear the dialogue memory via calling the setter function with an empty map, otherwise the system may use the previously used one.
+
+# 4. Helper tools
+
+## Blueprint Nodes
+
+![image_9](/uploads/16c762884bea31ccebfcc5139d1a7c89/image_9.png)
+
+The plugin contains some custom blueprint nodes to help out with the implementation of the condition and event related functions.
+
+They copy the behaviour of the Switch and Select nodes, but they get the participant name of the owner blueprint using the IDlgParticipant interface and gather all the associated values from all dialogues.
+
+![image_10](/uploads/73d961d07a1b5759cf84038151758731/image_10.png)
+
+![image_11](/uploads/f0a83724e970869a1f8bf6964a321d1a/image_11.png)
+
+![image_12](/uploads/874b7a41ee8d2744fe31955c7611023d/image_12.png)
+
+## Dialogue Browser
+
+![dlgbrowser](/uploads/77f3670fccc04118090ef9645ce73928/dlgbrowser.PNG)
+
+Click on **Window -> Dialogue Browser** to open it. The purpose of this window is to gather and visualize dialogue related data. 
+
+You can see all your dialogue participants here, check on the dialogues they are referenced in and see the list of associated events and variables.
+
+The events/variables/conditions are also organized by dialogues, and the containing nodes or edges are also listed. Clicking on those will open the dialogue with the associated node/edge being selected.
+
+## Search Window
+
+You can use the search window to search in the dialogue texts.
+
+If you want to search inside a single dialogue open the search window via pressing **ctrl+f** in the dialogue editor.
+
+If you want to search globally use the ones under **Window -> Find in dialogues**.
+
+![image_13](/uploads/1463e8fc0f2763bfa81cbe4891aaf80a/image_13.png)
+
+## Dialogue Editor Settings
+
+You can open the dialogue editor settings via **Edit -> Editor Preferences -> Content Editors -> Dialogue Editor.** Here you can change the layout and the behaviour of the dialogue system.
+
+![image_14](/uploads/defc0c8e790b78f9c1524bf24909728c/image_14.png)
+
+
+
