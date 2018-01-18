@@ -271,7 +271,7 @@ protected:
 
     void ADlgExamplePlayerController::StartDialogue(class UDlgDialogue* Dialogue, UObject* OtherParticipant)
     {
-	    ActiveContext = UDlgManager::StartDialogue2(Dialogue, this, OtherParticipant);
+	    ActiveContext = UDlgManager::StartDialogue2(Dialogue, GetPawn(), OtherParticipant);
     }
 
     void ADlgExamplePlayerController::SelectDialogueOption(int32 Index)
