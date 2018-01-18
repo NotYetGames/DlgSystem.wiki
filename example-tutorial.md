@@ -235,9 +235,8 @@
 13. Time to make Mr. Cube change his color. Save the Dialogue and go to the MrCube Blueprint. Open the OnDialogueEvent function. Place the `Switch on Relevant Dialogue Event` node - it lists the event names associated with Mr. Cube and works as a normal switch node.
 ![Cube13](/uploads/c7b9c68761505afd390da2f113af9f9b/Cube13.PNG)
 
-14. Call the SetVectorParameterValueOnMaterial function based on the input event.
-![Cube14](/uploads/8dbf555bc59e55b70d383263ad8a28d5/Cube14.PNG)
-
+14. Call the SetVectorParameterValueOnMaterial function based on the input event to change the `Color` parameter.
+![Cube14](/uploads/1278ffb034e8166c4a9b79f306aaa1b8/Cube14.PNG)
 
 
 ## Dialogue Control in C++
