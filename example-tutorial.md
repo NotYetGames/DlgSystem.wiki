@@ -1,3 +1,4 @@
+[[_TOC_]]
 
 ## Getting started
 1. Create new project using the Top-Down C++ template with the name DlgExample
