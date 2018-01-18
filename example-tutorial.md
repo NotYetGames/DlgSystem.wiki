@@ -301,3 +301,24 @@ protected:
 ![trigger0](/uploads/0e59a2f64fba6183bd33ce8e8314d8dc/trigger0.png)
 
 ## UI
+If you used blueprint only your PlayerCharacter and PlayerController have a different name then the ones used in the images of this section. Other than that everything should work fine - just use your own blueprints for those.
+
+1. Create a new `User Widget` with the name `DlgWidget` and construct the setup based on the image. All the variable is anchored to the bottom left and all the texts are marked to be variables.
+![ui0](/uploads/d480ce9a3bf3fd07dd1a13198edb803a/ui0.png)
+
+2. Add the button pressed events.
+![ui1](/uploads/d8d65be8fe8ab2cb9f1e05f65b00426a/ui1.png)
+
+3. Create the UpdateOption function.
+![ui2](/uploads/38cc4b1c8d4095fd33199947387b8bce/ui2.png)
+
+4. Show/Hide and setup everything from tick:
+![ui3](/uploads/0c6c28c16d66e42772a98f1abaf444eb/ui3.png)
+![ui5](/uploads/5c3ce9f9e0fe7a8f3821c4ce2c8a2abc/ui5.png)
+
+5. Create the widget and add to the viewport in the BeginPlay of the PlayerCharacter blueprint. If you worked with blueprint only your BeginPlay already contain some code. Adding the nodes from the image to the beginning of your Event BeginPlay works fine.
+![ui6](/uploads/2b786a5ea52729512fb653c7b2c3cd8c/ui6.png)
+
+Set the return value of the GetDlgParticipantIcon functions in both the character and the MrCube blueprint.
+
+Place MrCube to the level. If you start the game and go near him the dialogue should start. You can ask him to change his color four times before he gets annoyed. (Leaving him and returning again triggers the dialogue again).
