@@ -246,7 +246,7 @@
 ```C
 protected:
         UPROPERTY(BlueprintReadOnly)
-        class UDlgContext* ActiveContext;
+        class UDlgContext* ActiveContext = nullptr;
 ```
 
 2. Add the following public functions:
@@ -276,7 +276,7 @@ protected:
 
     void ADlgExamplePlayerController::SelectDialogueOption(int32 Index)
     {
-	    if (Index < 0 || Index >= ActiveContext->GetOptionNum())
+	    if (ActiveContext == nullptr || Index < 0 || Index >= ActiveContext->GetOptionNum())
 		return;
 
 	    if (!ActiveContext->ChooseChild(Index))
