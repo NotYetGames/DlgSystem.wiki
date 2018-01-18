@@ -193,8 +193,51 @@
 ![CharBP10](/uploads/e4b496b0202b03bdbe15ec7441bb8ede/CharBP10.PNG)
 
 
-## Setting up an NPC using Blueprint
+## Setting up an NPC and a Dialogue
 
-## Creating a Dialogue between the player and the NPC
+1. Create a new `Blueprint` based on `Actor` with the name `MrCube`. Open the blueprint, add a `Cube` component and set it as root component. Go the the Class Settings to add the `DlgDialogueParticipant` interface to the implemented interfaces list.
+![Cube0](/uploads/57577a4fe73a42aaf750ac4bb704695d/Cube0.PNG)
+
+2. Open the `GetParticipantName` function and create a `DlgName` variable. Set the value to `MrCube`.
+![Cube1](/uploads/118fbe94689e4ee838d247b446dae59d/Cube1.PNG)
+
+3. Switch to the content browser. Create a `Dialogue` asset with the name `DlgMrCube`
+![Cube2](/uploads/22da155e5f62068382efe5c8efbfffea/Cube2.PNG)
+
+4. Open the dialogue. Drag an edge from the border of the start node and place a `Speech node`.
+![Cube3](/uploads/4744e6eec1f870795337ff3b400fb32a/Cube3.PNG)
+
+5. With the newly added node selected set the `Participant Name` to `MrCube`, and the Text to "I am Mr. Cube! What can I do for you?" in the `details panel`.
+![Cube4](/uploads/a675eea0a10c48357970a545c7490123/Cube4.PNG)
+![Cube5](/uploads/e5d32821e9af669940db71c57f3d78af/Cube5.PNG)
+
+6. Add a new node speech child to the `Start node` on the left. Set the owner and the text based on the image. Select the first node you added and add an enter condition. Set the `Condition Type` to `Was node already visited`. The node index has to match the white number on the top right corner of the selected node. Make sure that the `Is Node Visited?` checkbox is unchecked. This setup will make sure that MrCube will say his name only the first time the player talks to him. (Observe the fact that the node has an icon on its top right corner - that means that it has an event).
+![Cube6](/uploads/99dfbdf4c9417381f67812bc94a4e870/Cube6.PNG)
+
+7. Check the `Is Virtual Parent` checkbox for both Speech nodes. Checking it makes the nodes gray. Add a new `Speech node` and make it the child of both gray Speech nodes. This way both node will list the same edges as player choices - the ones going out from the last node you added. That node will never be reached and no need to add text to it.
+![Cube7](/uploads/2d2baf236d98623c8a99efb544e1fe2f/Cube7.PNG)
+
+8. Add an `End node` as the child of the `Speech node`, and set the text of the edge to `Leave`
+![Cube8](/uploads/d58f2463a80368a144f4a6c96969e057/Cube8.PNG)
+
+9. Setup a new `Speech node` and edge based on the image. The `ParticipantName` of the node should be `MyCharacterName`.
+![Cube9](/uploads/4139af4533f44240030ce77c89c9e89a/Cube9.PNG)
+
+10. Add the `Selector node` (the aqua one in the image), the two Speech nodes and the End node and place the edges based on the image. Select the edge with the icon in it and add the condition. This will check the `ColorChangeRequest` variable (you will have to type it the first time you use it) of the player character. If it is less than or equal to 3 Mr. Cube will be happy to change his color. This selector node automatically select the first child with satisfied conditions - so each time the player asks Mr. Cube to change its color it will either say the text of Node 6 or Node 7 depending on the variable value. The value will be modified by the dialogue in step 12.
+![Cube10](/uploads/3e13f70d269c297f9fc06a7ea264af3e/Cube10.PNG)
+
+11. Add the three End nodes. Set the edge texts to `Red`, `Green` and `Blue` from left to right. Add an enter event to the three end nodes. The Participant Name and the Event Type should be the same. Set the `Event Name` to `ColorToRed`, `ColorToGreen`, `ColorToBlue` from left to right.
+![Cube11](/uploads/b4bcf10083752aa8ec25f70d0a7acfcb/Cube11.PNG)
+
+12. Select the Speech node where Mr. Cube asks for the color. Add an enter event and fill it based on the image. Make sure that the `Delta` checkbox is checked - this will increase the `ColorChangeRequest` variable each time the dialogue enters this node. Remember that if the player does not have an integer variable yet it is default initialized to 0 - you do not have to do anything else about this value.
+![Cube12](/uploads/1da2e0d95f876ff7dac275b0554a67d3/Cube12.PNG)
+
+13. Time to make Mr. Cube change his color. Save the Dialogue and go to the MrCube Blueprint. Open the OnDialogueEvent function. Place the `Switch on Relevant Dialogue Event` node - it lists the event names associated with Mr. Cube and works as a normal switch node.
+![Cube13](/uploads/c7b9c68761505afd390da2f113af9f9b/Cube13.PNG)
+
+14. Call the SetVectorParameterValueOnMaterial function based on the input event.
+![Cube14](/uploads/8dbf555bc59e55b70d383263ad8a28d5/Cube14.PNG)
+
+
 
 ## UI and Dialogue control
