@@ -287,8 +287,8 @@ protected:
 1. Open the `TopDownController` Blueprint and add a `DlgContext` variable. Make it public.
 ![tc0](/uploads/c98ab9bb26f09bd8da3c794cb0e875a6/tc0.png)
 
-2. Add the `StartDialogue` function. Input parameters are a `Dialogue` and an `Object`.
-![tc1](/uploads/73b2baf7c125c67f495e313c172d2518/tc1.png)
+2. Add the `StartDialogue` function. Input parameters are a `Dialogue` and an `Object`. Use the return value to set the ActiveContext variable.
+![tc1](/uploads/0de3c09d2364a95cf4444e9287605464/tc1.png)
 
 3. Add the `SelectDialogueOption`function.
 ![tc2](/uploads/8a75d083788198b6cf6019855c79c70d/tc2.png)
