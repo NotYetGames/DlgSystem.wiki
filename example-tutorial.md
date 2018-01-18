@@ -240,4 +240,49 @@
 
 
 
-## UI and Dialogue control
+## Dialogue Control in C++
+
+1. Open `DlgExamplePlayerController.h` and add the following property at the end of the class:
+```C
+protected:
+        UPROPERTY(BlueprintReadOnly)
+        class UDlgContext* ActiveContext;
+```
+
+2. Add the following public functions:
+
+    Header:
+
+    ```C
+    UFUNCTION(BlueprintCallable, Category = DlgSystem)
+    void StartDialogue(class UDlgDialogue* Dialogue, UObject* OtherParticipant);
+
+    UFUNCTION(BlueprintCallable, Category = DlgSystem)
+    void SelectDialogueOption(int32 Index);
+    ```
+
+    Cpp:
+
+    ```C
+    #include "DlgContext.h"
+    #include "DlgManager.h"
+
+    // ...
+
+    void ADlgExamplePlayerController::StartDialogue(class UDlgDialogue* Dialogue, UObject* OtherParticipant)
+    {
+	    ActiveContext = UDlgManager::StartDialogue2(Dialogue, this, OtherParticipant);
+    }
+
+    void ADlgExamplePlayerController::SelectDialogueOption(int32 Index)
+    {
+	    if (Index < 0 || Index >= ActiveContext->GetOptionNum())
+		return;
+
+	    if (!ActiveContext->ChooseChild(Index))
+		ActiveContext = nullptr;
+    }
+    ```
+
+## Dialogue Control in Blueprint
+## UI
