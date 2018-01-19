@@ -4,9 +4,9 @@
 
 The plugin contains a dialogue backend system with proper editor support for unreal engine. We tried to make it as general as possible, but the main design decisions were made based on the needs of our own game. The source code is public though - even if your needs are different you may find it a good starting point.
 
-This document is describing both the integration and the usage of the system, however it expects some general knowledge about the engine from you.
+This document describes both the integration and the usage of the system, however it expects some general knowledge about the engine from the reader.
 
-Using the plugin you will create **Dialogue Assets** in the content browser - they contain the static data with some logical expressions (they are similar to behaviour trees, but not that complex). In those you will reference **Dialogue Participants** - they are objects implementing the proper interface functions.
+Using the plugin you will create **Dialogue Assets** in the content browser - they contain the static data with some logical expressions (they are similar to behavior trees, but not that complex). In those you will reference **Dialogue Participants** - they are objects implementing the proper interface functions.
 
 In order to start a dialogue runtime you will need to provide an array of Dialogue Participants matching the ones referenced inside the dialogue. If the dialogue is started successfully you will get a **Dialogue Context** which can be used to control the dialogue and get information from its current state.
 
@@ -22,9 +22,9 @@ You can create a Dialogue Asset in content browser using **Right Click -> Dialog
 
 Create and open a Dialogue to open the graph editor.
 
-The dialogue graph consists of different nodes and the edges between them. Some node contains text or texts, others are only there to construct more complicated logical behaviour. The edges can represent player choices or in some case they are simply there to modify the flow of the dialogue.
+The dialogue graph is constructed from different nodes and the edges between them. Some node contains text or texts, others are only there to build up more complicated logical behavior. The edges can represent player choices or in some case they are simply there to modify the flow of the dialogue.
 
-Just like in behaviour tree, the **children** of a node are **sorted** based on the **horizontal location** of their visual representation: the one in the left is the first, and the one in the right is the last.
+Just like in behavior tree, the **children** of a node are **sorted** based on the **horizontal location** of their visual representation: the one in the left is the first, and the one in the right is the last.
 
 Each node has a number in the top right corner: that is the index of the node.
 
