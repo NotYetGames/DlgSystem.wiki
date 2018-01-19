@@ -132,7 +132,8 @@ Similarly to Conditions, events can either modify (or set) the value of a suppor
 
 ## Participants
 
-To start a dialogue some of your objects (e.g. your player character class/blueprint) need to implement the DlgDialogueParticipant interface. It supports both C++ and blueprint. if you are working with C++ check DlgDialogueParticipant.h. In Blueprint you will get the functions you have to implement if you added the interface to the class using the Class Settings.
+To start a dialogue some of your objects (e.g. your player character class/blueprint) need to implement the DlgDialogueParticipant interface. It supports both C++ and blueprint. If you 
+work with C++ check DlgDialogueParticipant.h. In Blueprint you will get the functions you have to implement if you added the interface to the class using the Class Settings.
 
 ![image_6](/uploads/1dd816eae8cd88de60c8858460b0df18/image_6.png)
 
