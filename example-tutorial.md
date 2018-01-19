@@ -9,6 +9,9 @@ Some parts of the tutorial have a) and b) variations: follow a) if you are okay 
 
 You can find the C++ version of the final project in its repository [here](https://gitlab.com/NotYetGames/DlgSystemExample). The Blueprint version can be downloaded here (TODO).
 
+The tutorial starts from the Top-Down template project. At the end the player character will be able to talk to our NPC Mr. Cube and ask him to change his color. Mr. Cube will be happy to do that at the first few times, then he gets annoyed and won't change his color anymore.
+
+
 ## 2: Getting started
 
 1. Create new project using the Top-Down C++ template with the name DlgExample.
@@ -29,7 +32,7 @@ You can find the C++ version of the final project in its repository [here](https
     }
     ```
 
-2. Add a new header to the project with the name `DlgExampleDialogueData.h`. It will contain a struct with a few containers - those can store the variables associated with this character used for conditions in the dialogues.
+2. Add a new header to the project with the name `DlgExampleDialogueData.h`. It will contain a struct with a few containers - those can store the variables associated with a participant used for conditions in the dialogues.
 
     ```cpp
     #include "CoreMinimal.h"
