@@ -55,7 +55,7 @@ The purpose of this node is to make the graph more organized - a single speech s
 You can extract a speech sequence node to a series of speech nodes via **Right Click** on the node and choosing **Convert to speech nodes** in the context menu.
 You can also convert more speech nodes into a sequence node, but only if they are connected with each other without any branches. Simply select them, **right click on empty space** in the grid and select **Convert…** from the context menu. 
 
-### Selector
+### Selector Node
 
 ![Capture3](/uploads/684e8e38429092a23aefc41642321ef4/Capture3.PNG)
 
