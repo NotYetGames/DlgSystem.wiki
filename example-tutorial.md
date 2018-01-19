@@ -1,10 +1,21 @@
 [[_TOC_]]
 
-## Getting started
-1. Create new project using the Top-Down C++ template with the name DlgExample
-2. Install plugin from marketplace / Get the plugin source from our repository
+## 1: Introduction
 
-## Setting up the player character using C++
+The purpose of this tutorial is to teach you how to use the dialogue system and how to integrate it into your own project.
+`Disclaimer:` the result of this tutorial is not something you should consider a good starting point to build your own game on. I tried to keep everything as simple as possible (which lead to poor design choices).
+
+Some parts of the tutorial have a) and b) variations: follow a) if you are okay with C++ and follow b) if you are a Blueprint only person.
+
+You can find the C++ version of the final project in its repository [here](https://gitlab.com/NotYetGames/DlgSystemExample). The Blueprint version can be downloaded here (TODO).
+
+## 2: Getting started
+
+1. Create new project using the Top-Down C++ template with the name DlgExample.
+
+2. Install plugin from marketplace / Get the plugin source from our repository (TODO)
+
+## 3/a: Setting up the player character using C++
 
 1. Add the DlgSystem plugin as a dependency to the `DlgExample.Build.cs` file:
     ```cpp
@@ -168,7 +179,7 @@
     ```
 
 
-## Setting up the player character using Blueprint
+## 3/b: Setting up the player character using Blueprint
 
 1. Open the `TopDownCharacter` Blueprint. Add the `DlgDialogueParticipant` interface in the `Class Settings` panel.
 ![CharBP0](/uploads/3e060770d1e45f077e710eb020038697/CharBP0.PNG)
@@ -192,7 +203,7 @@
 ![CharBP10](/uploads/e4b496b0202b03bdbe15ec7441bb8ede/CharBP10.PNG)
 
 
-## Setting up an NPC and a Dialogue
+## 4: Setting up an NPC and a Dialogue
 
 1. Create a new `Blueprint` based on `Actor` with the name `MrCube`. Open the blueprint, add a `Cube` component and set it as root component. Go the the Class Settings to add the `DlgDialogueParticipant` interface to the implemented interfaces list.
 ![Cube0](/uploads/57577a4fe73a42aaf750ac4bb704695d/Cube0.PNG)
@@ -238,7 +249,7 @@
 ![Cube14](/uploads/1278ffb034e8166c4a9b79f306aaa1b8/Cube14.PNG)
 
 
-## Dialogue Control in C++
+## 5.a: Dialogue Control in C++
 
 1. Open `DlgExamplePlayerController.h` and add the following property at the end of the class:
 ```cpp
@@ -282,7 +293,7 @@ protected:
     }
     ```
 
-## Dialogue Control in Blueprint
+## 5/b: Dialogue Control in Blueprint
 1. Open the `TopDownController` Blueprint and add a `DlgContext` variable. Make it public.
 ![tc0](/uploads/c98ab9bb26f09bd8da3c794cb0e875a6/tc0.png)
 
@@ -293,13 +304,13 @@ protected:
 ![tc2](/uploads/8a75d083788198b6cf6019855c79c70d/tc2.png)
 
 
-## Starting the dialogue
+## 6: Starting the dialogue
 1. Open MrCube Blueprint and add a `DlgDialogue` variable. Set the default value to `DlgMrCube`.
 2. Add a `SphereCollision Component`, and a Component Begin Overlap event.
 3. Setup the event based on the image
 ![trigger0](/uploads/0e59a2f64fba6183bd33ce8e8314d8dc/trigger0.png)
 
-## UI
+## 7: UI
 If you used blueprint only your PlayerCharacter and PlayerController have a different name then the ones used in the images of this section. Other than that everything should work fine - just use your own blueprints for those.
 
 1. Create a new `User Widget` with the name `DlgWidget` and construct the setup based on the image. All the variable is anchored to the bottom left and all the texts are marked to be variables.
