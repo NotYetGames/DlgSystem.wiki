@@ -7,7 +7,7 @@
 ## Setting up the player character using C++
 
 1. Add the DlgSystem plugin as a dependency to the `DlgExample.Build.cs` file:
-    ```c
+    ```cpp
     public DlgExample(ReadOnlyTargetRules Target) : base(Target)
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
@@ -20,7 +20,7 @@
 
 2. Add a new header to the project with the name `DlgExampleDialogueData.h`. It will contain a struct with a few containers - those can store the variables associated with this character used for conditions in the dialogues.
 
-    ```c
+    ```cpp
     #include "CoreMinimal.h"
     #include "DlgExampleDialogueData.generated.h"
     
@@ -47,18 +47,18 @@
 
 
 3. Open the `DlgExampleCharacter.h` and add includes for the file we just created and for the header containing the `IDlgDialogueParticipant` interface:
-    ```c
+    ```cpp
     #include "DlgExampleDialogueData.h"
     #include "DlgDialogueParticipant.h"
     ```
 4. The character class has to implement the interface:
-    ```c
+    ```cpp
     class ADlgExampleCharacter : public ACharacter, public IDlgDialogueParticipant
     ```
 
 5. Still inside `ADlgExampleCharacter` create a variable with the struct we defined earlier and a few others. The `DlgParticipantName` is an obligatory variable - the dialogues will reference the character using this. `DlgParticipantDisplayName` and `DlgParticipantIcon` can be used in the UI.
 
-    ```C
+    ```cpp
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = DlgData, meta = (AllowPrivateAccess = "true"))
 	FDlgExampleDialogueData DlgData;
 
@@ -75,7 +75,7 @@
 6. Override the interface functions. Most of them just modifies the data inside the struct we created earlier. `OnDialogueEvent_Implementation` and `CheckCondition_Implementation` have no implementation here: it is highly recommended to define those in blueprint using the helper node which gathers the possible FName values from the dialogues.
 
     Header:
-    ```C
+    ```cpp
     /** Dialogue System interface */
 
 	FName GetParticipantName_Implementation() const override { return DlgParticipantName; }
@@ -97,8 +97,7 @@
     ```
     Cpp:
     
-    ```C
-
+    ```cpp
     bool ADlgExampleCharacter::ModifyIntValue_Implementation(const FName& ValueName, bool bDelta, int32 Value)
     {
     	if (!DlgData.Integers.Contains(ValueName))
@@ -242,7 +241,7 @@
 ## Dialogue Control in C++
 
 1. Open `DlgExamplePlayerController.h` and add the following property at the end of the class:
-```C
+```cpp
 protected:
         UPROPERTY(BlueprintReadOnly)
         class UDlgContext* ActiveContext = nullptr;
@@ -252,7 +251,7 @@ protected:
 
     Header:
 
-    ```C
+    ```cpp
     UFUNCTION(BlueprintCallable, Category = DlgSystem)
     void StartDialogue(class UDlgDialogue* Dialogue, UObject* OtherParticipant);
 
@@ -262,7 +261,7 @@ protected:
 
     Cpp:
 
-    ```C
+    ```cpp
     #include "DlgContext.h"
     #include "DlgManager.h"
 
