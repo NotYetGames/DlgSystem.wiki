@@ -162,9 +162,9 @@ Once the player selected an option you can call ChooseChild() with the selected 
 
 If you use the long term memory of the dialogue system (for conditions checking if a certain dialogue node was visited or not during the whole game) you will have to serialize the dialogue history.
 
-When saving your game simply call UDlgManager::GetDlgHistory, and save the returned data structure. On load you can use the loaded value via UDlgManager::SetDlgHistory.
+When saving your game simply call `UDlgManager::GetDialogueHistory`, and save the returned data structure. On load you can use the loaded value via `UDlgManager::SetDialogueHistory`.
 
-![image_8](/uploads/aa3a6e0bd910339a784f42730bb7963e/image_8.png)
+![DlgMemory](/uploads/309647d63fdba8179183477100c819f3/DlgMemory.png)
 
 When a new game is started (e.g. with a different player profile) you should also clear the dialogue memory via calling the setter function with an empty map, otherwise the system may use the previously used one.
 
