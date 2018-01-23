@@ -1,6 +1,6 @@
 [[_TOC_]]
 
-## 1: Introduction
+# 1. Introduction
 
 The purpose of this tutorial is to teach you how to use the dialogue system and how to integrate it into your own project.
 `Disclaimer:` the result of this tutorial is not something you should consider a good starting point to build your own game on. I tried to keep everything as simple as possible (which lead to poor design choices).
@@ -12,14 +12,15 @@ You can find the C++ version of the final project in its repository [here](https
 The tutorial starts from the Top-Down template project. At the end the player character will be able to talk to our NPC Mr. Cube and ask him to change his color. Mr. Cube will be happy to do that at the first few times, then he gets annoyed and won't change his color anymore.
 
 
-## 2: Getting started
+# 2. Getting started
 
 1. Create new project using the Top-Down C++ template with the name DlgExample.
 
 2. Install plugin from marketplace / Get the plugin source from our repository (TODO)
 
-## 3/a: Setting up the player character using C++
+# 3. Setting up the player character
 
+## a) C++
 1. Add the DlgSystem plugin as a dependency to the `DlgExample.Build.cs` file:
     ```cpp
     public DlgExample(ReadOnlyTargetRules Target) : base(Target)
@@ -182,7 +183,7 @@ The tutorial starts from the Top-Down template project. At the end the player ch
     ```
 
 
-## 3/b: Setting up the player character using Blueprint
+## b) Blueprint
 
 1. Open the `TopDownCharacter` Blueprint. Add the `DlgDialogueParticipant` interface in the `Class Settings` panel.
 ![CharBP0](/uploads/3e060770d1e45f077e710eb020038697/CharBP0.PNG)
@@ -206,7 +207,7 @@ The tutorial starts from the Top-Down template project. At the end the player ch
 ![CharBP10](/uploads/e4b496b0202b03bdbe15ec7441bb8ede/CharBP10.PNG)
 
 
-## 4: Setting up an NPC and a Dialogue
+# 4. Setting up an NPC and a Dialogue
 
 1. Create a new `Blueprint` based on `Actor` with the name `MrCube`. Open the blueprint, add a `Cube` component and set it as root component. Go the the Class Settings to add the `DlgDialogueParticipant` interface to the implemented interfaces list.
 ![Cube0](/uploads/57577a4fe73a42aaf750ac4bb704695d/Cube0.PNG)
@@ -252,7 +253,7 @@ The tutorial starts from the Top-Down template project. At the end the player ch
 ![Cube14](/uploads/1278ffb034e8166c4a9b79f306aaa1b8/Cube14.PNG)
 
 
-## 5.a: Dialogue Control in C++
+## a) C++
 
 1. Open `DlgExamplePlayerController.h` and add the following property at the end of the class:
 ```cpp
@@ -296,7 +297,7 @@ protected:
     }
     ```
 
-## 5/b: Dialogue Control in Blueprint
+## b) Blueprint
 1. Open the `TopDownController` Blueprint and add a `DlgContext` variable. Make it public.
 ![tc0](/uploads/c98ab9bb26f09bd8da3c794cb0e875a6/tc0.png)
 
@@ -307,13 +308,13 @@ protected:
 ![tc2](/uploads/8a75d083788198b6cf6019855c79c70d/tc2.png)
 
 
-## 6: Starting the dialogue
+# 6. Starting the dialogue
 1. Open MrCube Blueprint and add a `DlgDialogue` variable. Set the default value to `DlgMrCube`.
 2. Add a `SphereCollision Component`, and a Component Begin Overlap event.
 3. Setup the event based on the image
 ![trigger0](/uploads/0e59a2f64fba6183bd33ce8e8314d8dc/trigger0.png)
 
-## 7: UI
+# 7. UI
 If you used blueprint only your PlayerCharacter and PlayerController have a different name then the ones used in the images of this section. Other than that everything should work fine - just use your own blueprints for those.
 
 1. Create a new `User Widget` with the name `DlgWidget` and construct the setup based on the image. All the variable is anchored to the bottom left and all the texts are marked to be variables.
@@ -329,9 +330,9 @@ If you used blueprint only your PlayerCharacter and PlayerController have a diff
 ![ui3](/uploads/0c6c28c16d66e42772a98f1abaf444eb/ui3.png)
 ![ui5](/uploads/5c3ce9f9e0fe7a8f3821c4ce2c8a2abc/ui5.png)
 
-5. Create the widget and add to the viewport in the BeginPlay of the PlayerCharacter blueprint. If you worked with blueprint only your BeginPlay already contain some code. Adding the nodes from the image to the beginning of your Event BeginPlay works fine.
+5. Create the widget and add to the viewport in the `BeginPlay` of the PlayerCharacter blueprint. If you worked with blueprint only your `BeginPlay` already contain some code. Adding the nodes from the image to the beginning of your Event BeginPlay works fine.
 ![ui6](/uploads/2b786a5ea52729512fb653c7b2c3cd8c/ui6.png)
 
-Set the return value of the GetDlgParticipantIcon functions in both the character and the MrCube blueprint.
+Set the return value of the `GetDlgParticipantIcon` functions in both the character and the MrCube blueprint.
 
 Place MrCube to the level. If you start the game and go near him the dialogue should start. You can ask him to change his color four times before he gets annoyed. (Leaving him and returning again triggers the dialogue again).
