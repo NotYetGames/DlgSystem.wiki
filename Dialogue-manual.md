@@ -164,7 +164,7 @@ If you use the long term memory of the dialogue system (for conditions checking 
 
 When saving your game simply call `UDlgManager::GetDialogueHistory`, and save the returned data structure. On load you can use the loaded value via `UDlgManager::SetDialogueHistory`.
 
-![DlgMemory](/uploads/309647d63fdba8179183477100c819f3/DlgMemory.png)
+![DlgMemory](/uploads/1ebd276d4a59aaf586a63e23ab4cdfb2/DlgMemory.png)
 
 When a new game is started (e.g. with a different player profile) you should also clear the dialogue memory via calling the setter function with an empty map, otherwise the system may use the previously used one.
 
