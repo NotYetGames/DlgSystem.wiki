@@ -7,7 +7,7 @@ The purpose of this tutorial is to teach you how to use the dialogue system and 
 
 Some parts of the tutorial have a) and b) variations: follow a) if you are okay with C++ and follow b) if you are a Blueprint only person.
 
-You can find the C++ version of the final project in its repository [here](https://gitlab.com/NotYetGames/DlgSystemExample). The Blueprint version can be downloaded here (TODO).
+You can find the C++ version of the final project in its repository [here](https://gitlab.com/NotYetGames/DlgSystemExample). The Blueprint version can be downloaded [here](https://www.dropbox.com/s/b946mre9zw5mlx7/DlgExampleBP.zip?dl=0).
 
 The tutorial starts from the Top-Down template project. At the end the player character will be able to talk to our NPC Mr. Cube and ask him to change his color. Mr. Cube will be happy to do that at the first few times, then he gets annoyed and won't change his color anymore.
 
