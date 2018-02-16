@@ -168,6 +168,19 @@ When saving your game simply call `UDlgManager::GetDialogueHistory`, and save th
 
 When a new game is started (e.g. with a different player profile) you should also clear the dialogue memory via calling the setter function with an empty map, otherwise the system may use the previously used one.
 
+## Speaker States
+
+Speaker states can be used to add an extra `FName` to your nodes and/or edges. The Speaker State of the active node is passed to the `GetParticipantIcon()` function if it is called via `UDlgContext::GetActiveParticipantIcon()`. It can be used e.g. to attach emotions to nodes like `Happy`, `Sad`, etc. - you can use different images for the different states in your UMG widget.
+The SpeakerState of an edge can be requested via `UDlgContext::GetOptionSpeakerState()`.
+
+To display SpeakerStates in the dialogue editor you have to change the `SpeakerState Visibility` property in the `Editor Preferences`.
+
+SpeakerStates also have custom UI picker, but the used values are stored in a global cache.
+
+A Blueprint `Select on SpeakerState` node is also provided - it lists all used SpeakerState values as wildcard option pins.
+
+![SelectOnSpeakerState](/uploads/43b8a5fe3b828e633d0ea87b9821ebf7/SelectOnSpeakerState.png)
+
 # 4. Helper tools
 
 ## Blueprint Nodes
