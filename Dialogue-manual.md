@@ -204,6 +204,19 @@ If you want to search globally use the ones under **Window -> Find in dialogues*
 
 ![image_13](/uploads/1463e8fc0f2763bfa81cbe4891aaf80a/image_13.png)
 
+
+## Runtime Display
+
+You can use the Dialogue Data Display window runtime to list the active participants, their variables/events. It is also possible to modify the values, check conditions or fire events.
+
+To open in editor you can use **Window -> Dialogue Data Display**
+
+Alternative way to run is the console command `Dlg.DlgDataDisplay`. (This also works in non-editor builds.)
+
+Before you can use the DlgDataDisplay Window you need to register the console commands of the Plugin. An example is provided in the project [here](https://gitlab.com/NotYetGames/DlgSystemExample/blob/master/Source/DlgExample/DlgExampleGameMode.cpp).
+
+![RuntimeDisplay](/uploads/17ef56f29213c0ed9fb1990082100802/RuntimeDisplay.PNG)
+
 ## Dialogue Editor Settings
 
 You can open the dialogue editor settings via **Edit -> Editor Preferences -> Content Editors -> Dialogue Editor.** Here you can change the layout and the behaviour of the dialogue system.
