@@ -3,6 +3,9 @@
 * ### Easy to use graph editor:
 ![graph_editor](/uploads/f61f5226c7545506aacb69bf32b0da38/graph_editor.gif)
 
+* ### Read and write variables of your characters directly from the dialogue:
+![dlg_reflection](/uploads/986e376579918b5352898f000e9d3eac/dlg_reflection.gif)
+
 * ### Local and global search and jump to node functionality:
 ![search_0](/uploads/ed4d615d8bba410ae7799af35467b6aa/search_0.gif)
 
