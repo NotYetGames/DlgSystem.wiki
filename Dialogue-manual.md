@@ -44,8 +44,16 @@ The start node is already placed and can not be removed.
 
 ![Capture1](/uploads/3d8a88e87f1fce8bd6be20103776f8d2/Capture1.PNG)
 
-A standard dialogue line - it has an **owner** (speaker) and a **text**. Optionally it can also contain a Sound Wave or a Dialogue Wave - you can select which to use (or hide both) globally in the dialogue editor settings (**Editor Preferences -> Content Editors -> Dialogue Editor**) 
+A standard dialogue line - it has an **owner** (speaker) and a **text**. Optionally it can also contain a Sound Wave or a Dialogue Wave - you can select which to use (or hide both) globally in the dialogue editor settings (**Editor Preferences -> Content Editors -> Dialogue Editor**).
+
+##### Virtual Parent Node
 The node has a bool property **IsVirtualParent**. If it is set the Node will list the children of its first satisfied child as its own - it is useful when you want to give the user the same player choices after different NPC lines. Virtual Parent dialogue speech nodes are displayed with gray background.
+
+You can think of this node type as a helper/shortcut node.
+
+Example:
+- **With**  virtual parent node ![before](/uploads/9889cad04905050df819a91dd448ebfb/before.png)
+- **Without** virtual parent node ![after](/uploads/fe464b0ca5b698c7b208ff889d9bddd4/after.png)
 
 ### Speech Sequence Node
 
