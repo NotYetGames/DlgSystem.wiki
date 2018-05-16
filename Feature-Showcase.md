@@ -17,7 +17,7 @@
 ## Dialogue Browser to have an overview of the system related data
 ![browser](/uploads/fbd3486dd05cfcf852ccf0bb6a9f30b9/browser.gif)
 
-## Easy way to insert texts (e.g. character names) or numbers to your texts dynamically
+## Easy way to insert texts (e.g. character names) or numbers to your texts dynamically (text format)
 ![text_arguments](/uploads/47654eaefab693e1f4c51b05c0460a1d/text_arguments.gif)
 
 ## Preferences panel to change editor layout and behavior
