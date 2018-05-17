@@ -6,7 +6,7 @@
 
 # Modules dependency
 ```mermaid
-graph LR;
+graph TD;
     A[DlgSystemEditor]-->B[UnrealEd];
     A-->C[DlgSystem];
     C-. WITH_EDITOR .->B;
