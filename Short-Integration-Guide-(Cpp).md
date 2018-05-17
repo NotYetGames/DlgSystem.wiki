@@ -9,6 +9,7 @@
 graph LR;
     A[DlgSystemEditor]-->B[UnrealEd];
     A-->C[DlgSystem];
-    C-. With Editor .->B
+    C-. WITH_EDITOR .->B;
+    C-. WITH_EDITOR using IDlgDialogueEditorModule .->A
 ```
 
