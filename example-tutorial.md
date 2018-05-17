@@ -3,7 +3,8 @@
 # 1. Introduction
 
 The purpose of this tutorial is to teach you how to use the dialogue system and how to integrate it into your own project.
-`Disclaimer:` the result of this tutorial is not something you should consider a good starting point to build your own game on. I tried to keep everything as simple as possible (which lead to poor design choices).
+
+> **DISCLAIMER**: the result of this tutorial is not something you should consider a good starting point to build your own game on. I tried to keep everything as simple as possible (which lead to poor design choices).
 
 Some parts of the tutorial have **a)** and **b)** variations: follow **a)** if you are okay with **C++** and follow **b)** if you are a **Blueprint** only person.
 
