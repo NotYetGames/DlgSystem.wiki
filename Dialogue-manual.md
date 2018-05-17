@@ -240,9 +240,11 @@ Before you can use the DlgDataDisplay Window you need to register the console co
 
 ## Dialogue Editor Settings
 
-You can open the dialogue editor settings via **Edit -> Editor Preferences -> Content Editors -> Dialogue Editor.** Here you can change the layout and the behaviour of the dialogue system.
+> NOTE: Previous to version `5.0` of the plugin the settings where located here  **Edit -> Editor Preferences -> Content Editors -> Dialogue Editor.**
 
-![image_14](/uploads/defc0c8e790b78f9c1524bf24909728c/image_14.png)
+You can open the Dialogue editor settings via **Edit -> Project Settings -> Editor -> Dialogue.** Here you can change the layout and the behaviour of the dialogue system.
+
+![DialogueEditorSettings](/uploads/d6840a6bead044c0759ebb0e650220a5/DialogueEditorSettings.png)
 
 
 
