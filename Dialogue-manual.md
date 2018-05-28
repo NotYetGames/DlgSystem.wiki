@@ -126,7 +126,7 @@ The **Was node already visited** condition checks if the node with the given ind
 
 If the **Long Term Memory** is checked the previous dialogues using the same Dialogue Asset are taken into account as well, otherwise the check is limited to the actual dialogue context.
 
-Using **random** in any condition is **not** supported and can lead to **undefined** behavior. The dialogue system can call the conditions multiple time in an update and it expects to get the same results.
+Using **random** in any condition is **not supported** and can lead to **undefined behavior**. The dialogue system can call the conditions multiple time in an update and it expects to get the same results.
 
 ## Events
 
