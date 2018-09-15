@@ -18,7 +18,7 @@ Both UI and serialization are outside of the scope of this plugin - we found the
 
 ## Getting started
 
-You can create a Dialogue Asset in content browser using **Right Click -> Dialogue System -> Dialogue**. Doing this will also create a text file in the same folder by default - it contains exactly the same data as the .uasset. You can change the format of the text file or disable it completely in the dialogue editor settings (**Edit -> Editor Preferences -> Content Editors -> Dialogue Editor**).
+You can create a Dialogue Asset in content browser using **Right Click -> Dialogue System -> Dialogue**. Doing this will also create a text file in the same folder by default - it contains exactly the same data as the .uasset. You can change the format of the text file or disable it completely in the dialogue [editor settings](#dialogue-editor-settings).
 
 Create and open a Dialogue to open the graph editor.
 
