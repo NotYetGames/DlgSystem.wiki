@@ -44,7 +44,7 @@ The start node is already placed and can not be removed.
 
 ![Capture1](/uploads/3d8a88e87f1fce8bd6be20103776f8d2/Capture1.PNG)
 
-A standard dialogue line - it has an **owner** (speaker) and a **text**. Optionally it can also contain a Sound Wave or a Dialogue Wave - you can select which to use (or hide both) globally in the dialogue editor settings (**Editor Preferences -> Content Editors -> Dialogue Editor**).
+A standard dialogue line - it has an **owner** (speaker) and a **text**. Optionally it can also contain a Sound Wave or a Dialogue Wave - you can select which to use (or hide both) globally in the dialogue editor settings (**Edit -> Project Settings -> Editor -> Dialogue.**).
 
 ##### Virtual Parent Node
 The node has a bool property **IsVirtualParent**. If it is set the Node will list the children of its first satisfied child as its own - it is useful when you want to give the user the same player choices after different NPC lines. Virtual Parent dialogue speech nodes are displayed with gray background.
@@ -183,7 +183,7 @@ When a new game is started (e.g. with a different player profile) you should als
 Speaker states can be used to add an extra `FName` to your nodes and/or edges. The Speaker State of the active node is passed to the `GetParticipantIcon()` function if it is called via `UDlgContext::GetActiveParticipantIcon()`. It can be used e.g. to attach emotions to nodes like `Happy`, `Sad`, etc. - you can use different images for the different states in your UMG widget.
 The SpeakerState of an edge can be requested via `UDlgContext::GetOptionSpeakerState()`.
 
-To display SpeakerStates in the dialogue editor you have to change the `SpeakerState Visibility` property in the `Editor Preferences`.
+To display SpeakerStates in the dialogue editor you have to change the `SpeakerState Visibility` property in the `Project Settings` (**Edit -> Project Settings -> Editor -> Dialogue.**).
 
 SpeakerStates also have custom UI picker, but the used values are stored in a global cache.
 
