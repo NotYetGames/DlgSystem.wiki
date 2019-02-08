@@ -310,13 +310,13 @@ protected:
 ![tc2](/uploads/8a75d083788198b6cf6019855c79c70d/tc2.png)
 
 
-# 6. Starting the dialogue
+# 5. Starting the dialogue
 1. Open MrCube Blueprint and add a `DlgDialogue` variable. Set the default value to `DlgMrCube`.
 2. Add a `SphereCollision Component`, and a Component Begin Overlap event.
 3. Setup the event based on the image
 ![trigger0](/uploads/0e59a2f64fba6183bd33ce8e8314d8dc/trigger0.png)
 
-# 7. UI
+# 6. UI
 If you used blueprint only your PlayerCharacter and PlayerController have a different name then the ones used in the images of this section. Other than that everything should work fine - just use your own blueprints for those.
 
 1. Create a new `User Widget` with the name `DlgWidget` and construct the setup based on the image. All the variable is anchored to the bottom left and all the texts are marked to be variables.
