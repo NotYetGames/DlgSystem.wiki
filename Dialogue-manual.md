@@ -236,7 +236,7 @@ To open in editor you can use **Window -> Dialogue Data Display**
 
 Alternative way to run is the console command `Dlg.DlgDataDisplay`. (This also works in non-editor builds.)
 
-Before you can use the DlgDataDisplay Window you need to register the console commands of the Plugin. An example is provided in the project [here](https://gitlab.com/NotYetGames/DlgSystemExample/blob/master/Source/DlgExample/DlgExampleGameMode.cpp).
+Before you can use the DlgDataDisplay Window you need to register the console commands of the Plugin. An example is provided in the project [here](https://gitlab.com/NotYetGames/DlgSystemExample/blob/4.20/Source/DlgExample/DlgExampleGameMode.cpp).
 
 ![RuntimeDisplay](/uploads/17ef56f29213c0ed9fb1990082100802/RuntimeDisplay.PNG)
 
