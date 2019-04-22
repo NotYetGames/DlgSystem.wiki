@@ -24,16 +24,16 @@ The tutorial starts from the Top-Down template project. At the end the player ch
 
 ## a) C++
 1. Add the DlgSystem plugin as a dependency to the `DlgExample.Build.cs` file:
-    ```cpp
+```cpp
     public DlgExample(ReadOnlyTargetRules Target) : base(Target)
-	{
-		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
-		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore", "HeadMountedDisplay" });
+    {
+        PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
+	PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore", "HeadMountedDisplay" });
 
         // Plugins
         PrivateDependencyModuleNames.AddRange(new string[] { "DlgSystem" });
     }
-    ```
+```
 
 2. Add a new header to the project with the name `DlgExampleDialogueData.h`. It will contain a struct with a few containers - those can store the variables associated with a participant used for conditions in the dialogues.
 
