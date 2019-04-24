@@ -240,7 +240,7 @@ Where `MrCube` has the following variables defined:
 ### Autocompletion
 
 Because the dialogue editor can't know what variables a participant might have you need to set the participant class for it to work.
-Click on an empty canvas inside the dialogue editor and on the left side (by default) you should the property `DlgParticipantClasses`.
+Click on an empty canvas inside the dialogue editor and on the left side (by default) you should see the property `DlgParticipantClasses`.
 
 ![dlg_participant_classes](uploads/d6ec2cd71ce62a5e35a5bb5148c93ee6/dlg_participant_classes.png) 
 
