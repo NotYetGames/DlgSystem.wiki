@@ -246,6 +246,13 @@ Click on an empty canvas inside the dialogue editor and on the left side (by def
 
 ![dlg_participant_classes_autocompletion](uploads/a831905f1969e66441a55df248257378/dlg_participant_classes_autocompletion.png)
 
+## Text arguments
+![text_arguments](uploads/6aba00768485b6ec5fba20f0312c88ae/text_arguments.gif)
+
+If you want replaceable portions inside your `Text` nodes just add `{identifier}` inside and set the value it should have at runtime.
+
+For the **class variables** types autocompletion to work please check the [reflection autocompletion section](#autocompletion)
+
 # 4. Helper tools
 
 ## Blueprint Nodes
