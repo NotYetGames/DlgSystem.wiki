@@ -180,11 +180,11 @@ When saving your game simply call `UDlgManager::GetDialogueHistory`, and save th
 When a new game is started (e.g. with a different player profile) you should also clear the dialogue memory via calling the setter function with an empty map, otherwise the system may use the previously used one.
 
 ### Clearing
-To clear the memory you can use the helper method `UDlgManager::ClearDialogueHistory` in the `StartPlay/BeginPlay` of your GameMode
+To clear the memory you can use the helper method `UDlgManager::ClearDialogueHistory` in the `StartPlay/BeginPlay` of your GameMode.
 
 ![function_clear_dialogue_history](uploads/973d7de7941471c4ffc3e7e43ff9e5ce/function_clear_dialogue_history.png)
 
-But you **don't need to do this** by default because the memory is already cleared automatically by the plugin whenever a new world is loaded, change this setting in the [editor settings](#dialogue-editor-settings) under **Clear Dialogue History Automatically** name.
+But you **don't need to do this** by default because the memory is already cleared automatically by the plugin whenever a new world is loaded, change this setting in the [dialogue settings](#dialogue-editor-settings) under **Clear Dialogue History Automatically** name.
 
 ![project_settings_category_runtime](uploads/c73947d86407fd8a8fa2ee8a7b52e0a3/project_settings_category_runtime.png)
 
@@ -247,7 +247,7 @@ If you want to search globally use the ones under **Window -> Find in dialogues*
 
 ![search_window](uploads/8bf6c5dc1d231209950e5fe7e346f335/search_window.png)
 
-## Runtime Display
+## Runtime Display (aka Dialogue Data Display)
 
 You can use the Dialogue Data Display window runtime to list the active participants, their variables/events. It is also possible to modify the values, check conditions or fire events.
 
@@ -255,7 +255,7 @@ To open in editor you can use **Window -> Dialogue Data Display**
 
 Alternative way to run is the console command `Dlg.DlgDataDisplay`. (This also works in non-editor builds.)
 
-Before you can use the `DlgDataDisplay` Window you need to register the console commands of the Plugin. An example is provided in the project [here](https://gitlab.com/NotYetGames/DlgSystemExample/blob/4.20/Source/DlgExample/DlgExampleGameMode.cpp).
+Before you can use the `DlgDataDisplay` Window **you need to register the console commands** of the Plugin. An example is provided in the section [Dialogue Console Commands](#dialogue-console-commands) or in the C++ project [here](https://gitlab.com/NotYetGames/DlgSystemExample/blob/4.20/Source/DlgExample/DlgExampleGameMode.cpp).
 
 ![dialogue_data_display](uploads/7f52610578869830b7f965120082efa4/dialogue_data_display.png)
 
