@@ -212,9 +212,21 @@ A Blueprint `Select on SpeakerState` node is also provided - it lists all used S
 ![SelectOnSpeakerState](/uploads/43b8a5fe3b828e633d0ea87b9821ebf7/SelectOnSpeakerState.png)
 
 ## Reflection Variables (aka Class Events and Conditions)
+![class_conditions](uploads/a5712146f621dde2245c43a613ffb26f/class_conditions.png)![class_events](uploads/17fd00322815bef9a89384190870f14f/class_events.png)
+
 ![dlg_reflection](uploads/5cf3d0ad06deccd3aa1e7e9148d01430/dlg_reflection.gif)
 
 This feature is useful if you want to directly modify variables inside your Blueprint instead of using your own data storage structures.
+
+For example for the following case:
+
+![dlg_class_example_event](uploads/35b2a6cb9c13a3efe4af86e1064878e2/dlg_class_example_event.png)
+
+The dialogue system will modify the variable `Stamina` to `20` inside the `MrCube` participant.
+
+Where `MrCub` has the following variables defined:
+
+![dlg_class_example_event_bp](uploads/6d4c12bf386ac4a70344068502e39349/dlg_class_example_event_bp.png)
 
 ### Autocompletion
 
@@ -222,6 +234,8 @@ Because the dialogue editor can't know what variables a participant might have y
 Click on an empty canvas inside the dialogue editor and on the left side (by default) you should the property `DlgParticipantClasses`.
 
 ![dlg_participant_classes](uploads/d6ec2cd71ce62a5e35a5bb5148c93ee6/dlg_participant_classes.png) 
+
+![dlg_participant_classes_autocompletion](uploads/a831905f1969e66441a55df248257378/dlg_participant_classes_autocompletion.png)
 
 # 4. Helper tools
 
