@@ -142,31 +142,31 @@ Similarly to Conditions, events can either modify (or set) the value of a suppor
 
 ## Participants
 
-To start a dialogue some of your objects (e.g. your player character class/blueprint) need to implement the DlgDialogueParticipant interface. It supports both C++ and blueprint. If you 
-work with C++ check DlgDialogueParticipant.h. In Blueprint you will get the functions you have to implement if you added the interface to the class using the Class Settings.
+To start a dialogue some of your objects (e.g. your player character class/blueprint) need to implement the `DlgDialogueParticipant` interface. It supports both C++ and blueprint. If you 
+work with C++ check `DlgDialogueParticipant.h`. In Blueprint you will get the functions you have to implement if you added the interface to the class using the Class Settings.
 
 ![image_6](/uploads/1dd816eae8cd88de60c8858460b0df18/image_6.png)
 
 
-The only function you have to implement in all case is the GetParticipantName - this should return a Name variable which has to be unique inside any Dialogue Asset - the participant is identified with this inside the Dialogue Editor.
+The only function you have to implement in all case is the `GetParticipantName` - this should return a Name variable which has to be unique inside any Dialogue Asset - the participant is identified with this inside the Dialogue Editor.
 
-The other functions are optional. The variable getters and the CheckCondition function are used by the conditions, the variable modifiers and the OnDialogueEvent function are used by the events. The rest (GetParticipantDisplayName, GetParticipantIcon, etc.) can be used to get those extra informations from the active participant from the dialogue context.
+The other functions are optional. The variable getters and the `CheckCondition` function are used by the conditions, the variable modifiers and the `OnDialogueEvent` function are used by the events. The rest (`GetParticipantDisplayName`, `GetParticipantIco`n, etc.) can be used to get those extra informations from the active participant from the dialogue context.
 
 ## Dialogue Control
 
-To start a dialogue call the UDlgManager::**StartDialogue** static function. You will need to provide a dialogue asset and an array of objects (implementing the participant interface).
+To start a dialogue call the `UDlgManager::StartDialogue` static function. You will need to provide a dialogue asset and an array of objects (implementing the participant interface).
 
-It returns with the DialogueContext which can be used to control the ongoing dialogue.
+It returns with the `DialogueContext` which can be used to control the ongoing dialogue.
 
 ![image_7](/uploads/de6214fb0817c37d2df0780bbeb5131e/image_7.png)
 
 After the dialogue is started it is already executed to the point where the first player choice is required - selecting the only available option is also considered to be a choice in this case. 
 
-You can get the active node data and the currently available options from the context using the following DlgContext functions: GetOptionNum, GetOptionText, GetActiveNodeText, GetActiveParticipant.
+You can get the active node data and the currently available options from the context using the following `DlgContext` functions: `GetOptionNum`, `GetOptionText`, `GetActiveNodeText`, `GetActiveParticipant`.
 
-If it is possible that the result of the conditions can change during the dialogue after a node became available but before the user picked an option the active options can be refreshed via the ReevaluateChildren function.
+If it is possible that the result of the conditions can change during the dialogue after a node became available but before the user picked an option the active options can be refreshed via the `ReevaluateChildren` function.
 
-Once the player selected an option you can call ChooseChild() with the selected option index to proceed the dialogue. If the function returns with false the dialogue is ended and the context must be dropped.
+Once the player selected an option you can call `ChooseChild()` with the selected option index to proceed the dialogue. If the function returns with false the dialogue is ended and the context must be dropped.
 
 ## Dialogue Memory
 
@@ -236,7 +236,7 @@ To open in editor you can use **Window -> Dialogue Data Display**
 
 Alternative way to run is the console command `Dlg.DlgDataDisplay`. (This also works in non-editor builds.)
 
-Before you can use the DlgDataDisplay Window you need to register the console commands of the Plugin. An example is provided in the project [here](https://gitlab.com/NotYetGames/DlgSystemExample/blob/4.20/Source/DlgExample/DlgExampleGameMode.cpp).
+Before you can use the `DlgDataDisplay` Window you need to register the console commands of the Plugin. An example is provided in the project [here](https://gitlab.com/NotYetGames/DlgSystemExample/blob/4.20/Source/DlgExample/DlgExampleGameMode.cpp).
 
 ![RuntimeDisplay](/uploads/17ef56f29213c0ed9fb1990082100802/RuntimeDisplay.PNG)
 
