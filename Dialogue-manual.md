@@ -102,7 +102,7 @@ Edges and nodes can contain enter conditions - a node is only reachable from an 
 
 You can add a condition in the details panel of the edge or node:
 
-![image_1](/uploads/cd4a8de7c99413d1f3c888e2b480c3b3/image_1.png)
+![condition_example_1](uploads/b7a505f187a7a6f37f5e1c4e7ae665b3/condition_example_1.png)
 
 If a node or edge has a condition an icon is displayed in the graph:
 
@@ -114,7 +114,7 @@ A condition array is satisfied if it only contains satisfied strong conditions, 
 
 The **Condition Type** defines the behaviour of the condition
 
-![image_4](/uploads/8f3bc44ae9ce0c60fcfa92644d6ebe64/image_4.png)
+![condition_type](uploads/a74bf0789488e1ed1d5c9916d309a60c/condition_type.png)
 
 Some condition asks for a **variable** from the owner participant and performs a logical operation on it. The supported variable types are Integer, Float, Boolean and Name. (Managing these variables are outside of the scope of the plugin, it simply uses an interface to request those values from the participants).
 
@@ -145,8 +145,7 @@ Similarly to Conditions, events can either modify (or set) the value of a suppor
 To start a dialogue some of your objects (e.g. your player character class/blueprint) need to implement the `DlgDialogueParticipant` interface. It supports both C++ and blueprint. If you 
 work with C++ check `DlgDialogueParticipant.h`. In Blueprint you will get the functions you have to implement if you added the interface to the class using the Class Settings.
 
-![image_6](/uploads/1dd816eae8cd88de60c8858460b0df18/image_6.png)
-
+![dialogue_interfaces](uploads/caf8169c7a23ad092f984c4894fceaea/dialogue_interfaces.png)
 
 The only function you have to implement in all case is the `GetParticipantName` - this should return a Name variable which has to be unique inside any Dialogue Asset - the participant is identified with this inside the Dialogue Editor.
 
@@ -225,8 +224,7 @@ If you want to search inside a single dialogue open the search window via pressi
 
 If you want to search globally use the ones under **Window -> Find in dialogues**.
 
-![image_13](/uploads/1463e8fc0f2763bfa81cbe4891aaf80a/image_13.png)
-
+![search_window](uploads/8bf6c5dc1d231209950e5fe7e346f335/search_window.png)
 
 ## Runtime Display
 
@@ -238,7 +236,7 @@ Alternative way to run is the console command `Dlg.DlgDataDisplay`. (This also w
 
 Before you can use the `DlgDataDisplay` Window you need to register the console commands of the Plugin. An example is provided in the project [here](https://gitlab.com/NotYetGames/DlgSystemExample/blob/4.20/Source/DlgExample/DlgExampleGameMode.cpp).
 
-![RuntimeDisplay](/uploads/17ef56f29213c0ed9fb1990082100802/RuntimeDisplay.PNG)
+![dialogue_data_display](uploads/7f52610578869830b7f965120082efa4/dialogue_data_display.png)
 
 ## Dialogue Editor Settings
 
@@ -246,7 +244,6 @@ Before you can use the `DlgDataDisplay` Window you need to register the console 
 
 You can open the Dialogue editor settings via **Edit -> Project Settings -> Editor -> Dialogue.** Here you can change the layout and the behaviour of the dialogue system.
 
-![DialogueEditorSettings](/uploads/d6840a6bead044c0759ebb0e650220a5/DialogueEditorSettings.png)
-
+![project_settings](uploads/a3e85f61f7a31f472a435bb04c949832/project_settings.png)
 
 
