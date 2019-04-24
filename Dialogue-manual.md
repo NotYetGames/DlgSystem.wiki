@@ -130,6 +130,11 @@ If the **Long Term Memory** is checked the previous dialogues using the same Dia
 
 Using **random** in any condition is **not supported** and can lead to **undefined behavior**. The dialogue system can call the conditions multiple time in an update and it expects to get the same results.
 
+### Check class variables
+![class_conditions](uploads/a5712146f621dde2245c43a613ffb26f/class_conditions.png)
+
+For check class variables please check the [Reflection Variables section](#reflection-variables-aka-class-events-and-conditions).
+
 ## Events
 
 ![dlgevent](/uploads/4eb283352c83417eec0d3b842b22c47c/dlgevent.PNG)
@@ -139,6 +144,11 @@ Nodes can have enter events - these are executed each time the node is reached i
 ![image_5](/uploads/184887f50aa3e850a4781017e6bb1ef7/image_5.png)
 
 Similarly to Conditions, events can either modify (or set) the value of a supported variable type, or it can simply execute a named event the participant have to handle.
+
+### Modify class variables
+![class_events](uploads/17fd00322815bef9a89384190870f14f/class_events.png)
+
+For modify class variables please check the [Reflection Variables section](#reflection-variables-aka-class-events-and-conditions).
 
 # 3. Integration and usage
 
@@ -212,7 +222,6 @@ A Blueprint `Select on SpeakerState` node is also provided - it lists all used S
 ![SelectOnSpeakerState](/uploads/43b8a5fe3b828e633d0ea87b9821ebf7/SelectOnSpeakerState.png)
 
 ## Reflection Variables (aka Class Events and Conditions)
-![class_conditions](uploads/a5712146f621dde2245c43a613ffb26f/class_conditions.png)![class_events](uploads/17fd00322815bef9a89384190870f14f/class_events.png)
 
 ![dlg_reflection](uploads/5cf3d0ad06deccd3aa1e7e9148d01430/dlg_reflection.gif)
 
@@ -224,7 +233,7 @@ For example for the following case:
 
 The dialogue system will modify the variable `Stamina` to `20` inside the `MrCube` participant.
 
-Where `MrCub` has the following variables defined:
+Where `MrCube` has the following variables defined:
 
 ![dlg_class_example_event_bp](uploads/6d4c12bf386ac4a70344068502e39349/dlg_class_example_event_bp.png)
 
