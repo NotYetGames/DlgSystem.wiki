@@ -211,6 +211,18 @@ A Blueprint `Select on SpeakerState` node is also provided - it lists all used S
 
 ![SelectOnSpeakerState](/uploads/43b8a5fe3b828e633d0ea87b9821ebf7/SelectOnSpeakerState.png)
 
+## Reflection Variables (aka Class Events and Conditions)
+![dlg_reflection](uploads/5cf3d0ad06deccd3aa1e7e9148d01430/dlg_reflection.gif)
+
+This feature is useful if you want to directly modify variables inside your Blueprint instead of using your own data storage structures.
+
+### Autocompletion
+
+Because the dialogue editor can't know what variables a participant might have you need to set the participant class for it to work.
+Click on an empty canvas inside the dialogue editor and on the left side (by default) you should the property `DlgParticipantClasses`.
+
+![dlg_participant_classes](uploads/d6ec2cd71ce62a5e35a5bb5148c93ee6/dlg_participant_classes.png) 
+
 # 4. Helper tools
 
 ## Blueprint Nodes
