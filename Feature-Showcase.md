@@ -14,6 +14,15 @@
 ## Customized details panel where your FName identifiers are cached for auto-completion
 ![details_panel](/uploads/e5577cfab31e7c90e1c5006928ee3592/details_panel.gif)
 
+### Option to check condition variables against other variables 
+![compare_to_gif](uploads/665e00362ed517fba0f1ff6d8ad922c2/compare_to_gif.gif)
+
+### Reflection support
+![dlg_reflection](uploads/7f20841bd18d2e6cb268a1d3f8a52d84/dlg_reflection.gif)
+
+### Text arguments support
+![text_arguments](uploads/5a5399f3bd5772a64f9d973ac15a3b3e/text_arguments.gif)
+
 ## Dialogue Browser to have an overview of the system related data
 ![browser](/uploads/fbd3486dd05cfcf852ccf0bb6a9f30b9/browser.gif)
 
@@ -29,3 +38,6 @@
 
 ## The feature we always missed from the animation state machine
 ![retarget](/uploads/35b55cb796d08f9aefa9ecd6d036b00c/retarget.gif)
+
+
+
