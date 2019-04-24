@@ -22,6 +22,8 @@ You can create a Dialogue Asset in content browser using **Right Click -> Dialog
 
 Create and open a Dialogue to open the graph editor.
 
+![create_dialogue](uploads/a4d58e0aef2081e2fdbebf8130ead911/create_dialogue.png)
+
 The dialogue graph is constructed from different nodes and the edges between them. Some node contains text or texts, others are only there to build up more complicated logical behavior. The edges can represent player choices or in some case they are simply there to modify the flow of the dialogue.
 
 Just like in behavior tree, the **children** of a node are **sorted** based on the **horizontal location** of their visual representation: the one in the left is the first, and the one in the right is the last.
@@ -44,7 +46,7 @@ The start node is already placed and can not be removed.
 
 ![Capture1](/uploads/3d8a88e87f1fce8bd6be20103776f8d2/Capture1.PNG)
 
-A standard dialogue line - it has an **owner** (speaker) and a **text**. Optionally it can also contain a Sound Wave or a Dialogue Wave - you can select which to use (or hide both) globally in the dialogue editor settings (**Edit -> Project Settings -> Editor -> Dialogue**).
+A standard dialogue line - it has an **owner** (speaker) and a **text**. Optionally it can also contain a Sound Wave or a Dialogue Wave - you can select which to use (or hide both) globally in the dialogue [dialogue settings](#dialogue-editor-settings).
 
 ##### Virtual Parent Node
 The node has a bool property **IsVirtualParent**. If it is set the Node will list the children of its first satisfied child as its own - it is useful when you want to give the user the same player choices after different NPC lines. Virtual Parent dialogue speech nodes are displayed with gray background.
@@ -177,12 +179,31 @@ When saving your game simply call `UDlgManager::GetDialogueHistory`, and save th
 
 When a new game is started (e.g. with a different player profile) you should also clear the dialogue memory via calling the setter function with an empty map, otherwise the system may use the previously used one.
 
+### Clearing
+To clear the memory you can use the helper method `UDlgManager::ClearDialogueHistory` in the `StartPlay/BeginPlay` of your GameMode
+
+![function_clear_dialogue_history](uploads/973d7de7941471c4ffc3e7e43ff9e5ce/function_clear_dialogue_history.png)
+
+But you **don't need to do this** by default because the memory is already cleared automatically by the plugin whenever a new world is loaded, change this setting in the [editor settings](#dialogue-editor-settings) under **Clear Dialogue History Automatically** name.
+
+![project_settings_category_runtime](uploads/c73947d86407fd8a8fa2ee8a7b52e0a3/project_settings_category_runtime.png)
+
+## Dialogue Console Commands
+To enable commands you have to manually register them using `UDlgManager::RegisterDialogueModuleConsoleCommands` inside your 
+`StartPlay/BeginPlay` of your GameMode and unregister them in `EndPlay` using `UDlgManager::UnRegisterDialogueModuleConsoleCommands`
+
+![console_commands](uploads/bfe9b98c59fb9dc03af43e469ac4f084/console_commands.png)
+
+Example:
+
+![gamemode_example](uploads/6da61bd16d4e1ab9f2fbfbe325ba1833/gamemode_example.png)
+
 ## Speaker States
 
 Speaker states can be used to add an extra `FName` to your nodes and/or edges. The Speaker State of the active node is passed to the `GetParticipantIcon()` function if it is called via `UDlgContext::GetActiveParticipantIcon()`. It can be used e.g. to attach emotions to nodes like `Happy`, `Sad`, etc. - you can use different images for the different states in your UMG widget.
 The SpeakerState of an edge can be requested via `UDlgContext::GetOptionSpeakerState()`.
 
-To display SpeakerStates in the dialogue editor you have to change the `SpeakerState Visibility` property in the `Project Settings` (**Edit -> Project Settings -> Editor -> Dialogue.**).
+To display SpeakerStates in the dialogue editor you have to change the `SpeakerState Visibility` property in the [dialogue settings](#dialogue-editor-settings).
 
 SpeakerStates also have custom UI picker, but the used values are stored in a global cache.
 
