@@ -199,15 +199,15 @@ The tutorial starts from the Top-Down template project. At the end the player ch
 4. Go back to the character blueprint. Add a new variable with the name `DlgData`, set the type to `DlgData`.
 
 5. Implement the `Modify...` and `Get...` interface functions:
-![CharBP3](/uploads/07561acd90a3479deec09ce6ab7f3b1f/CharBP3.PNG)
-![CharBP4](/uploads/933a676387a9ede6e19b286b9b623a9d/CharBP4.PNG)
-![CharBP5](/uploads/ceaa5fa6296052c8ff8da4921fbc447c/CharBP5.PNG)
-![CharBP6](/uploads/5eaaa9ad3d74d0ca207fe50c941cd09c/CharBP6.PNG)
-![CharBP7](/uploads/4c4c4f751ca29f77d3417a62e685ebe5/CharBP7.PNG)
-![CharBP8](/uploads/5c668f9d5fdd8989e4f212d131f0a6a9/CharBP8.PNG)
-![CharBP9](/uploads/b48070aaf11c26f124e509e2dafd03de/CharBP9.PNG)
-![CharBP10](/uploads/e4b496b0202b03bdbe15ec7441bb8ede/CharBP10.PNG)
+![function_ModifyNameValue](uploads/f6e818e81f988ce149a0b39dae4163e2/function_ModifyNameValue.png)
+![function_ModifyIntValue](uploads/27f27ba0ff30582d1c0b2d3bc0ebbd06/function_ModifyIntValue.png)
+![function_ModifyFloatValue](uploads/216eafaa00bc181623318467c03abd63/function_ModifyFloatValue.png)
+![function_ModifyBoolValue](uploads/be78bc7fc11bb39e9cb38c5d0a8a3ace/function_ModifyBoolValue.png)
 
+![function_GetNameValue](uploads/20db7b1410da8423d9e0eab58e566e3d/function_GetNameValue.png)
+![function_GetIntValue](uploads/b922dbd29b37f3e732874bf49ab2e80a/function_GetIntValue.png)
+![function_GetFloatValue](uploads/0b3d15778a9133eeff837906d555dd69/function_GetFloatValue.png)
+![function_GetBoolValue](uploads/a8bd53d32051ead5f506c38a354ad5e4/function_GetBoolValue.png)
 
 # 4. Setting up an NPC and a Dialogue
 
