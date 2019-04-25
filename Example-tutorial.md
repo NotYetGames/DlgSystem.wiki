@@ -307,8 +307,7 @@ protected:
 ![tc1](/uploads/0de3c09d2364a95cf4444e9287605464/tc1.png)
 
 3. Add the `SelectDialogueOption`function.
-![tc2](/uploads/8a75d083788198b6cf6019855c79c70d/tc2.png)
-
+![function_SelectDialogueOption](uploads/d48f54dc54f2693bb7bf9bb29fd20483/function_SelectDialogueOption.png)
 
 # 5. Starting the dialogue
 1. Open MrCube Blueprint and add a `DlgDialogue` variable. Set the default value to `DlgMrCube`.
@@ -325,7 +324,7 @@ If you used blueprint only your PlayerCharacter and PlayerController have a diff
 2. Add the button pressed events.
 ![ui1](/uploads/d8d65be8fe8ab2cb9f1e05f65b00426a/ui1.png)
 
-3. Create the UpdateOption function.
+3. Create the `UpdateOption` function.
 ![ui2](/uploads/38cc4b1c8d4095fd33199947387b8bce/ui2.png)
 
 4. Show/Hide and setup everything from tick:
