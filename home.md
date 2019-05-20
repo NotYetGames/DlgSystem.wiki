@@ -11,7 +11,7 @@
 # Contact & Links
 
 If you need further assistance you can contact us in one of the following methods (order of preference):
-- [Discord server](https://discord.notyet.eu/)
+- [Discord server](https://discord.gg/NotYet)
 - [Forum](https://forums.unrealengine.com/community/community-content-tools-and-tutorials/1424923-open-source-dialogue-system-plugin)
 - Email: support at notyet.eu
 
