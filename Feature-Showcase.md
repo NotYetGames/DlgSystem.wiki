@@ -8,6 +8,9 @@
 ## Read and write variables of your characters directly from the dialogue
 ![dlg_reflection](/uploads/986e376579918b5352898f000e9d3eac/dlg_reflection.gif)
 
+## Extend the nodes with your own data
+![NodeData](uploads/74cc48c8c69d73443f6e36b33983e338/NodeData.gif)
+
 ## Local and global search and jump to node functionality
 ![search_0](/uploads/ed4d615d8bba410ae7799af35467b6aa/search_0.gif)
 
