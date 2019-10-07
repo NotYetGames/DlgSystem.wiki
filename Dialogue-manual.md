@@ -253,6 +253,14 @@ If you want replaceable portions inside your `Text` nodes just add `{identifier}
 
 For the **class variables** types autocompletion to work please check the [reflection autocompletion section](#autocompletion)
 
+## Adding your own data to the nodes
+
+![NodeData](uploads/76bce5cfb0d69a5c3f7895865f4c3b3d/NodeData.gif)
+
+If you want to store any other data on the nodes, create an object based on `DlgNodeData`. Add your data to this object, mark the variables public and you will be able to set the object type as NodeData to your nodes. You can create and use different `NodeData` objects.
+
+To get your data for the active node just call `GetActiveNodeData` on the `DlgContext`, and cast it to your own type.
+
 # 4. Helper tools
 
 ## Blueprint Nodes
