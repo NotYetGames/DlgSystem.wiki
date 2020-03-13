@@ -326,7 +326,7 @@ We use the unreal localization pipeline https://docs.unrealengine.com/en-US/Game
 
 ### Twine
 
-You can export the dialogues to twine for spellchecking for if you want your translators to view your dialogues in a graph format.
+You can export the dialogues to twine for spellchecking or if you want your translators to view your dialogues in a graph format.
 
 Download twine from [here](https://twinery.org/).
 
@@ -340,3 +340,7 @@ Inside the `<output directory>` you should see all the dialogue files in an `htm
 Open Twine and select in the top menu **Twine** -> **Show Library** copy all the files from `<output directory>` into twine library folder.
 
 Now restart twine and enjoy your dialogues.
+
+Pro tip there is a black theme in Twine.
+
+![image](uploads/9fedcc3cc9b2ad7462b463273d69bd17/image.png)
