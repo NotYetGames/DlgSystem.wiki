@@ -318,3 +318,25 @@ You can open the Dialogue editor settings via **Edit -> Project Settings -> Edit
 ![project_settings](uploads/a3e85f61f7a31f472a435bb04c949832/project_settings.png)
 
 
+## Localization
+
+You can autoset namespaces for each dialogue files inside the Dialogue settings, then you can **File** -> **Save All Dialogues** to apply the changes.
+
+We use the unreal localization pipeline https://docs.unrealengine.com/en-US/Gameplay/Localization/index.html.
+
+### Twine
+
+You can export the dialogues to twine for spellchecking for if you want your translators to view your dialogues in a graph format.
+
+Download twine from [here](https://twinery.org/).
+
+To export to twine run:
+```sh
+<path to engine bin>/UE4Editor.exe <path to uproject file> -Run=DlgExportTwine -OutputDirectory=<output directory> -Flatten
+```
+
+Inside the `<output directory>` you should see all the dialogue files in an `html` format.
+
+Open Twine and select in the top menu **Twine** -> **Show Library** copy all the files from `<output directory>` into twine library folder.
+
+Now restart twine and enjoy your dialogues.
