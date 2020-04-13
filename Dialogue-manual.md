@@ -330,6 +330,8 @@ Download twine from [here](https://twinery.org/).
 
 Pro tip there is a black theme in Twine.
 
+![image](uploads/9fedcc3cc9b2ad7462b463273d69bd17/image.png)
+
 #### Export
 
 You can export the dialogues to twine for spellchecking or if you want your translators to view your dialogues in a graph format.
@@ -345,4 +347,22 @@ Open Twine and select in the top menu **Twine** -> **Show Library** copy all the
 
 Now restart twine and enjoy your dialogues.
 
-![image](uploads/9fedcc3cc9b2ad7462b463273d69bd17/image.png)
+#### Import
+
+> NOTE: this is not production ready and not meant to be used by anyone and not guaranteed to work
+
+> NOTE: that you **can't** modify the structure of the dialogues, aka you can't add new edges/nodes or delete new nodes/edges, you can **only** modify the existing nodes/edges text
+
+You would need to execute some python scripts so you need at lesat [python 3.4 installed](https://www.python.org/downloads/)
+
+Convert twine files to intermediate "json human text" format:
+```
+<path to project>/Plugins/DlgSystem/Tools/DlgTwineToJsonHumanText.py <source_twine_dir> <destination_json_dir>
+```
+
+Import the "json human text" files into the project.
+```sh
+<path to engine bin>/UE4Editor.exe <path to uproject file> -Run=DlgHumanReadableText -Import -OutputInputDirectory=<directory of json files>
+```
+
+
