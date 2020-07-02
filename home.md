@@ -17,5 +17,5 @@ If you need further assistance you can contact us in one of the following method
 - Email: support at notyet.eu
 
 Other links:
-- [Marketplace](https://www.unrealengine.com/marketplace/en-US/not-yet-dialogue-system)
+- [Marketplace](https://bit.ly/DlgMarketplace)
 - [Twitter](https://twitter.com/NotYetDevs)
