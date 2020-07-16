@@ -6,7 +6,7 @@
 * [Example Tutorial](example-tutorial)
 * [Example Project](https://bit.ly/DlgProjectExample)
 
-* [Tips and Frequent Issues](random-tips-and-frequent-issues)
+* [Tips and Frequent Issues](tips-and-frequent-issues)
 * **[Changelog](https://bit.ly/DlgSystemChangelog)**
 
 # Community 
