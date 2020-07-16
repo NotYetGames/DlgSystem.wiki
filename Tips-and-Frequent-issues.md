@@ -1,4 +1,10 @@
-# Typical problems - example project:
+# FAQ
+## How do I compile the Plugin?
+
+You need to have Visual Studio installed properly https://docs.unrealengine.com/en-US/Programming/Development/VisualStudioSetup/index.html
+Then you can just open the project and the plugin will compile.
+
+# Example project - Typical problems
 
 * The collision is not handled properly, so the other actor does not get the collision overlap event - you can validate it e.g. via **printing** something in the overlap begin function.
 * Your character / controller is not setup properly and some cast fails and the dialogue does not started at all. Way to check: e.g. place a print just before the node which starts the dialogue.
