@@ -2,6 +2,7 @@
 ## How do I compile the Plugin?
 
 You need to have Visual Studio installed properly https://docs.unrealengine.com/en-US/Programming/Development/VisualStudioSetup/index.html
+
 Then you can just open the project and the plugin will compile.
 
 # Example project - Typical problems
