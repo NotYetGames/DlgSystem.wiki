@@ -1,7 +1,7 @@
 # Not Yet: Dialogue System
 
 1. [Feature Showcase](Feature-Showcase)
-2. [Dialogue Manual](Dialogue-Manual)
+2. **[Dialogue Manual](Dialogue-Manual)**
 3. [C++ Short Integration Guide](C---Short-Integration-Guide)
 4. [Example Tutorial](example-tutorial)
    * [Example Project](https://bit.ly/DlgProjectExample)
