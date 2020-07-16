@@ -11,7 +11,7 @@
 
 # Community 
 
-* [Visual Novel **Video Tutorial** series by Ispheria (older version of the plugin)](https://www.youtube.com/watch?v=94AEp_dZAHU&list=PLOm1RB2Iez5sJlutZlRGurxLZuzOfVfHd)**
+* [Visual Novel **Video Tutorial** series by Ispheria (older version of the plugin)](https://www.youtube.com/watch?v=94AEp_dZAHU&list=PLOm1RB2Iez5sJlutZlRGurxLZuzOfVfHd)
 * [Dialogue voiceover example made by DoubleP90](https://blueprintue.com/blueprint/c5lj_7zv/)
 
 # Contact
