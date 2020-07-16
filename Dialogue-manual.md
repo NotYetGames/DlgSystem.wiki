@@ -9,7 +9,7 @@
 
 # 1. Introduction
 
-The plugin contains a dialogue backend system with proper editor support for unreal engine. We tried to make it as general as possible, but the main design decisions were made based on the needs of our own game. The source code is public though - even if your needs are different you may find it a good starting point.
+The plugin contains a dialogue backend system with proper editor support for unreal engine. 
 
 This document describes both the integration and the usage of the system, however it expects some general knowledge about the engine from the reader.
 
@@ -19,11 +19,11 @@ In order to start a dialogue runtime you will need to provide an array of Dialog
 
 The **Dialogue Memory** will contain the visited nodes for each dialogue - this can be used for some of the conditions.
 
-Both UI and serialization are outside of the scope of this plugin - we found them way too game specific to be included.
+**Both UI and serialization are outside of the scope of this plugin - we found them way too game specific to be included.**
 
-# 2. Creating Dialogues
+# 2. Dialogue Editor
 
-## Getting started
+## Create Dialogue Asset
 
 You can create a Dialogue Asset in content browser using **Right Click -> Dialogue System -> Dialogue**. Doing this will also create a text file in the same folder by default - it contains exactly the same data as the .uasset. You can change the format of the text file or disable it completely in the dialogue [editor settings](#dialogue-editor-settings).
 
@@ -33,11 +33,13 @@ Create and open a Dialogue to open the graph editor.
 
 The dialogue graph is constructed from different nodes and the edges between them. Some node contains text or texts, others are only there to build up more complicated logical behavior. The edges can represent player choices or in some case they are simply there to modify the flow of the dialogue.
 
-Just like in behavior tree, the **children** of a node are **sorted** based on the **horizontal location** of their visual representation: the one in the left is the first, and the one in the right is the last.
+## Node Indices
 
-Each node has a number in the top right corner: that is the index of the node.
+Just like in the behavior tree, the **children** of a node are **sorted** based on the **horizontal location** of their visual representation: the one in the left is the first, and the one in the right is the last.
 
-![image_0](/uploads/49d3bac0fad678186b6063de74d8f620/image_0.png)
+Each node has a number in the top right corner, that is the index of the node.
+
+![example_node_graph](/uploads/49d3bac0fad678186b6063de74d8f620/image_0.png)
 
 ## Node types
 
