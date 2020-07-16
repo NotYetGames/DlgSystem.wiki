@@ -2,11 +2,10 @@
 
 1. [Feature Showcase](Feature-Showcase)
 2. **[Dialogue Manual](Dialogue-Manual)**
-3. [C++ Short Integration Guide](C---Short-Integration-Guide)
-4. [Example Tutorial](example-tutorial)
+3. [Example Tutorial](example-tutorial)
    * [Example Project](https://bit.ly/DlgProjectExample)
-5. [Tips and Frequent Issues](tips-and-frequent-issues)
-6. **[Changelog](https://bit.ly/DlgSystemChangelog)**
+4. [Tips and Frequent Issues](tips-and-frequent-issues)
+5. **[Changelog](https://bit.ly/DlgSystemChangelog)**
 
 # Community 
 
