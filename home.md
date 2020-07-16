@@ -1,13 +1,12 @@
 # Not Yet: Dialogue System
 
-* [Feature Showcase](Feature-Showcase)
-* [Dialogue Manual](Dialogue-Manual)
-* [C++ Short Integration Guide](C---Short-Integration-Guide)
-* [Example Tutorial](example-tutorial)
-* [Example Project](https://bit.ly/DlgProjectExample)
-
-* [Tips and Frequent Issues](tips-and-frequent-issues)
-* **[Changelog](https://bit.ly/DlgSystemChangelog)**
+1. [Feature Showcase](Feature-Showcase)
+2. [Dialogue Manual](Dialogue-Manual)
+3. [C++ Short Integration Guide](C---Short-Integration-Guide)
+4. [Example Tutorial](example-tutorial)
+   * [Example Project](https://bit.ly/DlgProjectExample)
+5. [Tips and Frequent Issues](tips-and-frequent-issues)
+6. **[Changelog](https://bit.ly/DlgSystemChangelog)**
 
 # Community 
 
