@@ -96,21 +96,22 @@ The tutorial starts from the Top-Down template project. At the end the player ch
     /** Dialogue System interface */
 
 	FName GetParticipantName_Implementation() const override { return DlgParticipantName; }
+	ETextGender GetParticipantGender_Implementation() const override { return ETextGender::Neuter; }
 	FText GetParticipantDisplayName_Implementation(FName ActiveSpeaker) const override { return DlgParticipantDisplayName; }
-	UTexture2D* GetParticipantIcon_Implementation(FName ActiveSpeaker) const override { return DlgParticipantIcon; }
+	UTexture2D* GetParticipantIcon_Implementation(FName ActiveSpeaker, FName ActiveSpeakerState) const override { return DlgParticipantIcon; }
 
-	bool ModifyIntValue_Implementation(const FName& ValueName, bool bDelta, int32 Value) override;
-	bool ModifyFloatValue_Implementation(const FName& ValueName, bool bDelta, float Value) override;
-	bool ModifyBoolValue_Implementation(const FName& ValueName, bool bValue) override;
-	bool ModifyNameValue_Implementation(const FName& ValueName, const FName& NameValue) override;
+	bool ModifyIntValue_Implementation(FName ValueName, bool bDelta, int32 Value) override;
+	bool ModifyFloatValue_Implementation(FName ValueName, bool bDelta, float Value) override;
+	bool ModifyBoolValue_Implementation(FName ValueName, bool bValue) override;
+	bool ModifyNameValue_Implementation(FName ValueName, FName NameValue) override;
 
-	float GetFloatValue_Implementation(const FName& ValueName) const override;
-	int32 GetIntValue_Implementation(const FName& ValueName) const override;
-	bool GetBoolValue_Implementation(const FName& ValueName) const override;
-	FName GetNameValue_Implementation(const FName& ValueName) const override;
+	float GetFloatValue_Implementation(FName ValueName) const override;
+	int32 GetIntValue_Implementation(FName ValueName) const override;
+	bool GetBoolValue_Implementation(FName ValueName) const override;
+	FName GetNameValue_Implementation(FName ValueName) const override;
 
-	bool OnDialogueEvent_Implementation(const FName& EventName) override { return false; }
-	bool CheckCondition_Implementation(const FName& ConditionName) const override { return false; }
+	bool OnDialogueEvent_Implementation(FName EventName) override { return false; }
+	bool CheckCondition_Implementation(FName ConditionName) const override { return false; }
     ```
     Cpp:
     
