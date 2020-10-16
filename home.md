@@ -3,7 +3,7 @@
 1. [Feature Showcase](Feature-Showcase)
 2. **[Dialogue Manual](Dialogue-Manual)**
 3. [Example Tutorial](example-tutorial)
-   * [Example Project](https://bit.ly/DlgProjectExample)
+   * [Example Project](http://bit.ly/NYDlgSystemExample)
 4. [Tips and Frequent Issues](tips-and-frequent-issues)
 5. **[Patch Notes](https://bit.ly/DlgSystemPatchNotes)**
 
