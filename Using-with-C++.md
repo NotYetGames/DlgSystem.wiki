@@ -197,7 +197,7 @@ bool AExampleCharacter::CheckCondition_Implementation(FName ConditionName) const
 }
 ```
 
-# Star Dialogue and advance through it
+# Start Dialogue and advance through it
 
 
 **.h file**
