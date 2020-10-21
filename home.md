@@ -2,7 +2,7 @@
 
 1. [Feature Showcase](Feature-Showcase)
 2. **[Dialogue Manual](Dialogue-Manual)**
-3. [Example Tutorial](example-tutorial)
+3. [Example Tutorial](/Example-Tutorial-Blueprint)
    * [Example Project](http://bit.ly/NYDlgSystemExample)
 4. [[ADVANCED] Using with C++](/Using-with-C--)
 5. [Tips and Frequent Issues](tips-and-frequent-issues)
