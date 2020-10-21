@@ -80,7 +80,7 @@ UTexture2D* DialogueParticipantIcon;
 
 // Context used to control the Dialogue follow
 UPROPERTY(BlueprintReadWrite, Category = Dialogue)
-UDlgContext* DialogueContext;
+UDlgContext* DialogueContext = nullptr;
 
 // Struct used to get/set the Dialogue Values
 UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = Dialogue)
@@ -210,7 +210,7 @@ bool SelectDialogueOption(int32 Index);
 
 // Context used to control the Dialogue follow
 UPROPERTY(BlueprintReadWrite, Category = Dialogue)
-UDlgContext* DialogueContext;
+UDlgContext* DialogueContext = nullptr;
 ```
 
 **.cpp file**
