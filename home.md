@@ -4,8 +4,9 @@
 2. **[Dialogue Manual](Dialogue-Manual)**
 3. [Example Tutorial](example-tutorial)
    * [Example Project](http://bit.ly/NYDlgSystemExample)
-4. [Tips and Frequent Issues](tips-and-frequent-issues)
-5. **[Patch Notes](https://bit.ly/DlgSystemPatchNotes)**
+4. [Using with C++](/Using-with-C--)
+5. [Tips and Frequent Issues](tips-and-frequent-issues)
+6. **[Patch Notes](https://bit.ly/DlgSystemPatchNotes)**
 
 # Community 
 
