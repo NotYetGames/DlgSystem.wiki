@@ -1,10 +1,12 @@
-# 3. Setting up the player character
+[[_TOC_]]
 
-1. Open the `TopDownCharacter` Blueprint. Add the `DlgDialogueParticipant` interface in the `Class Settings` panel.
-![CharBP0](/uploads/3e060770d1e45f077e710eb020038697/CharBP0.PNG)
+## ℹ️ NOTE: An example like here is implemented in the [Example Project](http://bit.ly/NYDlgSystemExample)
 
-2. Open the newly added `GetParticipantName` interface function and create a `Name` variable called `ParticipantName`. The function should return it. Set the value to `MyCharacterName`.
-![CharBP1](/uploads/acc007835a224da47b688cff4e9286b8/CharBP1.PNG)
+## 1. Ensure your Character implements the `DlgDialogueParticipant` interface
+
+![implement_interface_with_annotations](uploads/547cebc52f3478ad9e24c5b86602fd2a/implement_interface_with_annotations.png)
+
+![implement_interface_expanded_with_annotations](uploads/d91c3014185ba725a03c820d2651e1c3/implement_interface_expanded_with_annotations.png)
 
 3. Return to the content browser. Create a new Structure with the name `DlgData`. Add 4 variables (3 maps and a set):
 ![CharBP2](/uploads/41a59fa0fbba8114e98d693784c698ee/CharBP2.PNG)
