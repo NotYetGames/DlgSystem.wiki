@@ -164,7 +164,6 @@ bool AExampleCharacter::ModifyNameValue_Implementation(FName ValueName, FName Na
     return true;
 }
 
-
 float AExampleCharacter::GetFloatValue_Implementation(FName ValueName) const
 {
     return DialogueDataStruct.Floats.Contains(ValueName) ? DialogueDataStruct.Floats[ValueName] : 0.0f;
@@ -195,5 +194,47 @@ bool AExampleCharacter::CheckCondition_Implementation(FName ConditionName) const
 {
     // Used for Dialogue based conditions
     return false;
+}
+```
+
+# Star Dialogue and advance through it
+
+
+**.h file**
+```cpp
+UFUNCTION(BlueprintCallable, Category = Dialogue)
+bool StartDialogue(UDlgDialogue* Dialogue, const TArray<UObject*>& Participants);
+
+UFUNCTION(BlueprintCallable, Category = Dialogue)
+bool SelectDialogueOption(int32 Index);
+
+// Context used to control the Dialogue follow
+UPROPERTY(BlueprintReadWrite, Category = Dialogue)
+UDlgContext* DialogueContext;
+```
+
+**.cpp file**
+```cpp
+bool AExampleCharacter::StartDialogue(UDlgDialogue* Dialogue, const TArray<UObject*>& Participants)
+{
+    DialogueContext = UDlgManager::StartDialogue(Dialogue, Participants);
+    return DialogueContext != nullptr;
+}
+
+bool AExampleCharacter::SelectDialogueOption(int32 Index)
+{
+    if (!DialogueContext || !DialogueContext->IsValidOptionIndex(Index))
+    {
+        return false;
+    }
+    
+    if (!ActiveContext->ChooseOption(Index) || ActiveContext->HasDialogueEnded())
+    {
+        // Dialogue Has Ended
+        ActiveContext = nullptr;
+        return false
+    }
+
+    return true;
 }
 ```
