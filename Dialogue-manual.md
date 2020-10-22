@@ -177,6 +177,9 @@ If you work with C++ check `DlgDialogueParticipant.h`.
 The only function you have to implement in all cases is the `GetParticipantName` - this should return a Name variable which has to be unique inside any Dialogue Asset - the participant is identified with this inside the Dialogue Editor.
 
 #### Used for Event Functions
+
+**:information_source:️ [Example Blueprint Using Dialogue Values](/Example-Blueprint-Using-Dialogue-Values)**
+
 - **OnDialogueEvent** - Used for the event type `Event` 
 - **ModifyNameValue** - Used for the event type `Modify Dialogue Name Value` 
 - **ModifyIntValue** - Used for the event type `Modify Dialogue Int Value` 
@@ -184,6 +187,9 @@ The only function you have to implement in all cases is the `GetParticipantName`
 - **ModifyFloatValue** - Used for the event type `Modify Dialogue Float Value` 
 
 #### Used for Condition Functions
+
+**:information_source:️ [Example Blueprint Using Dialogue Values](/Example-Blueprint-Using-Dialogue-Values)**
+
 - **GetNameValue** - Used for the condition type `Check Dialogue Name Value` 
 - **GetIntValue** - Used for the condition type `Check Dialogue Int Value`
 - **GetFloatValue** - Used for the condition type `Check Dialogue Float Value`
