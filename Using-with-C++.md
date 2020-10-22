@@ -45,7 +45,7 @@ public:
 
 # Inherit and implement `IDlgDialogueParticipant` interface
 
-## Add headers the top of your `Character` class:
+## Add headers the top of your `Character` class
 ```cpp
 // This file contains the FDialogueDataValues struct we created above
 #include "ExampleDialogueData.h"
