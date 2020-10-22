@@ -154,14 +154,37 @@ For modify class variables please check the [Reflection Variables section](#refl
 
 ## Participants
 
-To start a dialogue some of your objects (e.g. your player character class/blueprint) need to implement the `DlgDialogueParticipant` interface. It supports both C++ and blueprint. If you 
-work with C++ check `DlgDialogueParticipant.h`. In Blueprint you will get the functions you have to implement if you added the interface to the class using the Class Settings.
+To start a dialogue some of your objects (e.g. your player character class/blueprint) need to implement the `DlgDialogueParticipant` interface. It supports both C++ and Blueprints. 
 
-![dialogue_interfaces](uploads/caf8169c7a23ad092f984c4894fceaea/dialogue_interfaces.png)
+In Blueprint you will get the functions you have to implement if you added the interface to the class using the Class Settings.
 
-The only function you have to implement in all case is the `GetParticipantName` - this should return a Name variable which has to be unique inside any Dialogue Asset - the participant is identified with this inside the Dialogue Editor.
+If you work with C++ check `DlgDialogueParticipant.h`. 
 
-The other functions are optional. The variable getters and the `CheckCondition` function are used by the conditions, the variable modifiers and the `OnDialogueEvent` function are used by the events. The rest (`GetParticipantDisplayName`, `GetParticipantIco`n, etc.) can be used to get those extra informations from the active participant from the dialogue context.
+### Ensure your Character implements the `DlgDialogueParticipant` interface
+
+![implement_interface_with_annotations](uploads/0960b953b4c9e19cefd8381b2a1e4789/implement_interface_with_annotations.png)
+
+![implement_interface_expanded_with_annotations](uploads/b52eccf0fb2d309eade47b32c3b46a15/implement_interface_expanded_with_annotations.png)
+
+
+### Functions
+
+![ParticipantInterface](uploads/83cd8d4b135dd6b0b093d78a34fad1b2/ParticipantInterface.png)
+
+
+#### Implement `GetParticipantName`
+
+The only function you have to implement in all cases is the `GetParticipantName` - this should return a Name variable which has to be unique inside any Dialogue Asset - the participant is identified with this inside the Dialogue Editor.
+
+#### Other Functions
+
+- **GetParticipantDisplayName** - Extra Information, UI name of this participant, what is displayed inside the UI`
+- **GetParticipantGender** - May be used for formatted node texts, check [HERE](https://docs.unrealengine.com/en-us/Gameplay/Localization/Formatting) for more information
+- **GetParticipantIcon** - Extra Information, Participant icon to display
+- **CheckCondition** - Used for the `Check Dialogue Named Condition`
+- **GetFloatValue** - Used for the `Check Dialogue Float Value` condition
+- **GetIntValue** - Used for the `Check Dialogue Int Value` condition
+
 
 ## Dialogue Control
 
