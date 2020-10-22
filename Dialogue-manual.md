@@ -14,15 +14,13 @@ The **Dialogue Memory** will contain the visited nodes for each dialogue - this 
 
 **Both UI and serialization are outside of the scope of this plugin - we found them way too game specific to be included.**
 
-# 2. Dialogue Editor
+# 2. Dialogue
 
-## Create Dialogue Asset
+## Creation
 
-You can create a Dialogue Asset in content browser using **Right Click -> Dialogue System -> Dialogue**. Doing this will also create a text file in the same folder by default - it contains exactly the same data as the .uasset. You can change the format of the text file or disable it completely in the dialogue [editor settings](#dialogue-editor-settings).
+Create Dialogue Asset with **Right Click -> Dialogue System -> Dialogue**.
 
-Create and open a Dialogue to open the graph editor.
-
-![create_dialogue](uploads/a4d58e0aef2081e2fdbebf8130ead911/create_dialogue.png)
+![Export_CreateDialogue](uploads/7a72fc9ccb9ddf2be72fc54245b6369a/Export_CreateDialogue.png)
 
 The dialogue graph is constructed from different nodes and the edges between them. Some node contains text or texts, others are only there to build up more complicated logical behavior. The edges can represent player choices or in some case they are simply there to modify the flow of the dialogue.
 
