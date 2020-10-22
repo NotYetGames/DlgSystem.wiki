@@ -8,9 +8,9 @@
 
 ![implement_interface_expanded_with_annotations](uploads/d91c3014185ba725a03c820d2651e1c3/implement_interface_expanded_with_annotations.png)
 
-## 2. Create or Use a Blueprint Struct
+## 2. Create a Blueprint Struct
 
-ℹ️  An example struct you can copy is also in the [Example Project](http://bit.ly/NYDlgSystemExample)
+ℹ️  An example struct `Dlg_Data_Struct` you can copy is also in the [Example Project](http://bit.ly/NYDlgSystemExample)
 
 ### Copy the Struct from the Plugin Content
 
@@ -22,8 +22,16 @@
 
 ### Create New Struct
 
-3. Return to the content browser. Create a new Structure with the name `DlgData`. Add 4 variables (3 maps and a set):
-![CharBP2](/uploads/41a59fa0fbba8114e98d693784c698ee/CharBP2.PNG)
+- Create new asset from the content browser -> **Blueprints** -> **Structure**
+- Add 4 new variables, make **Save Game** to be checked for all of them.
+    - **Integers** - Map (Dictionary) from `Name` to `Integer`
+    - **Floats** - Map (Dictionary) from `Name` to `Float`
+    - **Names** - Map (Dictionary) from `Name` to `Name`
+    - **TrueBools** - Set of `Name`
+
+![Export_NewBlueprintStruct](uploads/7a3c8308698c51cf39771ccbdb342a2b/Export_NewBlueprintStruct.png)
+
+## 3. Implement Participant Interface Functions
 
 4. Go back to the character blueprint. Add a new variable with the name `DlgData`, set the type to `DlgData`.
 
