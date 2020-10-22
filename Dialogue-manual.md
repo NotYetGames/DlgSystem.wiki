@@ -209,7 +209,7 @@ You can get the active node data and the currently available options from the co
 
 If it is possible that the result of the conditions can change during the dialogue after a node became available but before the user picked an option the active options can be refreshed via the `ReevaluateChildren` function.
 
-Once the player selected an option you can call `ChooseChild()` with the selected option index to proceed the dialogue. If the function returns with false the dialogue is ended and the context must be dropped.
+Once the player selected an option you can call `ChooseOption` with the selected option index to proceed the dialogue. If the function returns with false the dialogue is ended and the context must be dropped.
 
 ## Dialogue Memory
 
