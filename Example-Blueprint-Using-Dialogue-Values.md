@@ -8,6 +8,20 @@
 
 ![implement_interface_expanded_with_annotations](uploads/d91c3014185ba725a03c820d2651e1c3/implement_interface_expanded_with_annotations.png)
 
+## 2. Create or Use a Blueprint Struct
+
+ℹ️  An example struct you can copy is also in the [Example Project](http://bit.ly/NYDlgSystemExample)
+
+### Copy the Struct from the Plugin Content
+
+- In the content Browser Press **View Options** -> **Show Plugin Content**
+- Navigate to the **DlgSystem Content**
+- Copy the **Example_Struct_DialogueData** to your Project Content Folder
+
+![Export_ExampleBlueprintStruct](uploads/b59bc09570f7061950838a160ee8e2d1/Export_ExampleBlueprintStruct.png)
+
+### Create New Struct
+
 3. Return to the content browser. Create a new Structure with the name `DlgData`. Add 4 variables (3 maps and a set):
 ![CharBP2](/uploads/41a59fa0fbba8114e98d693784c698ee/CharBP2.PNG)
 
