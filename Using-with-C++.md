@@ -62,7 +62,7 @@ public:
 class AExampleCharacter : public ACharacter, public IDlgDialogueParticipant
 ```
 
-## Add variables to your `Character` class:
+## Add variables to your `Character` class
 ```cpp
 // Name of this participant
 // Used for GetParticipantName
@@ -87,7 +87,7 @@ UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = Dialogue)
 FDialogueDataValues DialogueDataStruct;
 ```
 
-## Override the `IDlgDialogueParticipant` interface functions:
+## Override the `IDlgDialogueParticipant` interface functions
 
 **.h file**
 ```cpp
