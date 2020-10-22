@@ -45,9 +45,5 @@
 
 ### Implement `Modify...` functions
 
-![function_ModifyNameValue](uploads/f6e818e81f988ce149a0b39dae4163e2/function_ModifyNameValue.png)
-![function_ModifyIntValue](uploads/27f27ba0ff30582d1c0b2d3bc0ebbd06/function_ModifyIntValue.png)
-![function_ModifyFloatValue](uploads/216eafaa00bc181623318467c03abd63/function_ModifyFloatValue.png)
-![function_ModifyBoolValue](uploads/be78bc7fc11bb39e9cb38c5d0a8a3ace/function_ModifyBoolValue.png)
-
+![Export_ImplementBlueprint_Participant_ModifyFunctions](uploads/8a385782088cf3013da4f7290e00924c/Export_ImplementBlueprint_Participant_ModifyFunctions.png)
 
