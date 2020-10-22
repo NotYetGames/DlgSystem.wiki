@@ -178,13 +178,17 @@ The only function you have to implement in all cases is the `GetParticipantName`
 
 #### Other Functions
 
+
+
+- **GetNameValue** - Used for the condition type `Check Dialogue Name Value` 
+- **GetIntValue** - Used for the condition type `Check Dialogue Int Value`
+- **GetFloatValue** - Used for the condition type `Check Dialogue Float Value`
+- **GetBoolValue** - Used for the condition type `Check Dialogue Bool Value`
+- **CheckCondition** - Used for the condition type `Check Dialogue Named Condition`
+
+- **GetParticipantIcon** - Extra Information, Participant icon to display
 - **GetParticipantDisplayName** - Extra Information, UI name of this participant, what is displayed inside the UI`
 - **GetParticipantGender** - May be used for formatted node texts, check [HERE](https://docs.unrealengine.com/en-us/Gameplay/Localization/Formatting) for more information
-- **GetParticipantIcon** - Extra Information, Participant icon to display
-- **CheckCondition** - Used for the `Check Dialogue Named Condition`
-- **GetFloatValue** - Used for the `Check Dialogue Float Value` condition
-- **GetIntValue** - Used for the `Check Dialogue Int Value` condition
-
 
 ## Dialogue Control
 
