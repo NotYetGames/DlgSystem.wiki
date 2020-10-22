@@ -172,20 +172,25 @@ If you work with C++ check `DlgDialogueParticipant.h`.
 ![ParticipantInterface](uploads/83cd8d4b135dd6b0b093d78a34fad1b2/ParticipantInterface.png)
 
 
-#### Implement `GetParticipantName`
+#### Implement `GetParticipantName` Function
 
 The only function you have to implement in all cases is the `GetParticipantName` - this should return a Name variable which has to be unique inside any Dialogue Asset - the participant is identified with this inside the Dialogue Editor.
 
-#### Other Functions
+#### Used for Event Functions
+- **OnDialogueEvent** - Used for the event type `Event` 
+- **ModifyNameValue** - Used for the event type `Modify Dialogue Name Value` 
+- **ModifyIntValue** - Used for the event type `Modify Dialogue Int Value` 
+- **ModifyBoolValue** - Used for the event type `Modify Dialogue Bool Value` 
+- **ModifyFloatValue** - Used for the event type `Modify Dialogue Float Value` 
 
-
-
+#### Used for Condition Functions
 - **GetNameValue** - Used for the condition type `Check Dialogue Name Value` 
 - **GetIntValue** - Used for the condition type `Check Dialogue Int Value`
 - **GetFloatValue** - Used for the condition type `Check Dialogue Float Value`
 - **GetBoolValue** - Used for the condition type `Check Dialogue Bool Value`
 - **CheckCondition** - Used for the condition type `Check Dialogue Named Condition`
 
+#### Extra Info Functions
 - **GetParticipantIcon** - Extra Information, Participant icon to display
 - **GetParticipantDisplayName** - Extra Information, UI name of this participant, what is displayed inside the UI`
 - **GetParticipantGender** - May be used for formatted node texts, check [HERE](https://docs.unrealengine.com/en-us/Gameplay/Localization/Formatting) for more information
