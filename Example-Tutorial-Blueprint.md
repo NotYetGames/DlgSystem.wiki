@@ -1,17 +1,19 @@
 [[_TOC_]]
 
+## ℹ️ NOTE: The FINAL [Example Project is here](http://bit.ly/NYDlgSystemExample)
+
 # 1. Introduction
 
 The purpose of this tutorial is to teach you how to use the dialogue system and how to integrate it into your own project.
 
+The tutorial starts from the **Third Person template project**. 
 
-The tutorial starts from the Top-Down template project. At the end the player character will be able to talk to our NPC Mr. Cube and ask him to change his color. Mr. Cube will be happy to do that at the first few times, then he gets annoyed and won't change his color anymore.
+At the end the player character will be able to talk to our NPC, Mr. Cube and ask him to change his color. Mr. Cube will be happy to do that at the first few times, then he gets annoyed and won't change his color anymore.
 
 
 # 2. Getting started
 
-1. Create new project using the Top-Down C++ template with the name DlgExample.
-
+1. Create new project using the **Third Person Blueprint template project** with the name DlgExample.
 2. Install plugin from marketplace / Get the plugin source from our repository.
 
 
