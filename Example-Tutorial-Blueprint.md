@@ -19,7 +19,7 @@ At the end the player character will be able to talk to our NPC, Mr. Cube and as
 
 ### a. Create a new NPC `Blueprint`
 
-- Create a new **Blueprint** based on `Actor` with the name `MrCube`. 
+- Create a new **Blueprint** based on `Actor` with the name `BP_MrCube`. 
 - Open the **Blueprint**, add a `Cube` component.
 - Go the the `Class Settings` to add the `DlgDialogueParticipant` interface to the implemented interfaces list.
 
@@ -149,12 +149,30 @@ This will increase the `ColorChangeRequestCount` variable each time the dialogue
 
 ![SetupMrCube_Dialogue_EndNodes_With_Event](uploads/6616e3afc89fd5a18acd3b71d4586da6/SetupMrCube_Dialogue_EndNodes_With_Event.png)
 
+### l. Make Cube NPC **Blueprint** change his Color
 
-13. Time to make Mr. Cube change his color. Save the Dialogue and go to the MrCube Blueprint. Open the OnDialogueEvent function. Place the `Switch on Relevant Dialogue Event` node - it lists the event names associated with Mr. Cube and works as a normal switch node.
-![Cube13](/uploads/c7b9c68761505afd390da2f113af9f9b/Cube13.PNG)
+- Open the `BP_MrCube` **Blueprint**
+- Create a new **Function** with the Name `SetCubeColor`
+     - Add a new Parameter named `Color` of type `Vector`
+     - Call `SetVectorParameterValueOnMaterials` on the Cube with the `Color` input
+         - Set the `Parameter Name` to `Color`
 
-14. Call the SetVectorParameterValueOnMaterial function based on the input event to change the `Color` parameter.
-![Cube14](/uploads/1278ffb034e8166c4a9b79f306aaa1b8/Cube14.PNG)
+![Export_SetupMrCube_SetCubeColor](uploads/f562b4898449d03f71897a1629ed070a/Export_SetupMrCube_SetCubeColor.png)
+
+- Create a New **Material** like in the picture below and set it on the `Cube` Component of the `BP_MrCube` **Blueprint**
+
+![Material_MrCube](uploads/e54f375848134afca641e486cdb9eb09/Material_MrCube.png)
+
+- In the `BP_MrCube` **Blueprint** open the `OnDialogueEvent` **Function**
+- Place the `Switch on Relevant Dialogue Event` node - it lists the event names associated with Mr. Cube and works as a normal switch node.
+
+![Export_SetupMrCube_SwitchOnRelevantDialogueEvent](uploads/e11ff6f19e6b1429f0494c89fe8339ba/Export_SetupMrCube_SwitchOnRelevantDialogueEvent.png)
+
+- Call `SetCubeColor` depending on Event Name
+
+![SetupMrCube_OnDialogueEvent](uploads/19d6839f28be7279b312eaae67701a8f/SetupMrCube_OnDialogueEvent.png)
+
+# 4. Setting up the Player and collision with the NPC
 
 1. Open the `TopDownController` Blueprint and add a `DlgContext` variable. Make it public.
 ![tc0](/uploads/c98ab9bb26f09bd8da3c794cb0e875a6/tc0.png)
@@ -165,7 +183,9 @@ This will increase the `ColorChangeRequestCount` variable each time the dialogue
 3. Add the `SelectDialogueOption`function.
 ![function_SelectDialogueOption](uploads/d48f54dc54f2693bb7bf9bb29fd20483/function_SelectDialogueOption.png)
 
+
 # 5. Starting the dialogue
+
 1. Open MrCube Blueprint and add a `DlgDialogue` variable. Set the default value to `DlgMrCube`.
 2. Add a `SphereCollision Component`, and a Component Begin Overlap event.
 3. Setup the event based on the image
