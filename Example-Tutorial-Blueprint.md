@@ -1,6 +1,6 @@
 [[_TOC_]]
 
-## ℹ️ NOTE: The FINAL [Example Project is here](http://bit.ly/NYDlgSystemExample)
+# ℹ️ NOTE: The FINAL [Example Project is here](http://bit.ly/NYDlgSystemExample)
 
 # 1. Introduction
 
@@ -17,7 +17,7 @@ At the end the player character will be able to talk to our NPC, Mr. Cube and as
  
 # 3. Setting up an NPC and a Dialogue
 
-### a. Create a new NPC `Blueprint`
+## a. Create a new NPC `Blueprint`
 
 - Create a new **Blueprint** based on `Actor` with the name `BP_MrCube`. 
 - Open the **Blueprint**, add a `Cube` component.
@@ -25,14 +25,14 @@ At the end the player character will be able to talk to our NPC, Mr. Cube and as
 
 ![Export_SetupMrCube](uploads/a0ea51b24f2357dc877ec95b5a85b5d0/Export_SetupMrCube.png)
 
-### b. Implement the `GetParticipantName` Function
+## b. Implement the `GetParticipantName` Function
 
 - Open the `GetParticipantName` function 
 - Create a `DialogueParticipantName` variable on the **Blueprint** and Set the value to `MrCube`.
 
 ![Export_SetupMrCube_GetParticipant](uploads/24c30f8ff11dd964b4458842e18124fc/Export_SetupMrCube_GetParticipant.png)
 
-### c. Create & Open `Dialogue`
+## c. Create & Open `Dialogue`
 
 - Switch to the content browser
 - Create a **Dialogue** asset with the name `Dlg_MrCube`
@@ -41,14 +41,14 @@ At the end the player character will be able to talk to our NPC, Mr. Cube and as
 
 ![Export_CreateDialogue](uploads/26299fdef2c2c67c736e3f3bfaaad61e/Export_CreateDialogue.png)
 
-### d. Setup `Participant Name` and `Text` on first Node
+## d. Setup `Participant Name` and `Text` on first Node
 
 - With the recently added node selected, set the `Participant Name` to `MrCube`
 - Set the `Text` to `I am Mr. Cube! What can I do for you?`
 
 ![Export_SetupMrCube_Dialogue_FirstNode](uploads/035ddddbe61816ec0593b3d20eb5efb0/Export_SetupMrCube_Dialogue_FirstNode.png)
 
-### e. Setup first Node enter condition and create second Node
+## e. Setup first Node enter condition and create second Node
 
 - Create a new `Speech node` and place it on the right of our first Node. 
     - Set the `Participant Name` to `MrCube`
@@ -66,7 +66,7 @@ This setup will make sure that `MrCube` will say his name only the first time th
 
 ![Export_SetupMrCube_Dialogue_EnterCondition_FirstNode](uploads/6c49fa5d318f4f44f2a9e17a60102ad3/Export_SetupMrCube_Dialogue_EnterCondition_FirstNode.png)
 
-### f. Setup Player Node and first End Node
+## f. Setup Player Node and first End Node
 
 - Add a `Speech Node` child from `Node 0`
     - Set the `Participant Name` to `Player`
@@ -78,7 +78,7 @@ This setup will make sure that `MrCube` will say his name only the first time th
 
 ![Export_SetupMrCube_Dialogue_SetupPlayerNode_And_FirstEndNode](uploads/ea86f9b677002f030475522468ad6845/Export_SetupMrCube_Dialogue_SetupPlayerNode_And_FirstEndNode.png)
 
-### g. Add Selector Node and the two Speech Nodes
+## g. Add Selector Node and the two Speech Nodes
 
 - Add a `Selector Node` child from Node 2
     - Set the `Participant Name` to `MrCube`
@@ -94,7 +94,7 @@ This setup will make sure that `MrCube` will say his name only the first time th
 
 ![SetupMrCube_Dialogue_SelectorNode](uploads/30ae72630e780935268d0c5ab91a1568/SetupMrCube_Dialogue_SelectorNode.png)
 
-### h. Add `ColorChangeRequestCount` Variable to the NPC **Blueprint**
+## h. Add `ColorChangeRequestCount` Variable to the NPC **Blueprint**
 
 - Open the `MrCube` NPC **Blueprint**
 - Add a new `Variable` named `ColorChangeRequestCount`
@@ -103,7 +103,7 @@ This setup will make sure that `MrCube` will say his name only the first time th
 
 ![SetupMrCube_ColorChangeRequestCount](uploads/b25abe9fc576ee3757effea12ac2e831/SetupMrCube_ColorChangeRequestCount.png)
 
-### i. Setup `ColorChangeRequestCount` Edge Condition
+## i. Setup `ColorChangeRequestCount` Edge Condition
 
 - Select the Edge from `Node 4` to `Node 5`
     - Add a new `Condition`
@@ -123,7 +123,7 @@ This `ColorChangeRequestCount` variable will be Modified by the **Dialogue** in 
 
 ![SetupMrCube_Dialogue_EdgeCondition_From_SelectorNode](uploads/43d10d08e6fac3ebde14e14504a9a17d/SetupMrCube_Dialogue_EdgeCondition_From_SelectorNode.png)
 
-### j. Setup `ColorChangeRequestCount` Node Enter Event
+## j. Setup `ColorChangeRequestCount` Node Enter Event
 
 - Select the `Speech Node 5`
     - Add a new `Enter Event`
@@ -137,7 +137,7 @@ This will increase the `ColorChangeRequestCount` variable each time the dialogue
 
 ![Export_SetupMrCube_Dialogue_NodeEnterCondition_From_SelectorNode](uploads/75b7b6132dfbc56c4149a265538ee055/Export_SetupMrCube_Dialogue_NodeEnterCondition_From_SelectorNode.png)
 
-### k. Setup Final End Nodes
+## k. Setup Final End Nodes
 
 - Add an `End Node` child from the `Speech Node 6`
 - Add **three** `End Node` children from `Speech Node 5`
@@ -149,7 +149,7 @@ This will increase the `ColorChangeRequestCount` variable each time the dialogue
 
 ![SetupMrCube_Dialogue_EndNodes_With_Event](uploads/6616e3afc89fd5a18acd3b71d4586da6/SetupMrCube_Dialogue_EndNodes_With_Event.png)
 
-### l. Make Cube NPC **Blueprint** change his Color
+## l. Make Cube NPC **Blueprint** change his Color
 
 - Open the `BP_MrCube` **Blueprint**
 - Create a new **Function** with the Name `SetCubeColor`
@@ -173,6 +173,8 @@ This will increase the `ColorChangeRequestCount` variable each time the dialogue
 ![SetupMrCube_OnDialogueEvent](uploads/19d6839f28be7279b312eaae67701a8f/SetupMrCube_OnDialogueEvent.png)
 
 # 4. Setting up the Player and collision with the NPC
+
+## a. 
 
 1. Open the `TopDownController` Blueprint and add a `DlgContext` variable. Make it public.
 ![tc0](/uploads/c98ab9bb26f09bd8da3c794cb0e875a6/tc0.png)
