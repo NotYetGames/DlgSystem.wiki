@@ -30,7 +30,7 @@ At the end the player character will be able to talk to our NPC, Mr. Cube and as
 - Open the `GetParticipantName` function 
 - Create a `DialogueParticipantName` variable on the **Blueprint** and Set the value to `MrCube`.
 
-![Export_SetupMrCube_Dialogue_FirstNode](uploads/f85441400556e1a2bacb6d387c4e2a47/Export_SetupMrCube_Dialogue_FirstNode.png)
+![Export_SetupMrCube_GetParticipant](uploads/24c30f8ff11dd964b4458842e18124fc/Export_SetupMrCube_GetParticipant.png)
 
 ### c. Create & Open `Dialogue`
 
@@ -68,15 +68,15 @@ This setup will make sure that `MrCube` will say his name only the first time th
 
 ### f. Setup Player Node and first End Node
 
-- Add a `Speech Node` from `Node 0`
+- Add a `Speech Node` child from `Node 0`
     - Set the `Participant Name` to `Player`
-    - Set the `Text` to `Good to See you again!`
+    - Set the `Text` to `Could you change your color?`
+- Add a `End Node` child from `Node 0`
+- Make edge from `Node 1` to the newly created Nodes: `Node 2` and `Node 3`
+- On the edges leading to `Node 2` set the `Text` to `Ask him to change his color`
+- On the edges leading to `Node 3` set the `Text` to `Leave`
 
-8. Add an `End node` as the child of the `Speech node`, and set the text of the edge to `Leave`
-![Cube8](/uploads/d58f2463a80368a144f4a6c96969e057/Cube8.PNG)
-
-9. Setup a new `Speech node` and edge based on the image. The `ParticipantName` of the node should be `MyCharacterName`.
-![Cube9](/uploads/4139af4533f44240030ce77c89c9e89a/Cube9.PNG)
+![Export_SetupMrCube_Dialogue_SetupPlayerNode_And_FirstEndNode](uploads/ea86f9b677002f030475522468ad6845/Export_SetupMrCube_Dialogue_SetupPlayerNode_And_FirstEndNode.png)
 
 10. Add the `Selector node` (the aqua one in the image), the two Speech nodes and the End node and place the edges based on the image. Select the edge with the icon in it and add the condition. This will check the `ColorChangeRequest` variable (you will have to type it the first time you use it) of the player character. If it is less than or equal to 3 Mr. Cube will be happy to change his color. This selector node automatically select the first child with satisfied conditions - so each time the player asks Mr. Cube to change its color it will either say the text of Node 6 or Node 7 depending on the variable value. The value will be modified by the dialogue in step 12.
 ![Cube10](/uploads/3e13f70d269c297f9fc06a7ea264af3e/Cube10.PNG)
