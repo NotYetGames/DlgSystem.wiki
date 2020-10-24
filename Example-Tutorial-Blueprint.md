@@ -103,7 +103,7 @@ This setup will make sure that `MrCube` will say his name only the first time th
 
 ![SetupMrCube_ColorChangeRequestCount](uploads/b25abe9fc576ee3757effea12ac2e831/SetupMrCube_ColorChangeRequestCount.png)
 
-### j. Setup `ColorChangeRequestCount` Edge Condition
+### i. Setup `ColorChangeRequestCount` Edge Condition
 
 - Select the Edge from `Node 4` to `Node 5`
     - Add a new `Condition`
@@ -123,7 +123,7 @@ This `ColorChangeRequestCount` variable will be Modified by the **Dialogue** in 
 
 ![SetupMrCube_Dialogue_EdgeCondition_From_SelectorNode](uploads/43d10d08e6fac3ebde14e14504a9a17d/SetupMrCube_Dialogue_EdgeCondition_From_SelectorNode.png)
 
-### k. Setup `ColorChangeRequestCount` Node Enter Event
+### j. Setup `ColorChangeRequestCount` Node Enter Event
 
 - Select the `Speech Node 5`
     - Add a new `Enter Event`
@@ -137,8 +137,18 @@ This will increase the `ColorChangeRequestCount` variable each time the dialogue
 
 ![Export_SetupMrCube_Dialogue_NodeEnterCondition_From_SelectorNode](uploads/75b7b6132dfbc56c4149a265538ee055/Export_SetupMrCube_Dialogue_NodeEnterCondition_From_SelectorNode.png)
 
-11. Add the three End nodes. Set the edge texts to `Red`, `Green` and `Blue` from left to right. Add an enter event to the three end nodes. The Participant Name and the Event Type should be the same. Set the `Event Name` to `ColorToRed`, `ColorToGreen`, `ColorToBlue` from left to right.
-![Cube11](/uploads/b4bcf10083752aa8ec25f70d0a7acfcb/Cube11.PNG)
+### k. Setup Final End Nodes
+
+- Add an `End Node` child from the `Speech Node 6`
+- Add **three** `End Node` children from `Speech Node 5`
+    - Set the Edge `Text` in this order from left to right: `Red`, `Green`, `Blue`
+    - Add an `Enter Event` to all three Nodes
+        - The `Participant Name` should be `MrCube`
+        - The `Event Type` should be `Event`
+    - Set the `Event Name` in this order from left to right: `ColorToRed`, `ColorToGreen`, `ColorToBlue`
+
+![SetupMrCube_Dialogue_EndNodes_With_Event](uploads/6616e3afc89fd5a18acd3b71d4586da6/SetupMrCube_Dialogue_EndNodes_With_Event.png)
+
 
 13. Time to make Mr. Cube change his color. Save the Dialogue and go to the MrCube Blueprint. Open the OnDialogueEvent function. Place the `Switch on Relevant Dialogue Event` node - it lists the event names associated with Mr. Cube and works as a normal switch node.
 ![Cube13](/uploads/c7b9c68761505afd390da2f113af9f9b/Cube13.PNG)
