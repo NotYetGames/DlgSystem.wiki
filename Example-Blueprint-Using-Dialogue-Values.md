@@ -4,8 +4,6 @@
 
 ## 1. Ensure your Character implements the `DlgDialogueParticipant` interface
 
-![Export_implement_interface](uploads/dcfc5a69bb6920e11b749fd859da87e6/Export_implement_interface.png)
-
 ![Export_implement_interface_expanded](uploads/53b1a8b6cc3b12a465139f25709f1754/Export_implement_interface_expanded.png)
 
 ## 2. Create a Blueprint Struct
