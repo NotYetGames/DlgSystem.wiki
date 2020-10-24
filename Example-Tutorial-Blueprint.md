@@ -172,9 +172,32 @@ This will increase the `ColorChangeRequestCount` variable each time the dialogue
 
 ![SetupMrCube_OnDialogueEvent](uploads/19d6839f28be7279b312eaae67701a8f/SetupMrCube_OnDialogueEvent.png)
 
-# 4. Setting up the Player and collision with the NPC
+# 4. Setting up the Player and Starting the Dialogue
 
-## a. 
+## a. Implement the `DlgDialogueParticipant` Interface on the Player **Blueprint**
+
+- Open the Player **Blueprint** (for example `BP_ThirdPersonCharacter`)
+- Go the the `Class Settings` to add the `DlgDialogueParticipant` interface to the implemented interfaces list.
+- Add the `DialogueContext` Variable of type `DlgContext`
+- Add the `DialogueParticipantName` Variable of type `Name` and set the Value after compiling the Blueprint to `Player`
+- Implement the `GetParticipantName` Function
+
+![Export_SetupPlayer_GetParticipantName](uploads/faaf9776c93e99ef8b5550c4d513f237/Export_SetupPlayer_GetParticipantName.png)
+
+## b. Create the `StartDialogueWithNPC` Custom Event on the Player **Blueprint**
+
+- Open the `EventGraph` of your Player **Blueprint**
+- Add a `Custom Event` with the Name `StartDialogueWithNPC`
+- Set the following inputs
+    - `Dialogue` of type `DlgDialogue`
+    - `NPC` of type `Object`
+- Start the Dialogue by calling `StartDialogue`
+- Set the `DialogueContext` Variable of the **Blueprint** from the return of the `StartDialogue`
+
+![Blueprint_AddCustomEvent](uploads/edf6e5d95c3f43a369bbc89b2eb56929/Blueprint_AddCustomEvent.png)
+
+![SetupPlayer_StartDialogueWithNPC_Partial](uploads/e5d5c25e7ee500fd701a515fa85732e7/SetupPlayer_StartDialogueWithNPC_Partial.png)
+
 
 1. Open the `TopDownController` Blueprint and add a `DlgContext` variable. Make it public.
 ![tc0](/uploads/c98ab9bb26f09bd8da3c794cb0e875a6/tc0.png)
