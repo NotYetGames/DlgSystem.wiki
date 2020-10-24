@@ -174,7 +174,7 @@ This will increase the `ColorChangeRequestCount` variable each time the dialogue
 
 # 4. Setting up the Player 
 
-## a. Implement the `DlgDialogueParticipant` Interface
+## a. Implement the `DlgDialogueParticipant` Interface & `GetParticipantName` Function
 
 - Open the Player **Blueprint** (for example `BP_ThirdPersonCharacter`)
 - Go the the `Class Settings` to add the `DlgDialogueParticipant` interface to the implemented interfaces list.
