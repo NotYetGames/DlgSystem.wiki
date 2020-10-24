@@ -162,10 +162,7 @@ If you work with C++ check `DlgDialogueParticipant.h`.
 
 ### Ensure your Character implements the `DlgDialogueParticipant` interface
 
-![implement_interface_with_annotations](uploads/0960b953b4c9e19cefd8381b2a1e4789/implement_interface_with_annotations.png)
-
-![implement_interface_expanded_with_annotations](uploads/b52eccf0fb2d309eade47b32c3b46a15/implement_interface_expanded_with_annotations.png)
-
+![Export_implement_interface_expanded](uploads/53b1a8b6cc3b12a465139f25709f1754/Export_implement_interface_expanded.png)
 
 ### Functions
 
