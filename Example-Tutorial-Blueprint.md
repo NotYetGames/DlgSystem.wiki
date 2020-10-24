@@ -121,7 +121,7 @@ This selector node automatically select the first child with satisfied condition
 
 This `ColorChangeRequestCount` variable will be Modified by the **Dialogue** in the next step.
 
-![SetupMrCube_Dialogue_EdgeCondition_From_SelectorNode](uploads/4831619d8abe8ecba5ebf947015d1f6a/SetupMrCube_Dialogue_EdgeCondition_From_SelectorNode.png)
+![SetupMrCube_Dialogue_EdgeCondition_From_SelectorNode](uploads/43d10d08e6fac3ebde14e14504a9a17d/SetupMrCube_Dialogue_EdgeCondition_From_SelectorNode.png)
 
 ### k. Setup `ColorChangeRequestCount` Node Enter Event
 
@@ -135,9 +135,7 @@ This `ColorChangeRequestCount` variable will be Modified by the **Dialogue** in 
 
 This will increase the `ColorChangeRequestCount` variable each time the dialogue enters this node. 
 
-![Cube12](/uploads/1da2e0d95f876ff7dac275b0554a67d3/Cube12.PNG)
-
-
+![Export_SetupMrCube_Dialogue_NodeEnterCondition_From_SelectorNode](uploads/75b7b6132dfbc56c4149a265538ee055/Export_SetupMrCube_Dialogue_NodeEnterCondition_From_SelectorNode.png)
 
 11. Add the three End nodes. Set the edge texts to `Red`, `Green` and `Blue` from left to right. Add an enter event to the three end nodes. The Participant Name and the Event Type should be the same. Set the `Event Name` to `ColorToRed`, `ColorToGreen`, `ColorToBlue` from left to right.
 ![Cube11](/uploads/b4bcf10083752aa8ec25f70d0a7acfcb/Cube11.PNG)
