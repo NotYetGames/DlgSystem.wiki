@@ -172,9 +172,9 @@ This will increase the `ColorChangeRequestCount` variable each time the dialogue
 
 ![SetupMrCube_OnDialogueEvent](uploads/19d6839f28be7279b312eaae67701a8f/SetupMrCube_OnDialogueEvent.png)
 
-# 4. Setting up the Player and Starting the Dialogue
+# 4. Setting up the Player 
 
-## a. Implement the `DlgDialogueParticipant` Interface on the Player **Blueprint**
+## a. Implement the `DlgDialogueParticipant` Interface
 
 - Open the Player **Blueprint** (for example `BP_ThirdPersonCharacter`)
 - Go the the `Class Settings` to add the `DlgDialogueParticipant` interface to the implemented interfaces list.
@@ -184,7 +184,7 @@ This will increase the `ColorChangeRequestCount` variable each time the dialogue
 
 ![Export_SetupPlayer_GetParticipantName](uploads/faaf9776c93e99ef8b5550c4d513f237/Export_SetupPlayer_GetParticipantName.png)
 
-## b. Create the `StartDialogueWithNPC` Custom Event on the Player **Blueprint**
+## b. Create the `StartDialogueWithNPC` Custom Event
 
 - Open the `EventGraph` of your Player **Blueprint**
 - Add a `Custom Event` with the Name `StartDialogueWithNPC`
@@ -192,21 +192,22 @@ This will increase the `ColorChangeRequestCount` variable each time the dialogue
     - `Dialogue` of type `DlgDialogue`
     - `NPC` of type `Object`
 - Start the Dialogue by calling `StartDialogue`
-- Set the `DialogueContext` Variable of the **Blueprint** from the return of the `StartDialogue`
+- Use the return value of the `StartDialogue` to set the `DialogueContext` Variable of the **Blueprint**
 
 ![Blueprint_AddCustomEvent](uploads/edf6e5d95c3f43a369bbc89b2eb56929/Blueprint_AddCustomEvent.png)
 
 ![SetupPlayer_StartDialogueWithNPC_Partial](uploads/e5d5c25e7ee500fd701a515fa85732e7/SetupPlayer_StartDialogueWithNPC_Partial.png)
 
 
-1. Open the `TopDownController` Blueprint and add a `DlgContext` variable. Make it public.
-![tc0](/uploads/c98ab9bb26f09bd8da3c794cb0e875a6/tc0.png)
+## c. Create the `SelectDialogueOption` Custom Event
 
-2. Add the `StartDialogue` function. Input parameters are a `Dialogue` and an `Object`. Use the return value to set the ActiveContext variable.
-![tc1](/uploads/0de3c09d2364a95cf4444e9287605464/tc1.png)
+- Open the `EventGraph` of your Player **Blueprint**
+- Add a `Custom Event` with the Name `SelectDialogueOption`
+- Set the following inputs
+    - `OptionIndex` of type `Integer`
+- Call `ChooseOption` (NOTE: we will handle the return value later when we have the UI setup)
 
-3. Add the `SelectDialogueOption`function.
-![function_SelectDialogueOption](uploads/d48f54dc54f2693bb7bf9bb29fd20483/function_SelectDialogueOption.png)
+![SetupPlayer_SelectDialogueOption_Partial](uploads/74cb79a39c40183999f463abb56f514d/SetupPlayer_SelectDialogueOption_Partial.png)
 
 
 # 5. Starting the dialogue
