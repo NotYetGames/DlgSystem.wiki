@@ -43,7 +43,7 @@ At the end the player character will be able to talk to our NPC, Mr. Cube and as
 
 ### d. Setup `Participant Name` and `Text` on first Node
 
-- With the newly added node selected set the `Participant Name` to `MrCube`
+- With the recently added node selected, set the `Participant Name` to `MrCube`
 - Set the `Text` to `I am Mr. Cube! What can I do for you?`
 
 ![Export_SetupMrCube_Dialogue_FirstNode](uploads/035ddddbe61816ec0593b3d20eb5efb0/Export_SetupMrCube_Dialogue_FirstNode.png)
@@ -94,7 +94,7 @@ This setup will make sure that `MrCube` will say his name only the first time th
 
 ![SetupMrCube_Dialogue_SelectorNode](uploads/30ae72630e780935268d0c5ab91a1568/SetupMrCube_Dialogue_SelectorNode.png)
 
-### h. Add Variable to the NPC **Blueprint**
+### h. Add `ColorChangeRequestCount` Variable to the NPC **Blueprint**
 
 - Open the `MrCube` NPC **Blueprint**
 - Add a new `Variable` named `ColorChangeRequestCount`
@@ -103,7 +103,7 @@ This setup will make sure that `MrCube` will say his name only the first time th
 
 ![SetupMrCube_ColorChangeRequestCount](uploads/b25abe9fc576ee3757effea12ac2e831/SetupMrCube_ColorChangeRequestCount.png)
 
-### j. Setup `ColorChangeRequestCount` Condition and Enter Event
+### j. Setup `ColorChangeRequestCount` Edge Condition
 
 - Select the Edge from `Node 4` to `Node 5`
     - Add a new `Condition`
@@ -112,24 +112,35 @@ This setup will make sure that `MrCube` will say his name only the first time th
     - Set the `Variable Name` to `ColorChangeRequestCount`
     - Set the `Operation` to `<= (Is Less Than or Equal To)`
     - Set the `Int Value` to `3`
-    
+   
+This will check the `ColorChangeRequestCount` variable (you will have to type it the first time you use it).
 
-Select the edge with the icon in it and add the condition. 
+If it is less than or equal to `3` then `Mr. Cube` will be happy to change his color.
+ 
+This selector node automatically select the first child with satisfied conditions - so each time the player asks `Mr. Cube` to change its color it will either say the text of `Node 5` or `Node 6` depending on the variable value. 
 
-This will check the `ColorChangeRequestCount` variable (you will have to type it the first time you use it) of the player character. 
+This `ColorChangeRequestCount` variable will be Modified by the **Dialogue** in the next step.
 
-If it is less than or equal to 3 `Mr. Cube` will be happy to change his color.
+![SetupMrCube_Dialogue_EdgeCondition_From_SelectorNode](uploads/4831619d8abe8ecba5ebf947015d1f6a/SetupMrCube_Dialogue_EdgeCondition_From_SelectorNode.png)
 
-This selector node automatically select the first child with satisfied conditions - so each time the player asks Mr. Cube to change its color it will either say the text of Node 6 or Node 7 depending on the variable value. The value will be modified by the dialogue in step 12.
+### k. Setup `ColorChangeRequestCount` Node Enter Event
+
+- Select the `Speech Node 5`
+    - Add a new `Enter Event`
+    - Set the `Event Type` to `Modify Class Int Variable`
+    - Set the `Participant Name` to `MrCube`
+    - Set the `Variable Name` to `ColorChangeRequestCount`
+    - Set the `Int Value` to 1
+    - Make sure that the `Delta` checkbox is checked
+
+This will increase the `ColorChangeRequestCount` variable each time the dialogue enters this node. 
+
+![Cube12](/uploads/1da2e0d95f876ff7dac275b0554a67d3/Cube12.PNG)
 
 
-![Cube10](/uploads/3e13f70d269c297f9fc06a7ea264af3e/Cube10.PNG)
 
 11. Add the three End nodes. Set the edge texts to `Red`, `Green` and `Blue` from left to right. Add an enter event to the three end nodes. The Participant Name and the Event Type should be the same. Set the `Event Name` to `ColorToRed`, `ColorToGreen`, `ColorToBlue` from left to right.
 ![Cube11](/uploads/b4bcf10083752aa8ec25f70d0a7acfcb/Cube11.PNG)
-
-12. Select the Speech node where Mr. Cube asks for the color. Add an enter event and fill it based on the image. Make sure that the `Delta` checkbox is checked - this will increase the `ColorChangeRequest` variable each time the dialogue enters this node. Remember that if the player does not have an integer variable yet it is default initialized to 0 - you do not have to do anything else about this value.
-![Cube12](/uploads/1da2e0d95f876ff7dac275b0554a67d3/Cube12.PNG)
 
 13. Time to make Mr. Cube change his color. Save the Dialogue and go to the MrCube Blueprint. Open the OnDialogueEvent function. Place the `Switch on Relevant Dialogue Event` node - it lists the event names associated with Mr. Cube and works as a normal switch node.
 ![Cube13](/uploads/c7b9c68761505afd390da2f113af9f9b/Cube13.PNG)
