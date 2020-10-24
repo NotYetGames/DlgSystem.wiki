@@ -23,16 +23,23 @@ At the end the player character will be able to talk to our NPC, Mr. Cube and as
 - Open the blueprint, add a `Cube` component.
 - Go the the Class Settings to add the `DlgDialogueParticipant` interface to the implemented interfaces list.
 
-![Export_SetupMrCube](uploads/c234227d1581e72de19b18f2fd280906/Export_SetupMrCube.png)
+![Export_SetupMrCube](uploads/a0ea51b24f2357dc877ec95b5a85b5d0/Export_SetupMrCube.png)
 
-2. Open the `GetParticipantName` function and create a `DlgName` variable. Set the value to `MrCube`.
-![Cube1](/uploads/118fbe94689e4ee838d247b446dae59d/Cube1.PNG)
+### b. Implement the `GetParticipantName` Function
 
-3. Switch to the content browser. Create a `Dialogue` asset with the name `DlgMrCube`
-![Cube2](/uploads/22da155e5f62068382efe5c8efbfffea/Cube2.PNG)
+- Open the `GetParticipantName` function 
+- Create a `DialogueParticipantName` variable on the Blueprint and Set the value to `MrCube`.
 
-4. Open the dialogue. Drag an edge from the border of the start node and place a `Speech node`.
-![Cube3](/uploads/4744e6eec1f870795337ff3b400fb32a/Cube3.PNG)
+![Export_SetupMrCube_GetParticipant](uploads/c878c68e6355223d5504cc7cf7f8e4e4/Export_SetupMrCube_GetParticipant.png)
+
+### c. Create & Open `Dialogue`
+
+- Switch to the content browser
+- Create a `Dialogue` asset with the name `Dlg_MrCube`
+- Open the dialogue
+- Drag an edge from the border of the start node and place a `Speech node`.
+
+![Export_CreateDialogue](uploads/26299fdef2c2c67c736e3f3bfaaad61e/Export_CreateDialogue.png)
 
 5. With the newly added node selected set the `Participant Name` to `MrCube`, and the Text to "I am Mr. Cube! What can I do for you?" in the `details panel`.
 ![Cube4](/uploads/a675eea0a10c48357970a545c7490123/Cube4.PNG)
