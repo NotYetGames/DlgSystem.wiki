@@ -21,7 +21,7 @@ At the end the player character will be able to talk to our NPC, Mr. Cube and as
 
 - Create a new **Blueprint** based on `Actor` with the name `MrCube`. 
 - Open the **Blueprint**, add a `Cube` component.
-- Go the the Class Settings to add the `DlgDialogueParticipant` interface to the implemented interfaces list.
+- Go the the `Class Settings` to add the `DlgDialogueParticipant` interface to the implemented interfaces list.
 
 ![Export_SetupMrCube](uploads/a0ea51b24f2357dc877ec95b5a85b5d0/Export_SetupMrCube.png)
 
@@ -66,8 +66,11 @@ This setup will make sure that `MrCube` will say his name only the first time th
 
 ![Export_SetupMrCube_Dialogue_EnterCondition_FirstNode](uploads/6c49fa5d318f4f44f2a9e17a60102ad3/Export_SetupMrCube_Dialogue_EnterCondition_FirstNode.png)
 
-### f. Setup Player Node
+### f. Setup Player Node and first End Node
 
+- Add a `Speech Node` from `Node 0`
+    - Set the `Participant Name` to `Player`
+    - Set the `Text` to `Good to See you again!`
 
 8. Add an `End node` as the child of the `Speech node`, and set the text of the edge to `Leave`
 ![Cube8](/uploads/d58f2463a80368a144f4a6c96969e057/Cube8.PNG)
