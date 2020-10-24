@@ -19,8 +19,8 @@ At the end the player character will be able to talk to our NPC, Mr. Cube and as
 
 ### a. Create a new NPC `Blueprint`
 
-- Create a new `Blueprint` based on `Actor` with the name `MrCube`. 
-- Open the blueprint, add a `Cube` component.
+- Create a new **Blueprint** based on `Actor` with the name `MrCube`. 
+- Open the **Blueprint**, add a `Cube` component.
 - Go the the Class Settings to add the `DlgDialogueParticipant` interface to the implemented interfaces list.
 
 ![Export_SetupMrCube](uploads/a0ea51b24f2357dc877ec95b5a85b5d0/Export_SetupMrCube.png)
@@ -28,28 +28,46 @@ At the end the player character will be able to talk to our NPC, Mr. Cube and as
 ### b. Implement the `GetParticipantName` Function
 
 - Open the `GetParticipantName` function 
-- Create a `DialogueParticipantName` variable on the Blueprint and Set the value to `MrCube`.
+- Create a `DialogueParticipantName` variable on the **Blueprint** and Set the value to `MrCube`.
 
-![Export_SetupMrCube_GetParticipant](uploads/c878c68e6355223d5504cc7cf7f8e4e4/Export_SetupMrCube_GetParticipant.png)
+![Export_SetupMrCube_Dialogue_FirstNode](uploads/f85441400556e1a2bacb6d387c4e2a47/Export_SetupMrCube_Dialogue_FirstNode.png)
 
 ### c. Create & Open `Dialogue`
 
 - Switch to the content browser
-- Create a `Dialogue` asset with the name `Dlg_MrCube`
-- Open the dialogue
+- Create a **Dialogue** asset with the name `Dlg_MrCube`
+- Open the **Dialogue**
 - Drag an edge from the border of the start node and place a `Speech node`.
 
 ![Export_CreateDialogue](uploads/26299fdef2c2c67c736e3f3bfaaad61e/Export_CreateDialogue.png)
 
-5. With the newly added node selected set the `Participant Name` to `MrCube`, and the Text to "I am Mr. Cube! What can I do for you?" in the `details panel`.
-![Cube4](/uploads/a675eea0a10c48357970a545c7490123/Cube4.PNG)
-![Cube5](/uploads/e5d32821e9af669940db71c57f3d78af/Cube5.PNG)
+### d. Set `Participant Name` and `Text` on first Node
 
-6. Add a new node speech child to the `Start node` on the left. Set the owner and the text based on the image. Select the first node you added and add an enter condition. Set the `Condition Type` to `Was node already visited`. The node index has to match the white number on the top right corner of the selected node. Make sure that the `Is Node Visited?` checkbox is unchecked. This setup will make sure that MrCube will say his name only the first time the player talks to him. (Observe the fact that the node has an icon on its top right corner - that means that it has an event).
-![Cube6](/uploads/99dfbdf4c9417381f67812bc94a4e870/Cube6.PNG)
+- With the newly added node selected set the `Participant Name` to `MrCube`
+- Set the `Text` to `I am Mr. Cube! What can I do for you?`
 
-7. Check the `Is Virtual Parent` checkbox for both Speech nodes. Checking it makes the nodes gray. Add a new `Speech node` and make it the child of both gray Speech nodes. This way both node will list the same edges as player choices - the ones going out from the last node you added. That node will never be reached and no need to add text to it.
-![Cube7](/uploads/2d2baf236d98623c8a99efb544e1fe2f/Cube7.PNG)
+![Export_SetupMrCube_Dialogue_FirstNode](uploads/035ddddbe61816ec0593b3d20eb5efb0/Export_SetupMrCube_Dialogue_FirstNode.png)
+
+### e. Setup first Node enter condition and create second Node
+
+- Create a new `Speech node` and place it on the right of our first Node. 
+    - Set the `Participant Name` to `MrCube`
+    - Set the `Text` to `Good to See you again!`
+- Save the **Dialogue**
+- Select the first Node you added
+     - Add an `Enter Condition`
+     - Set the `Condition Type` to `Was node already visited?`
+     - The node index has to match the white number on the top right corner of the selected node
+     - Make sure that the `Is Node Visited?` checkbox is unchecked
+
+This setup will make sure that `MrCube` will say his name only the first time the player talks to him. 
+
+**Observe** the fact that the node has an icon on its top right corner - that means that it has an `Enter Condition`.
+
+![Export_SetupMrCube_Dialogue_EnterCondition_FirstNode](uploads/6c49fa5d318f4f44f2a9e17a60102ad3/Export_SetupMrCube_Dialogue_EnterCondition_FirstNode.png)
+
+### f. Setup Player Node
+
 
 8. Add an `End node` as the child of the `Speech node`, and set the text of the edge to `Leave`
 ![Cube8](/uploads/d58f2463a80368a144f4a6c96969e057/Cube8.PNG)
