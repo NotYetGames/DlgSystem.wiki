@@ -10,17 +10,20 @@ The tutorial starts from the **Third Person template project**.
 
 At the end the player character will be able to talk to our NPC, Mr. Cube and ask him to change his color. Mr. Cube will be happy to do that at the first few times, then he gets annoyed and won't change his color anymore.
 
-
 # 2. Getting started
 
-1. Create new project using the **Third Person Blueprint template project** with the name DlgExample.
-2. Install plugin from marketplace / Get the plugin source from our repository.
+- Create new project using the **Third Person Blueprint template project** with the name DlgExample.
+- Install plugin from marketplace / Get the plugin source from our repository ([Click HERE](/Getting-Started))
+ 
+# 3. Setting up an NPC and a Dialogue
 
+### a. Create a new NPC `Blueprint`
 
-# 4. Setting up an NPC and a Dialogue
+- Create a new `Blueprint` based on `Actor` with the name `MrCube`. 
+- Open the blueprint, add a `Cube` component.
+- Go the the Class Settings to add the `DlgDialogueParticipant` interface to the implemented interfaces list.
 
-1. Create a new `Blueprint` based on `Actor` with the name `MrCube`. Open the blueprint, add a `Cube` component and set it as root component. Go the the Class Settings to add the `DlgDialogueParticipant` interface to the implemented interfaces list.
-![Cube0](/uploads/57577a4fe73a42aaf750ac4bb704695d/Cube0.PNG)
+![Export_SetupMrCube](uploads/c234227d1581e72de19b18f2fd280906/Export_SetupMrCube.png)
 
 2. Open the `GetParticipantName` function and create a `DlgName` variable. Set the value to `MrCube`.
 ![Cube1](/uploads/118fbe94689e4ee838d247b446dae59d/Cube1.PNG)
