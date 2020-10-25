@@ -34,7 +34,7 @@ At the end the player character will be able to talk to our NPC, Mr. Cube and as
 
 ## c. Create & Open `Dialogue`
 
-- Switch to the content browser
+- Switch to the **Content Browser**
 - Create a **Dialogue** asset with the name `Dlg_MrCube`
 - Open the **Dialogue**
 - Drag an edge from the border of the start node and place a `Speech node`.
@@ -209,10 +209,9 @@ This will increase the `ColorChangeRequestCount` variable each time the dialogue
 
 ![SetupPlayer_SelectDialogueOption_Partial](uploads/74cb79a39c40183999f463abb56f514d/SetupPlayer_SelectDialogueOption_Partial.png)
 
-
 # 5. Starting the **Dialogue**
 
-### a. Setup Collision on the NPC **Blueprint**
+## a. Setup Collision on the NPC **Blueprint**
 
 - Open the `BP_MrCube` **Blueprint** 
 - Add a `Sphere Collision` **Component** as a child of the `Cube` **Component**
@@ -220,17 +219,37 @@ This will increase the `ColorChangeRequestCount` variable each time the dialogue
 
 ![Export_SetupMrCube_SphereCollision](uploads/845073e45752be3094e02d7f94c05d8a/Export_SetupMrCube_SphereCollision.png)
 
-### b. Setup Overlap Event with Player on the NPC **Blueprint**
+## b. Setup Overlap Event with Player on the NPC **Blueprint**
 
 - Open the `EventGraph` on the `BP_MrCube` **Blueprint** 
 - Add a Variable with the Name `Dialogue` of Type `DlgDialogue`
     - Set the value to `Dlg_MrCube`
-- Add a `On Component Being Overlap` on the `Sphere Collision` Component you added in step a.
+- Add a `On Component Being Overlap` on the `Sphere Collision` Component you added in [step a](#a-setup-collision-on-the-npc-blueprint).
 - Cast the `Other Actor` to your Player **Blueprint** and call `StartDialogueWithNPC` (created [here](#b-create-the-startdialoguewithnpc-custom-event))
 
 ![Export_SetupMrCube_SphereCollision_OnComponentBeginOverlap](uploads/0ce07fa24cd88f6a481138fd8d363861/Export_SetupMrCube_SphereCollision_OnComponentBeginOverlap.png)
 
-# 6. UI
+# 6. Create the UI Widgets
+
+The UI will be composed from two widgets
+- `UI_DialogueOption` - Which is just a button with a text, this represents a dialogue option
+- `UI_Dialogue` - Which is the main UI widget that contains `Text`, `Participant Name` and the multiple ``UI_DialogueOption` options
+
+ℹ️  Example widgets `UI_DialogueOption` and `UI_Dialogue` you can copy/look at are in the [Example Project](http://bit.ly/NYDlgSystemExample)
+
+## a. Create the `UI_DialogueOption` Button Widget
+
+- Switch to the **Content Browser**
+- Create a new **Widget Blueprint** with the name `UI_DialogueOption`
+- Open the `UI_DialogueOption` **Widget Blueperint**
+- Add a `Button Widget`  with the name `ButtonX`
+    - Set it as the root of the widget
+- Add a `TextBlock Widget` as a child of the Button, with the name `OptionText`
+- Make them both as `Variables`
+
+![Export_Setup_UI_DialogueOption](uploads/397dffe88b9a813cde87946db3dc954c/Export_Setup_UI_DialogueOption.png)
+
+
 If you used blueprint only your PlayerCharacter and PlayerController have a different name then the ones used in the images of this section. Other than that everything should work fine - just use your own blueprints for those.
 
 1. Create a new `User Widget` with the name `DlgWidget` and construct the setup based on the image. All the variable is anchored to the bottom left and all the texts are marked to be variables.
