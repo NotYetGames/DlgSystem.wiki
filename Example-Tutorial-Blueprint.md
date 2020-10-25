@@ -249,7 +249,6 @@ The UI will be composed from two widgets
 
 ![Export_Setup_UI_DialogueOption](uploads/397dffe88b9a813cde87946db3dc954c/Export_Setup_UI_DialogueOption.png)
 
-
 ## b. Setup the `UI_DialogueOption` Button Widget
 
 - Switch to the `Graph` of the  `UI_DialogueOption` **Widget Blueperint**
@@ -259,12 +258,22 @@ The UI will be composed from two widgets
 - From the `On Clicked` call `SelectDialogueOption` (created [here](#c-create-the-selectdialogueoption-custom-event)) on your Player **Blueprint**
 - From the `On Hovered` events set the color of your `OptionText`
 
-![Export_Setup_UI_DialogueOption_ButtonX_Events](uploads/da429daa3d057535e6bf104ef68be1a7/Export_Setup_UI_DialogueOption_ButtonX_Events.png)
+![Export_Setup_UI_DialogueOption_ButtonX_Events](uploads/ad66a6a7913e35c49320fc1150694992/Export_Setup_UI_DialogueOption_ButtonX_Events.png)
 
 - Add a Custom Event with the Name `Update`
 
 ![Blueprint_AddCustomEvent](uploads/edf6e5d95c3f43a369bbc89b2eb56929/Blueprint_AddCustomEvent.png)
 
+- Add as input a variable with the `Name` equal to `Context` and `Type` equal to `DlgContext`
+- Update the `OptionText` only if the `OptionIndex` is Valid and set the widget visibility in each case
+
+![Export_Setup_UI_DialogueOption_Update](uploads/3c73d4e67dd4e1f01fc7ad0090d52db8/Export_Setup_UI_DialogueOption_Update.png)
+
+## c. Create the `UI_Dialogue` Widget
+
+
+
+# Other
 
 If you used blueprint only your PlayerCharacter and PlayerController have a different name then the ones used in the images of this section. Other than that everything should work fine - just use your own blueprints for those.
 
