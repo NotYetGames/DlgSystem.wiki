@@ -25,12 +25,23 @@ At the end the player character will be able to talk to our NPC, Mr. Cube and as
 
 ![Export_SetupMrCube](uploads/a0ea51b24f2357dc877ec95b5a85b5d0/Export_SetupMrCube.png)
 
-## b. Implement the `GetParticipantName` **Function**
+## b. Implement the `GetParticipantName` **Functions**
+
+### GetParticipantName
 
 - Open the `GetParticipantName` **Function** 
-- Create a `DialogueParticipantName` variable on the **Blueprint** and Set the value to `MrCube`.
+- Create a `DialogueParticipantName` **Variable** of `Type` equal to `Name` on the **Blueprint** and set the value to `MrCube`.
 
-![Export_SetupMrCube_GetParticipant](uploads/24c30f8ff11dd964b4458842e18124fc/Export_SetupMrCube_GetParticipant.png)
+![Export_SetupMrCube_GetParticipantName](uploads/62971fc850851f1e08115eb6d19d0ef7/Export_SetupMrCube_GetParticipantName.png)
+
+### GetParticipantDisplayName
+
+**NOTE: Only Used in the UI**
+
+- Open the `GetParticipantDisplayName` **Function** 
+- Create a `DialogueParticipantDisplayName` **Variable** of `Type` equal to `Text` on the **Blueprint** and set the value to `Mr. Cube`.
+
+![Export_SetupMrCube_GetParticipantDisplayName](uploads/8ab813291ed7313d2589201583aaf186/Export_SetupMrCube_GetParticipantDisplayName.png)
 
 ## c. Create & Open `Dialogue`
 
@@ -323,6 +334,8 @@ The UI will be composed from two widgets
 - Call the `Update` event on this Widget you created previously
 
 ![Setup_UI_Dialogue_Open](uploads/2187423617dd9a986d8420549ecf52ed/Setup_UI_Dialogue_Open.png)
+
+## e. Implement
 
 # Other
 
