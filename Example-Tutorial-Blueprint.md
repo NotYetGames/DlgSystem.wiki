@@ -25,9 +25,9 @@ At the end the player character will be able to talk to our NPC, Mr. Cube and as
 
 ![Export_SetupMrCube](uploads/a0ea51b24f2357dc877ec95b5a85b5d0/Export_SetupMrCube.png)
 
-## b. Implement the `GetParticipantName` Function
+## b. Implement the `GetParticipantName` **Function**
 
-- Open the `GetParticipantName` function 
+- Open the `GetParticipantName` **Function** 
 - Create a `DialogueParticipantName` variable on the **Blueprint** and Set the value to `MrCube`.
 
 ![Export_SetupMrCube_GetParticipant](uploads/24c30f8ff11dd964b4458842e18124fc/Export_SetupMrCube_GetParticipant.png)
@@ -152,6 +152,9 @@ This will increase the `ColorChangeRequestCount` variable each time the dialogue
 ## l. Make Cube NPC **Blueprint** change his Color
 
 - Open the `BP_MrCube` **Blueprint**
+
+### SetCubeColor
+
 - Create a new **Function** with the Name `SetCubeColor`
      - Add a new Parameter named `Color` of type `Vector`
      - Call `SetVectorParameterValueOnMaterials` on the Cube with the `Color` input
@@ -162,6 +165,8 @@ This will increase the `ColorChangeRequestCount` variable each time the dialogue
 - Create a New **Material** like in the picture below and set it on the `Cube` Component of the `BP_MrCube` **Blueprint**
 
 ![Material_MrCube](uploads/e54f375848134afca641e486cdb9eb09/Material_MrCube.png)
+
+### OnDialogueEvent
 
 - In the `BP_MrCube` **Blueprint** open the `OnDialogueEvent` **Function**
 - Place the `Switch on Relevant Dialogue Event` node - it lists the event names associated with Mr. Cube and works as a normal switch node.
@@ -174,13 +179,13 @@ This will increase the `ColorChangeRequestCount` variable each time the dialogue
 
 # 4. Setting up the Player 
 
-## a. Implement the `DlgDialogueParticipant` Interface & `GetParticipantName` Function
+## a. Implement the `DlgDialogueParticipant` Interface & `GetParticipantName` **Function**
 
 - Open the Player **Blueprint** (for example `BP_ThirdPersonCharacter`)
 - Go the the `Class Settings` to add the `DlgDialogueParticipant` interface to the implemented interfaces list.
-- Add the `DialogueContext` Variable of type `DlgContext`
-- Add the `DialogueParticipantName` Variable of type `Name` and set the Value after compiling the Blueprint to `Player`
-- Implement the `GetParticipantName` Function
+- Add the `DialogueContext` **Variable** of type `DlgContext`
+- Add the `DialogueParticipantName` **Variable** of type `Name` and set the Value after compiling the Blueprint to `Player`
+- Implement the `GetParticipantName` **Function**
 
 ![Export_SetupPlayer_GetParticipantName](uploads/faaf9776c93e99ef8b5550c4d513f237/Export_SetupPlayer_GetParticipantName.png)
 
@@ -192,7 +197,7 @@ This will increase the `ColorChangeRequestCount` variable each time the dialogue
     - `Dialogue` of type `DlgDialogue`
     - `NPC` of type `Object`
 - Start the Dialogue by calling `StartDialogue`
-- Use the return value of the `StartDialogue` to set the `DialogueContext` Variable of the **Blueprint**
+- Use the return value of the `StartDialogue` to set the `DialogueContext` **Variable** of the **Blueprint**
 
 ![Blueprint_AddCustomEvent](uploads/edf6e5d95c3f43a369bbc89b2eb56929/Blueprint_AddCustomEvent.png)
 
@@ -222,7 +227,7 @@ This will increase the `ColorChangeRequestCount` variable each time the dialogue
 ## b. Setup Overlap Event with Player on the NPC **Blueprint**
 
 - Open the `EventGraph` on the `BP_MrCube` **Blueprint** 
-- Add a Variable with the Name `Dialogue` of Type `DlgDialogue`
+- Add a **Variable** with the Name `Dialogue` of Type `DlgDialogue`
     - Set the value to `Dlg_MrCube`
 - Add a `On Component Being Overlap` on the `Sphere Collision` Component you added in [step a](#a-setup-collision-on-the-npc-blueprint).
 - Cast the `Other Actor` to your Player **Blueprint** and call `StartDialogueWithNPC` (created [here](#b-create-the-startdialoguewithnpc-custom-event))
@@ -252,7 +257,7 @@ The UI will be composed from two widgets
 ## b. Setup the `UI_DialogueOption` Button Widget
 
 - Switch to the `Graph` of the  `UI_DialogueOption` **Widget Blueperint**
-- Add a new Variable of `Type` equal to `Integer` and `Name` equal to  `OptionIndex`
+- Add a new **Variable** of `Type` equal to `Integer` and `Name` equal to  `OptionIndex`
 - Compile & Save the **Blueprint**
 
 ### Button Events
@@ -269,7 +274,7 @@ The UI will be composed from two widgets
 
 ![Blueprint_AddCustomEvent](uploads/edf6e5d95c3f43a369bbc89b2eb56929/Blueprint_AddCustomEvent.png)
 
-- Add as input a variable with the `Name` equal to `Context` and `Type` equal to `DlgContext`
+- Add as input a **Parameter** with the `Name` equal to `Context` and `Type` equal to `DlgContext`
 - Update the `OptionText` only if the `OptionIndex` is Valid and set the widget visibility in each case
 
 ![Export_Setup_UI_DialogueOption_Update](uploads/3c73d4e67dd4e1f01fc7ad0090d52db8/Export_Setup_UI_DialogueOption_Update.png)
