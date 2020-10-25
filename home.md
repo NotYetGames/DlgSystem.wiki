@@ -4,9 +4,15 @@
 2. **[Dialogue Manual](Dialogue-Manual)**
 3. **[Example Tutorial](/Example-Tutorial-Blueprint)**
    * [Example Project](http://bit.ly/NYDlgSystemExample)
-4. [[ADVANCED] Using with C++](/Using-with-C--)
-5. [Tips and Frequent Issues](tips-and-frequent-issues)
-6. **[Patch Notes](https://bit.ly/DlgSystemPatchNotes)**
+4. [Tips and Frequent Issues](tips-and-frequent-issues)
+5. **[Patch Notes](https://bit.ly/DlgSystemPatchNotes)**
+
+## Advanced
+
+**NOTE: Only for people who know what they are doing**
+
+1. [Using with C++](/Using-with-C--)
+2. [Example Blueprint - Using Dialogue Values](/Example-Blueprint-Using-Dialogue-Values)
 
 # Community 
 
