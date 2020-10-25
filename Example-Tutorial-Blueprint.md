@@ -194,7 +194,7 @@ This will increase the `ColorChangeRequestCount` variable each time the dialogue
 
 - Open the Player **Blueprint** (for example `BP_ThirdPersonCharacter`)
 - Go the the `Class Settings` to add the `DlgDialogueParticipant` interface to the implemented interfaces list.
-- Add the `DialogueContext` **Variable** of type `DlgContext`
+- Add the `DialogueContext` **Variable** of `Type` equal to `DlgContext`
 
 ### GetParticipantName
 
@@ -225,7 +225,6 @@ This will increase the `ColorChangeRequestCount` variable each time the dialogue
 ![Blueprint_AddCustomEvent](uploads/edf6e5d95c3f43a369bbc89b2eb56929/Blueprint_AddCustomEvent.png)
 
 ![SetupPlayer_StartDialogueWithNPC_Partial](uploads/e5d5c25e7ee500fd701a515fa85732e7/SetupPlayer_StartDialogueWithNPC_Partial.png)
-
 
 ## c. Create the `SelectDialogueOption` Custom Event
 
@@ -347,28 +346,36 @@ The UI will be composed from two widgets
 
 ![Setup_UI_Dialogue_Open](uploads/2187423617dd9a986d8420549ecf52ed/Setup_UI_Dialogue_Open.png)
 
-## e. Implement
+## e. Create the `UI_Dialogue` Widget on Begin Play
+
+- Open the Player **Blueprint** (for example `BP_ThirdPersonCharacter`)
+- Create a `UI_Dialogue` **Variable** of `Type` equal to `UI_Dialogue` (This is the Dialogue Widget you created above)
+- Open the `EventGraph` and on `Event BeginPlay` Create the new widget and add it to viewport
+
+![Export_SetupPlayer_BeginPlay](uploads/eeb24de33903b7d763ccf56c48b5e233/Export_SetupPlayer_BeginPlay.png)
+
+## f. Setup UI in `StartDialogueWithNPC` of the Player **Blueprint**
+
+- Go to the [`StartDialogueWithNPC` Event you Created](#b-create-the-startdialoguewithnpc-custom-event)
+- There at the end `Open` the `UI_Dialogue`
+
+![SetupPlayer_StartDialogueWithNPC](uploads/9ad68f39f973d2012ed97c006f42c146/SetupPlayer_StartDialogueWithNPC.png)
+
+## g. Setup UI in `SelectDialogueOption ` of the Player **Blueprint**
+
+- Go to the [`SelectDialogueOption ` Event you Created](#c-create-the-selectdialogueoption-custom-event)
+- There at the end `Update` the `UI_Dialogue`
+- And reset the `DialogueContext` and `Close` the `UI_Dialogue` if `ChooseOption` returns `false`
+
+![SetupPlayer_SelectDialogueOption](uploads/6aa95b171bdfa48f8f900329757c7154/SetupPlayer_SelectDialogueOption.png)
+
+# 7. Start
+
+- Place the `BP_MrCube` **Blueprint** in the level.
+- If you start the game and go near him the dialogue should start. 
+- You can ask him to change his color four times before he gets annoyed. 
+- Leaving him and returning again triggers the dialogue again
 
 # Other
 
-If you used blueprint only your PlayerCharacter and PlayerController have a different name then the ones used in the images of this section. Other than that everything should work fine - just use your own blueprints for those.
-
-1. Create a new `User Widget` with the name `DlgWidget` and construct the setup based on the image. All the variable is anchored to the bottom left and all the texts are marked to be variables.
-![ui0](/uploads/d480ce9a3bf3fd07dd1a13198edb803a/ui0.png)
-
-2. Add the button pressed events.
-![ui1](/uploads/d8d65be8fe8ab2cb9f1e05f65b00426a/ui1.png)
-
-3. Create the `UpdateOption` function.
-![ui2](/uploads/38cc4b1c8d4095fd33199947387b8bce/ui2.png)
-
-4. Show/Hide and setup everything from tick:
-![ui3](/uploads/0c6c28c16d66e42772a98f1abaf444eb/ui3.png)
-![ui5](/uploads/5c3ce9f9e0fe7a8f3821c4ce2c8a2abc/ui5.png)
-
-5. Create the widget and add to the viewport in the `BeginPlay` of the PlayerCharacter blueprint. If you worked with blueprint only your `BeginPlay` already contain some code. Adding the nodes from the image to the beginning of your Event BeginPlay works fine.
-![ui6](/uploads/2b786a5ea52729512fb653c7b2c3cd8c/ui6.png)
-
-Set the return value of the `GetDlgParticipantIcon` functions in both the character and the MrCube blueprint.
-
-Place MrCube to the level. If you start the game and go near him the dialogue should start. You can ask him to change his color four times before he gets annoyed. (Leaving him and returning again triggers the dialogue again).
+TODO
