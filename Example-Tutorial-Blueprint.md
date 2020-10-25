@@ -250,6 +250,22 @@ The UI will be composed from two widgets
 ![Export_Setup_UI_DialogueOption](uploads/397dffe88b9a813cde87946db3dc954c/Export_Setup_UI_DialogueOption.png)
 
 
+## b. Setup the `UI_DialogueOption` Button Widget
+
+- Switch to the `Graph` of the  `UI_DialogueOption` **Widget Blueperint**
+- Add a new Variable of `Type` equal to `Integer` and `Name` equal to  `OptionIndex`
+- Compile & Save the **Blueprint**
+- Select the `ButtonX` Button and add the following three events: `On Clicked`, `On Hovered`, `On Unhovered`
+- From the `On Clicked` call `SelectDialogueOption` (created [here](#c-create-the-selectdialogueoption-custom-event)) on your Player **Blueprint**
+- From the `On Hovered` events set the color of your `OptionText`
+
+![Export_Setup_UI_DialogueOption_ButtonX_Events](uploads/da429daa3d057535e6bf104ef68be1a7/Export_Setup_UI_DialogueOption_ButtonX_Events.png)
+
+- Add a Custom Event with the Name `Update`
+
+![Blueprint_AddCustomEvent](uploads/edf6e5d95c3f43a369bbc89b2eb56929/Blueprint_AddCustomEvent.png)
+
+
 If you used blueprint only your PlayerCharacter and PlayerController have a different name then the ones used in the images of this section. Other than that everything should work fine - just use your own blueprints for those.
 
 1. Create a new `User Widget` with the name `DlgWidget` and construct the setup based on the image. All the variable is anchored to the bottom left and all the texts are marked to be variables.
