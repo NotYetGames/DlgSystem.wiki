@@ -271,7 +271,18 @@ The UI will be composed from two widgets
 
 ## c. Create the `UI_Dialogue` Widget
 
+- Switch to the **Content Browser**
+- Create a new **Widget Blueprint** with the name `UI_Dialogue`
+- Open the `UI_Dialogue` **Widget Blueperint**
+- Set a `Canvas Panel Widget` as the root
+- Add the following `TextBlock Widgets`: `SpeakerName` and `Text`
+- Add a `VerticalBox Widget` with the Name equal to `Options`
+    - Add four `UI_DialogueOption Widgets` inside this vertical box
+    - Set the `Option Index` for each of them
+- All these Widgets should be `Variables`
+- All the `Variable` are anchored to the bottom left
 
+![Export_Setup_UI_Dialogue](uploads/455e6f7761d7ac7034c2977ccf392a0f/Export_Setup_UI_Dialogue.png)
 
 # Other
 
