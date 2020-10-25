@@ -210,12 +210,25 @@ This will increase the `ColorChangeRequestCount` variable each time the dialogue
 ![SetupPlayer_SelectDialogueOption_Partial](uploads/74cb79a39c40183999f463abb56f514d/SetupPlayer_SelectDialogueOption_Partial.png)
 
 
-# 5. Starting the dialogue
+# 5. Starting the **Dialogue**
 
-1. Open MrCube Blueprint and add a `DlgDialogue` variable. Set the default value to `DlgMrCube`.
-2. Add a `SphereCollision Component`, and a Component Begin Overlap event.
-3. Setup the event based on the image
-![trigger0](/uploads/0e59a2f64fba6183bd33ce8e8314d8dc/trigger0.png)
+### a. Setup Collision on the NPC **Blueprint**
+
+- Open the `BP_MrCube` **Blueprint** 
+- Add a `Sphere Collision` **Component** as a child of the `Cube` **Component**
+    - Set  the `Sphere Radius` to `300.0`
+
+![Export_SetupMrCube_SphereCollision](uploads/845073e45752be3094e02d7f94c05d8a/Export_SetupMrCube_SphereCollision.png)
+
+### b. Setup Overlap Event with Player on the NPC **Blueprint**
+
+- Open the `EventGraph` on the `BP_MrCube` **Blueprint** 
+- Add a Variable with the Name `Dialogue` of Type `DlgDialogue`
+    - Set the value to `Dlg_MrCube`
+- Add a `On Component Being Overlap` on the `Sphere Collision` Component you added in step a.
+- Cast the `Other Actor` to your Player **Blueprint** and call `StartDialogueWithNPC` (created [here](#b-create-the-startdialoguewithnpc-custom-event))
+
+![Export_SetupMrCube_SphereCollision_OnComponentBeginOverlap](uploads/0ce07fa24cd88f6a481138fd8d363861/Export_SetupMrCube_SphereCollision_OnComponentBeginOverlap.png)
 
 # 6. UI
 If you used blueprint only your PlayerCharacter and PlayerController have a different name then the ones used in the images of this section. Other than that everything should work fine - just use your own blueprints for those.
