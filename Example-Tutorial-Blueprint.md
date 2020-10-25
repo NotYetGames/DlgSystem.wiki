@@ -195,10 +195,22 @@ This will increase the `ColorChangeRequestCount` variable each time the dialogue
 - Open the Player **Blueprint** (for example `BP_ThirdPersonCharacter`)
 - Go the the `Class Settings` to add the `DlgDialogueParticipant` interface to the implemented interfaces list.
 - Add the `DialogueContext` **Variable** of type `DlgContext`
-- Add the `DialogueParticipantName` **Variable** of type `Name` and set the Value after compiling the Blueprint to `Player`
-- Implement the `GetParticipantName` **Function**
+
+### GetParticipantName
+
+- Open the `GetParticipantName` **Function**
+- Add the `DialogueParticipantName` **Variable** of type `Name` and set the value to `Player`
 
 ![Export_SetupPlayer_GetParticipantName](uploads/faaf9776c93e99ef8b5550c4d513f237/Export_SetupPlayer_GetParticipantName.png)
+
+### GetParticipantDisplayName
+
+**NOTE: Only Used in the UI**
+
+- Open the `GetParticipantDisplayName` **Function**
+- Add the `DialogueParticipantDisplayName` **Variable** of type `Text` and set the value to `Player` (or whatever you want)
+
+![Export_SetupPlayer_GetParticipantDisplayName](uploads/51a3d7175e5e255991626368a3c69ad0/Export_SetupPlayer_GetParticipantDisplayName.png)
 
 ## b. Create the `StartDialogueWithNPC` Custom Event
 
