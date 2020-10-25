@@ -344,7 +344,7 @@ The UI will be composed from two widgets
 - Set the Input Mode and Show the Mouse
 - Call the `Update` event on this Widget you created previously
 
-![Setup_UI_Dialogue_Open](uploads/2187423617dd9a986d8420549ecf52ed/Setup_UI_Dialogue_Open.png)
+![Setup_UI_Dialogue_Open](uploads/a7486fe45e7bbedb8c5b833628dd1873/Setup_UI_Dialogue_Open.png)
 
 ## e. Create the `UI_Dialogue` Widget on Begin Play
 
@@ -376,6 +376,15 @@ The UI will be composed from two widgets
 - You can ask him to change his color four times before he gets annoyed. 
 - Leaving him and returning again triggers the dialogue again
 
-# Other
+![PlayingGame](uploads/a7c46d507c3f4734ace8f14c2f7746b4/PlayingGame.png)
 
-TODO
+
+# 8. Other
+
+## a. Register Console Commands & Clear History
+
+- Open your `GameMode` **Blueprint** (for example `BP_ThirdPersonGameMode`)
+- On `Event Begin Play` call `Register Dialogue Console Commands` and `Clear Dialogue History
+- On `Event End Play` call `Unregister Dialogue Console Commands`
+
+![SetupGameMode_BeginPlay_and_EndPlay](uploads/f3ea76a0c81a619fa87d92a5aa9c056f/SetupGameMode_BeginPlay_and_EndPlay.png)
