@@ -256,7 +256,7 @@ This will increase the `ColorChangeRequestCount` variable each time the dialogue
 
 ![Export_SetupMrCube_SphereCollision_OnComponentBeginOverlap](uploads/0ce07fa24cd88f6a481138fd8d363861/Export_SetupMrCube_SphereCollision_OnComponentBeginOverlap.png)
 
-# 6. Create the UI Widgets
+# 6. UI
 
 The UI will be composed from two widgets
 - `UI_DialogueOption` - Which is just a button with a text, this represents a dialogue option
@@ -371,9 +371,9 @@ The UI will be composed from two widgets
 
 # 7. Start
 
-- Place the `BP_MrCube` **Blueprint** in the level.
-- If you start the game and go near him the dialogue should start. 
-- You can ask him to change his color four times before he gets annoyed. 
+- Place the `BP_MrCube` **Blueprint** in the level
+- If you start the game and go near him the dialogue should start
+- You can ask him to change his color four times before he gets annoyed
 - Leaving him and returning again triggers the dialogue again
 
 ![PlayingGame](uploads/a7c46d507c3f4734ace8f14c2f7746b4/PlayingGame.png)
