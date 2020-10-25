@@ -254,11 +254,16 @@ The UI will be composed from two widgets
 - Switch to the `Graph` of the  `UI_DialogueOption` **Widget Blueperint**
 - Add a new Variable of `Type` equal to `Integer` and `Name` equal to  `OptionIndex`
 - Compile & Save the **Blueprint**
+
+### Button Events
+
 - Select the `ButtonX` Button and add the following three events: `On Clicked`, `On Hovered`, `On Unhovered`
 - From the `On Clicked` call `SelectDialogueOption` (created [here](#c-create-the-selectdialogueoption-custom-event)) on your Player **Blueprint**
 - From the `On Hovered` events set the color of your `OptionText`
 
 ![Export_Setup_UI_DialogueOption_ButtonX_Events](uploads/ad66a6a7913e35c49320fc1150694992/Export_Setup_UI_DialogueOption_ButtonX_Events.png)
+
+### Update
 
 - Add a Custom Event with the Name `Update`
 
@@ -280,9 +285,39 @@ The UI will be composed from two widgets
     - Add four `UI_DialogueOption Widgets` inside this vertical box
     - Set the `Option Index` for each of them
 - All these Widgets should be `Variables`
-- All the `Variable` are anchored to the bottom left
+- All the `Variables` are anchored to the bottom left
 
 ![Export_Setup_UI_Dialogue](uploads/455e6f7761d7ac7034c2977ccf392a0f/Export_Setup_UI_Dialogue.png)
+
+## d. Setup the `UI_Dialogue` Widget
+
+- Switch to the `Graph` of the  `UI_Dialogue` **Widget Blueperint**
+
+### Close & Event Construct
+
+- On `Event Construct` hide this Widget
+- Add a Custom Event with the Name `Close`
+    - Which hides this Widget
+    - And sets the Input Mode and Hides the Mouse
+
+![Setup_UI_Dialogue_EventConstruct_and_Close](uploads/7e8351beb8a343b3a30670d59ce429b6/Setup_UI_Dialogue_EventConstruct_and_Close.png)
+
+### Update
+
+- Add a Custom Event with the Name `Update`
+- Set the `SpeakerName`, `Text` and `Avatar` (Optional)
+- Iterate over all the `UI_DialogueOption Widgets` and call `Update` (created [here](#b-setup-the-ui_dialogueoption-button-widget)) on them
+
+![Setup_UI_Dialogue_Update](uploads/0d35990cddc55d255096c99d1ac69bd1/Setup_UI_Dialogue_Update.png)
+
+### Open
+
+- Add a Custom Event with the Name `Open`
+- Set this Widget to `Visible`
+- Set the Input Mode and Show the Mouse
+- Call the `Update` event on this Widget you created previously
+
+![Setup_UI_Dialogue_Open](uploads/2187423617dd9a986d8420549ecf52ed/Setup_UI_Dialogue_Open.png)
 
 # Other
 
