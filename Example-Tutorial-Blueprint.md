@@ -361,9 +361,9 @@ The UI will be composed from two widgets
 
 ![SetupPlayer_StartDialogueWithNPC](uploads/9ad68f39f973d2012ed97c006f42c146/SetupPlayer_StartDialogueWithNPC.png)
 
-## g. Setup UI in `SelectDialogueOption ` of the Player **Blueprint**
+## g. Setup UI in `SelectDialogueOption` of the Player **Blueprint**
 
-- Go to the [`SelectDialogueOption ` Event you Created](#c-create-the-selectdialogueoption-custom-event)
+- Go to the [`SelectDialogueOption` Event you Created](#c-create-the-selectdialogueoption-custom-event)
 - There at the end `Update` the `UI_Dialogue`
 - And reset the `DialogueContext` and `Close` the `UI_Dialogue` if `ChooseOption` returns `false`
 
