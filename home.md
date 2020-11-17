@@ -1,11 +1,12 @@
 # Not Yet: Dialogue System
 
 1. [Feature Showcase](Feature-Showcase)
-2. **[Dialogue Manual](Dialogue-Manual)**
-3. **[Example Tutorial](/Example-Tutorial-Blueprint)**
+2. [Getting Started](Getting-Started)
+3. **[Dialogue Manual](Dialogue-Manual)**
+4. **[Example Tutorial](/Example-Tutorial-Blueprint)**
    * [Example Project](http://bit.ly/NYDlgSystemExample)
-4. [Tips and Frequent Issues](tips-and-frequent-issues)
-5. **[Patch Notes](https://bit.ly/DlgSystemPatchNotes)**
+5. [Tips and Frequent Issues](tips-and-frequent-issues)
+6. **[Patch Notes](https://bit.ly/DlgSystemPatchNotes)**
 
 ## Advanced
 
