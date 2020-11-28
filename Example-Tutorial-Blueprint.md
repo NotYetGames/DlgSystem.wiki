@@ -1,7 +1,7 @@
 [[_TOC_]]
 
-# ℹ️ NOTE: The FINAL [Example Project is here](http://bit.ly/NYDlgSystemExample)
-# ℹ️ NOTE: 🎥 A video tutorial version you can find [here in this playlist](https://bit.ly/DlgSystemVideoTutorials)
+# ℹ️ NOTE: 🏢 The FINAL [Example Project is here](http://bit.ly/NYDlgSystemExample)
+# ℹ️ NOTE: 🎥 There is a video tutorial version [here in this playlist](https://bit.ly/DlgSystemVideoTutorials)
 
 
 # 1. Introduction
