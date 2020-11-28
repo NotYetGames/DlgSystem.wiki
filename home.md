@@ -26,7 +26,7 @@
 
 # Contact
 
-- [Discord server](https://bit.ly/NYDiscord)
+- [💬 Discord server](https://bit.ly/NYDiscord)
 - [Forum](https://bit.ly/DlgForum)
 - Email: support at notyet.eu
 - [Twitter](https://twitter.com/NotYetDevs)
