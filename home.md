@@ -10,6 +10,7 @@
 ### [🎥 Video Tutorials](https://bit.ly/DlgSystemVideoTutorials)
 ### [💡 Tips and Frequent Issues](tips-and-frequent-issues)
 ### [🐛 Patch Notes](https://bit.ly/DlgSystemPatchNotes)
+### [🛒 Marketplace](https://bit.ly/DlgMarketplace)
 
 ## Advanced
 
@@ -28,5 +29,4 @@
 - [Discord server](https://bit.ly/NYDiscord)
 - [Forum](https://bit.ly/DlgForum)
 - Email: support at notyet.eu
-- [Marketplace](https://bit.ly/DlgMarketplace)
 - [Twitter](https://twitter.com/NotYetDevs)
