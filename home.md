@@ -1,13 +1,15 @@
 # Not Yet: Dialogue System
 
-1. [Feature Showcase](Feature-Showcase)
-2. [Getting Started](Getting-Started)
-3. [Dialogue Manual](Dialogue-Manual)
-4. [📄 Example (Text) Tutorial](/Example-Tutorial-Blueprint)
-   * [Example Project](http://bit.ly/NYDlgSystemExample)
-5. [🎥 Video Tutorials](https://bit.ly/DlgSystemVideoTutorials)
-6. [Tips and Frequent Issues](tips-and-frequent-issues)
-7. [Patch Notes](https://bit.ly/DlgSystemPatchNotes)
+### [🎆 Feature Showcase](Feature-Showcase)
+### [🏁 Getting Started](Getting-Started)
+### [📖 Dialogue Manual](Dialogue-Manual)
+
+### [📄 Example Tutorial](/Example-Tutorial-Blueprint)
+- **[🏢 Example Tutorial FINAL Project](http://bit.ly/NYDlgSystemExample)**
+
+### [🎥 Video Tutorials](https://bit.ly/DlgSystemVideoTutorials)
+### [💡 Tips and Frequent Issues](tips-and-frequent-issues)
+### [🐛 Patch Notes](https://bit.ly/DlgSystemPatchNotes)
 
 ## Advanced
 
