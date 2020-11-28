@@ -3,7 +3,6 @@
 # ℹ️ NOTE: 🏢 The FINAL [Example Project is here](http://bit.ly/NYDlgSystemExample)
 # ℹ️ NOTE: 🎥 There is a video tutorial version [here in this playlist](https://bit.ly/DlgSystemVideoTutorials)
 
-
 # 1. Introduction
 
 The purpose of this tutorial is to teach you how to use the dialogue system and how to integrate it into your own project.
