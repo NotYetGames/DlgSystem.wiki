@@ -3,10 +3,10 @@
 # Dialogue Editor features
 
 ## Easy to use graph editor
-![graph_editor](/uploads/f61f5226c7545506aacb69bf32b0da38/graph_editor.gif)
+![graph_editor](uploads/f61f5226c7545506aacb69bf32b0da38/graph_editor.gif)
 
 ## Read and write variables of your characters directly from the dialogue
-![dlg_reflection](/uploads/986e376579918b5352898f000e9d3eac/dlg_reflection.gif)
+![dlg_reflection](uploads/986e376579918b5352898f000e9d3eac/dlg_reflection.gif)
 
 ## Extend the nodes with your own data
 ![NodeData](uploads/74cc48c8c69d73443f6e36b33983e338/NodeData.gif)
