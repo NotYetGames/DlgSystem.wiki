@@ -3,19 +3,19 @@
 # Dialogue Editor features
 
 ## Easy to use graph editor
-![graph_editor](/uploads/f61f5226c7545506aacb69bf32b0da38/graph_editor.gif)
+![graph_editor](uploads/d7c33d737bbc0b4ac2c1db8abfbff3c5/graph_editor.gif)
 
 ## Read and write variables of your characters directly from the dialogue
-![dlg_reflection](/uploads/986e376579918b5352898f000e9d3eac/dlg_reflection.gif)
+![dlg_reflection](uploads/b7310115f8401f5d1d6ebfd78b97a7aa/dlg_reflection.gif)
 
 ## Extend the nodes with your own data
 ![NodeData](uploads/74cc48c8c69d73443f6e36b33983e338/NodeData.gif)
 
 ## Local and global search and jump to node functionality
-![search_0](/uploads/ed4d615d8bba410ae7799af35467b6aa/search_0.gif)
+![search_0](uploads/2b090a274ee7b64c7333e807f100ea06/search_0.gif)
 
 ## Customized details panel where your FName identifiers are cached for auto-completion
-![details_panel](/uploads/e5577cfab31e7c90e1c5006928ee3592/details_panel.gif)
+![details_panel](uploads/b1285cdac69aaa45cabbdea535a77e8b/details_panel.gif)
 
 ### Option to check condition variables against other variables 
 ![compare_to_gif](uploads/665e00362ed517fba0f1ff6d8ad922c2/compare_to_gif.gif)
@@ -27,20 +27,20 @@
 ![text_arguments](uploads/5a5399f3bd5772a64f9d973ac15a3b3e/text_arguments.gif)
 
 ## Dialogue Browser to have an overview of the system related data
-![browser](/uploads/fbd3486dd05cfcf852ccf0bb6a9f30b9/browser.gif)
+![browser](uploads/d1dfe864f282dd97e32bf705ef9e35c4/browser.gif)
 
 ## Easy way to insert texts (e.g. character names) or numbers to your texts dynamically (text format)
-![text_arguments](/uploads/47654eaefab693e1f4c51b05c0460a1d/text_arguments.gif)
+![text_arguments](uploads/5cab19c6f7aba6323ccf99868a7d7127/text_arguments.gif)
 
 ## Preferences panel to change editor layout and behavior
-![preferences](/uploads/773b98d3ce11a44cdef597e75b9f6c0e/preferences.gif)
+![preferences](uploads/40768250248aaf5a8714056c26ae1767/preferences.gif)
 
 ## Merge or extract nodes
-![convert_to_sequence](/uploads/35c3dfb19a021d9d286698fd1aa62552/convert_to_sequence.gif)
-![convert_from_sequence](/uploads/c25eab04761f9bddc7651965e61607af/convert_from_sequence.gif)
+![convert_to_sequence](uploads/86e8f70a76cd06fd41c4203cf60fc0e6/convert_to_sequence.gif)
+![convert_from_sequence](uploads/5ac1f91909a583d980426592f40fdfbc/convert_from_sequence.gif)
 
 ## The feature we always missed from the animation state machine
-![retarget](/uploads/35b55cb796d08f9aefa9ecd6d036b00c/retarget.gif)
+![retarget](uploads/f1097db45ccf6902c52443633a50fb1b/retarget.gif)
 
 
 
