@@ -30,21 +30,20 @@ Just like in the behavior tree, the **children** of a node are **sorted** based 
 
 Each node has a number in the top right corner, that is the index of the node.
 
-![example_node_graph](/uploads/49d3bac0fad678186b6063de74d8f620/image_0.png)
+![image_0](uploads/6afed3efd12138b84e69e6e72f0bd6fd/image_0.png)
 
 ## Node types
 
 ### Start Node
 
-![Capture](/uploads/547eff458faccfe34a45339e7187cf24/Capture.PNG)
+![start_node](uploads/1de930a06306ad6330848a1ca32ddc4a/start_node.png)
 
 Defines the entry point of the Dialogue - its children are evaluated at the beginning of the dialogue and the first successful child defines the first line of the dialogue. It does not contain any text, does not have any conditions, does not fire any event, and it is the only node without a node owner.
 The start node is already placed and can not be removed.
 
-
 ### Speech Node
 
-![Capture1](/uploads/3d8a88e87f1fce8bd6be20103776f8d2/Capture1.PNG)
+![speech_node](uploads/7ceba3542442e5a18c55bbd30e439646/speech_node.png)
 
 A standard dialogue line - it has an **owner** (speaker) and a **text**. Optionally it can also contain a Sound Wave or a Dialogue Wave - you can select which to use (or hide both) globally in the dialogue [dialogue settings](#dialogue-editor-settings).
 
@@ -54,12 +53,13 @@ The node has a bool property **IsVirtualParent**. If it is set the Node will lis
 You can think of this node type as a helper/shortcut node.
 
 Example:
-- **With**  virtual parent node ![before](/uploads/9889cad04905050df819a91dd448ebfb/before.png)
-- **Without** virtual parent node ![after](/uploads/fe464b0ca5b698c7b208ff889d9bddd4/after.png)
+- **With** virtual parent node ![with_virtual_parent](uploads/b7f6a41e960d8bf6765d52d13a43b5ed/with_virtual_parent.png)
+- **Without** virtual parent node ![without_virtual_parent](uploads/6fa22b399283e83327cae25aa5b70cf8/without_virtual_parent.png)
+
 
 ### Speech Sequence Node
 
-![Capture2](/uploads/90092c2306d5bcb85a1c5438e28c5325/Capture2.PNG)
+![speech_sequence_node](uploads/81dfd669205fd45e36065b0e586de51a/speech_sequence_node.png)
 
 The purpose of this node is to make the graph more organized - a single speech sequence node contains the data of multiple speech nodes and can be used instead of those in linear cases.
 You can extract a speech sequence node to a series of speech nodes via **Right Click** on the node and choosing **Convert to speech nodes** in the context menu.
@@ -67,14 +67,14 @@ You can also convert more speech nodes into a sequence node, but only if they ar
 
 ### Selector Node
 
-![Capture3](/uploads/684e8e38429092a23aefc41642321ef4/Capture3.PNG)
+![selector_node](uploads/4fe795ca655080a4e10e30ce8e97fcc7/selector_node.png)
 
 This node type does not contain any text to display and the dialogue is not supposed to stop reaching these. When the node is entered its children are evaluated and one of them is selected immediately.
 Depending on the Selector Type the selected node is either the first satisfied child or a randomly picked one.
 
 ### End Node
 
-![Capture4](/uploads/a72ea56ac6fea6fa5db738ac131613c2/Capture4.PNG)
+![end_node](uploads/60027515ba49f0567b981f46a61732c1/end_node.png)
 
 The dialogue is terminated when the execution flow reaches an end node. This node type does not have any text attached, but it can have conditions and it can trigger events.
 
@@ -108,8 +108,7 @@ You can add a condition in the details panel of the edge or node:
 
 If a node or edge has a condition an icon is displayed in the graph:
 
-
-![image_2](/uploads/c9a97304165213515da37d3aaf9daa8f/image_2.png)![image_3](/uploads/1fde3a256408bfb6f42d9dd83ea46f9b/image_3.png)
+![condition_node](uploads/cdd7e187be9502393170cde9a994301f/condition_node.png) ![condition_edge](uploads/2d812ec4bf094b64a8f8735a9adcd241/condition_edge.png)
 
 The conditions are stored in arrays and the content of those arrays are evaluated together. The **Strength** of a condition can be **strong** or **weak**.
 A condition array is satisfied if it only contains satisfied strong conditions, and it has at least one satisfied weak condition, or none at all. In other words the condition array fails (and the node cannot be entered) if there are any failed strong conditions or all the weak conditions are failed ones (or both).
@@ -122,7 +121,7 @@ Some condition asks for a **variable** from the owner participant and performs a
 
 The **Check named condition** expects the participant to execute a more complicated logical expression identified by the Condition Name.
 
-![dlgcondition](/uploads/77c9caa4287271112d6208269f620562/dlgcondition.PNG)
+![condition_details_panel](uploads/4ab169bdadd0f54b46c6f8958eb9a8da/condition_details_panel.png)
 
 The **Was node already visited** condition checks if the node with the given index was already visited or not.
 
@@ -137,11 +136,11 @@ For check class variables please check the [Reflection Variables section](#refle
 
 ## Events
 
-![dlgevent](/uploads/4eb283352c83417eec0d3b842b22c47c/dlgevent.PNG)
+![event_node](uploads/fdb546c1bef5cbad9972ea5c0e5118d8/event_node.png)
 
 Nodes can have enter events - these are executed each time the node is reached in the active dialogue context. Nodes with events are also marked with an icon (see image).
 
-![image_5](/uploads/184887f50aa3e850a4781017e6bb1ef7/image_5.png)
+![event_details_panel](uploads/18b4928693941e09bfb2581c8a9cce5c/event_details_panel.png)
 
 Similarly to Conditions, events can either modify (or set) the value of a supported variable type, or it can simply execute a named event the participant have to handle.
 
@@ -204,7 +203,7 @@ To start a dialogue call the `UDlgManager::StartDialogue` static function. You w
 
 It returns with the `DialogueContext` which can be used to control the ongoing dialogue.
 
-![image_7](/uploads/de6214fb0817c37d2df0780bbeb5131e/image_7.png)
+![start_dialogue](uploads/bd3cc45b46e7a5de37cc0d1d6076f291/start_dialogue.png)
 
 After the dialogue is started it is already executed to the point where the first player choice is required - selecting the only available option is also considered to be a choice in this case. 
 
@@ -220,7 +219,7 @@ If you use the long term memory of the dialogue system (for conditions checking 
 
 When saving your game simply call `UDlgManager::GetDialogueHistory`, and save the returned data structure. On load you can use the loaded value via `UDlgManager::SetDialogueHistory`.
 
-![DlgMemory](/uploads/1ebd276d4a59aaf586a63e23ab4cdfb2/DlgMemory.png)
+![history_get_set](uploads/c6d26b6825dfdf810e0825e7a120b21b/history_get_set.png)
 
 When a new game is started (e.g. with a different player profile) you should also clear the dialogue memory via calling the setter function with an empty map, otherwise the system may use the previously used one.
 
@@ -254,7 +253,7 @@ SpeakerStates also have custom UI picker, but the used values are stored in a gl
 
 A Blueprint `Select on SpeakerState` node is also provided - it lists all used SpeakerState values as wildcard option pins.
 
-![SelectOnSpeakerState](/uploads/43b8a5fe3b828e633d0ea87b9821ebf7/SelectOnSpeakerState.png)
+![SelectOnSpeakerState](uploads/9883bb22d210323da54c74a7b40e7a60/SelectOnSpeakerState.png)
 
 ## Reflection Variables (aka Class Events and Conditions)
 
@@ -300,21 +299,19 @@ To get your data for the active node just call `GetActiveNodeData` on the `DlgCo
 
 ## Blueprint Nodes
 
-![image_9](/uploads/16c762884bea31ccebfcc5139d1a7c89/image_9.png)
+![blueprint_switch_nodes](uploads/ee83be39c4a02a605f15ef680000453b/blueprint_switch_nodes.png)
 
 The plugin contains some custom blueprint nodes to help out with the implementation of the condition and event related functions.
 
 They copy the behaviour of the Switch and Select nodes, but they get the participant name of the owner blueprint using the IDlgParticipant interface and gather all the associated values from all dialogues.
 
-![image_10](/uploads/73d961d07a1b5759cf84038151758731/image_10.png)
+![blueprint_switch_on_event](uploads/ca0fb5f042a71fac695b13c0717bc716/blueprint_switch_on_event.png)
 
-![image_11](/uploads/f0a83724e970869a1f8bf6964a321d1a/image_11.png)
-
-![image_12](/uploads/874b7a41ee8d2744fe31955c7611023d/image_12.png)
+![blueprint_select_dialogue_int](uploads/1577cdd23db787a2b828b0228541f8c4/blueprint_select_dialogue_int.png)
 
 ## Dialogue Browser
 
-![dlgbrowser](/uploads/77f3670fccc04118090ef9645ce73928/dlgbrowser.PNG)
+![browser_window](uploads/d2795eb5de8cf87addd792a59be05f8f/browser_window.png)
 
 Click on **Window -> Dialogue Browser** to open it. The purpose of this window is to gather and visualize dialogue related data. 
 
