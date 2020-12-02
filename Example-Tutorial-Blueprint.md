@@ -95,10 +95,10 @@ This setup will make sure that `MrCube` will say his name only the first time th
 - Add a `Selector Node` child from Node 2
     - Set the `Participant Name` to `MrCube`
     - Set the `Selector Type` to `First`
-- Add a `Speech Node` child from the `Selector Node` (`Node 4)
+- Add a `Speech Node` child from the `Selector Node` (`Node 4`)
     - Set the `Participant Name` to `MrCube`
     - Set the `Text` to `Sure. What color would you like to see?`
-- Add a `Speech Node` child from the `Selector Node` (`Node 4)
+- Add a `Speech Node` child from the `Selector Node` (`Node 4`)
     - Set the `Participant Name` to `MrCube`
     - Set the `Text` to `I can't keep changing my color all the time! Just leave me alone!`
 
