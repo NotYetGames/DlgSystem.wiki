@@ -9,7 +9,7 @@
 
 ### [🎥 Video Tutorials](https://bit.ly/DlgSystemVideoTutorials)
 ### [💡 Tips and Frequent Issues](tips-and-frequent-issues)
-### [🐛 Patch Notes](https://bit.ly/DlgSystemPatchNotes)
+### [🐛 Patch Notes](http://bit.ly/DlgSystemPatchNotes2)
 ### [🛒 Marketplace](https://bit.ly/DlgMarketplace)
 
 ## Advanced
