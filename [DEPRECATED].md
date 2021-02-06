@@ -1,5 +1,5 @@
 OLD PAGE
 
 Use either:
-- [Using with C++](/Using-with-C--)
-- [📄 Example Tutorial](/Example-Tutorial-Blueprint)
+- [For C++](/Using-with-C--)
+- [for BP](/Example-Tutorial-Blueprint)
