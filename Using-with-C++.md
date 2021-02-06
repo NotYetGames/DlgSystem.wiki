@@ -228,10 +228,10 @@ bool AExampleCharacter::SelectDialogueOption(int32 Index)
         return false;
     }
     
-    if (!ActiveContext->ChooseOption(Index) || ActiveContext->HasDialogueEnded())
+    if (!DialogueContext->ChooseOption(Index) || DialogueContext->HasDialogueEnded())
     {
         // Dialogue Has Ended
-        ActiveContext = nullptr;
+        DialogueContext = nullptr;
         return false
     }
 
