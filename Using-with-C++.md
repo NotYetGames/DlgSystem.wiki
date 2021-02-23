@@ -112,8 +112,8 @@ int32 GetIntValue_Implementation(FName ValueName) const override;
 bool GetBoolValue_Implementation(FName ValueName) const override;
 FName GetNameValue_Implementation(FName ValueName) const override;
 
-bool OnDialogueEvent_Implementation(FName EventName) override;
-bool CheckCondition_Implementation(FName ConditionName) const override;
+bool OnDialogueEvent_Implementation(UDlgContext* Context, FName EventName) override;
+bool CheckCondition_Implementation(const UDlgContext* Context, FName ConditionName) const override;
 ```
 
 **.cpp file**
@@ -184,13 +184,13 @@ FName ADlgExampleCharacter::GetNameValue_Implementation(FName ValueName) const
     return DialogueDataStruct.Names.Contains(ValueName) ? DialogueDataStruct.Names[ValueName] : NAME_None;
 }
 
-bool AExampleCharacter::OnDialogueEvent_Implementation(FName EventName)
+bool AExampleCharacter::OnDialogueEvent_Implementation(UDlgContext* Context, FName EventName)
 {
     // Used for Dialogue based events
     return false;
 }
 
-bool AExampleCharacter::CheckCondition_Implementation(FName ConditionName) const
+bool AExampleCharacter::CheckCondition_Implementation(const UDlgContext* Context, FName ConditionName) const
 {
     // Used for Dialogue based conditions
     return false;
