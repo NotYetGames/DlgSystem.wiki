@@ -4,7 +4,7 @@
 ### [🏁 Getting Started](Getting-Started)
 ### [📖 Dialogue Manual](Dialogue-Manual)
 
-### [📄 Example Tutorial](/Example-Tutorial-Blueprint)
+### [📄 Example Tutorial](Example-Tutorial-Blueprint)
 - **[🏢 Example Tutorial FINAL Project](https://github.com/NotYetGames/NotYetDlgSystemExample)**
 
 ### [🎥 Video Tutorials](https://bit.ly/DlgSystemVideoTutorials)
