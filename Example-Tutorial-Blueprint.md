@@ -1,4 +1,50 @@
-[[_TOC_]]
+- [ℹ️ NOTE: 🏢 The FINAL Example Project is here](#ℹ️-note--the-final-example-project-is-here)
+- [ℹ️ NOTE: 🎥 There is a video tutorial version here in this playlist](#ℹ️-note--there-is-a-video-tutorial-version-here-in-this-playlist)
+- [1. Introduction](#1-introduction)
+- [2. Getting started](#2-getting-started)
+- [3. Setting up an NPC and a Dialogue](#3-setting-up-an-npc-and-a-dialogue)
+  - [a. Create a new NPC `Blueprint`](#a-create-a-new-npc-blueprint)
+  - [b. Implement the `GetParticipantName` **Functions**](#b-implement-the-getparticipantname-functions)
+    - [GetParticipantName](#getparticipantname)
+    - [GetParticipantDisplayName](#getparticipantdisplayname)
+  - [c. Create \& Open `Dialogue`](#c-create--open-dialogue)
+  - [d. Setup `Participant Name` and `Text` on first Node](#d-setup-participant-name-and-text-on-first-node)
+  - [e. Setup first Node enter condition and create second Node](#e-setup-first-node-enter-condition-and-create-second-node)
+  - [f. Setup Player Node and first End Node](#f-setup-player-node-and-first-end-node)
+  - [g. Add Selector Node and the two Speech Nodes](#g-add-selector-node-and-the-two-speech-nodes)
+  - [h. Add `ColorChangeRequestCount` Variable to the NPC **Blueprint**](#h-add-colorchangerequestcount-variable-to-the-npc-blueprint)
+  - [i. Setup `ColorChangeRequestCount` Edge Condition](#i-setup-colorchangerequestcount-edge-condition)
+  - [j. Setup `ColorChangeRequestCount` Node Enter Event](#j-setup-colorchangerequestcount-node-enter-event)
+  - [k. Setup Final End Nodes](#k-setup-final-end-nodes)
+  - [l. Make Cube NPC **Blueprint** change his Color](#l-make-cube-npc-blueprint-change-his-color)
+    - [SetCubeColor](#setcubecolor)
+    - [OnDialogueEvent](#ondialogueevent)
+- [4. Setting up the Player](#4-setting-up-the-player)
+  - [a. Implement the `DlgDialogueParticipant` Interface \& Required **Functions**](#a-implement-the-dlgdialogueparticipant-interface--required-functions)
+    - [GetParticipantName](#getparticipantname-1)
+    - [GetParticipantDisplayName](#getparticipantdisplayname-1)
+  - [b. Create the `StartDialogueWithNPC` Custom Event](#b-create-the-startdialoguewithnpc-custom-event)
+  - [c. Create the `SelectDialogueOption` Custom Event](#c-create-the-selectdialogueoption-custom-event)
+- [5. Starting the **Dialogue**](#5-starting-the-dialogue)
+  - [a. Setup Collision on the NPC **Blueprint**](#a-setup-collision-on-the-npc-blueprint)
+  - [b. Setup Overlap Event with Player on the NPC **Blueprint**](#b-setup-overlap-event-with-player-on-the-npc-blueprint)
+- [6. UI](#6-ui)
+  - [a. Create the `UI_DialogueOption` Button Widget](#a-create-the-ui_dialogueoption-button-widget)
+  - [b. Setup the `UI_DialogueOption` Button Widget](#b-setup-the-ui_dialogueoption-button-widget)
+    - [Button Events](#button-events)
+    - [Update](#update)
+  - [c. Create the `UI_Dialogue` Widget](#c-create-the-ui_dialogue-widget)
+  - [d. Setup the `UI_Dialogue` Widget](#d-setup-the-ui_dialogue-widget)
+    - [Close \& Event Construct](#close--event-construct)
+    - [Update](#update-1)
+    - [Open](#open)
+  - [e. Create the `UI_Dialogue` Widget on Begin Play](#e-create-the-ui_dialogue-widget-on-begin-play)
+  - [f. Setup UI in `StartDialogueWithNPC` of the Player **Blueprint**](#f-setup-ui-in-startdialoguewithnpc-of-the-player-blueprint)
+  - [g. Setup UI in `SelectDialogueOption` of the Player **Blueprint**](#g-setup-ui-in-selectdialogueoption-of-the-player-blueprint)
+- [7. Start](#7-start)
+- [8. Other](#8-other)
+  - [a. Register Console Commands \& Clear History](#a-register-console-commands--clear-history)
+
 
 # ℹ️ NOTE: 🏢 The FINAL [Example Project is here](http://bit.ly/NYDlgSystemExample)
 # ℹ️ NOTE: 🎥 There is a video tutorial version [here in this playlist](https://bit.ly/DlgSystemVideoTutorials)
@@ -7,7 +53,7 @@
 
 The purpose of this tutorial is to teach you how to use the dialogue system and how to integrate it into your own project.
 
-The tutorial starts from the **Third Person template project**. 
+The tutorial starts from the **Third Person template project**.
 
 At the end the player character will be able to talk to our NPC, Mr. Cube and ask him to change his color. Mr. Cube will be happy to do that at the first few times, then he gets annoyed and won't change his color anymore.
 
@@ -15,12 +61,12 @@ At the end the player character will be able to talk to our NPC, Mr. Cube and as
 
 - Create new project using the **Third Person Blueprint template project** with the name DlgExample.
 - Install plugin from marketplace / Get the plugin source from our repository ([Click HERE](/Getting-Started))
- 
+
 # 3. Setting up an NPC and a Dialogue
 
 ## a. Create a new NPC `Blueprint`
 
-- Create a new **Blueprint** based on `Actor` with the name `BP_MrCube`. 
+- Create a new **Blueprint** based on `Actor` with the name `BP_MrCube`.
 - Open the **Blueprint**, add a `Cube` component.
 - Go the the `Class Settings` to add the `DlgDialogueParticipant` interface to the implemented interfaces list.
 
@@ -30,7 +76,7 @@ At the end the player character will be able to talk to our NPC, Mr. Cube and as
 
 ### GetParticipantName
 
-- Open the `GetParticipantName` **Function** 
+- Open the `GetParticipantName` **Function**
 - Create a `DialogueParticipantName` **Variable** of `Type` equal to `Name` on the **Blueprint** and set the value to `MrCube`.
 
 ![Export_SetupMrCube_GetParticipantName](uploads/62971fc850851f1e08115eb6d19d0ef7/Export_SetupMrCube_GetParticipantName.png)
@@ -39,7 +85,7 @@ At the end the player character will be able to talk to our NPC, Mr. Cube and as
 
 **NOTE: Only Used in the UI**
 
-- Open the `GetParticipantDisplayName` **Function** 
+- Open the `GetParticipantDisplayName` **Function**
 - Create a `DialogueParticipantDisplayName` **Variable** of `Type` equal to `Text` on the **Blueprint** and set the value to `Mr. Cube`.
 
 ![Export_SetupMrCube_GetParticipantDisplayName](uploads/8ab813291ed7313d2589201583aaf186/Export_SetupMrCube_GetParticipantDisplayName.png)
@@ -62,7 +108,7 @@ At the end the player character will be able to talk to our NPC, Mr. Cube and as
 
 ## e. Setup first Node enter condition and create second Node
 
-- Create a new `Speech node` and place it on the right of our first Node. 
+- Create a new `Speech node` and place it on the right of our first Node.
     - Set the `Participant Name` to `MrCube`
     - Set the `Text` to `Good to See you again!`
 - Save the **Dialogue**
@@ -72,7 +118,7 @@ At the end the player character will be able to talk to our NPC, Mr. Cube and as
      - The node index has to match the white number on the top right corner of the selected node
      - Make sure that the `Is Node Visited?` checkbox is unchecked
 
-This setup will make sure that `MrCube` will say his name only the first time the player talks to him. 
+This setup will make sure that `MrCube` will say his name only the first time the player talks to him.
 
 **Observe** the fact that the node has an icon on its top left corner - that means that it has an `Enter Condition`.
 
@@ -124,12 +170,12 @@ This setup will make sure that `MrCube` will say his name only the first time th
     - Set the `Variable Name` to `ColorChangeRequestCount`
     - Set the `Operation` to `<= (Is Less Than or Equal To)`
     - Set the `Int Value` to `3`
-   
+
 This will check the `ColorChangeRequestCount` variable (you will have to type it the first time you use it).
 
 If it is less than or equal to `3` then `Mr. Cube` will be happy to change his color.
- 
-This selector node automatically select the first child with satisfied conditions - so each time the player asks `Mr. Cube` to change its color it will either say the text of `Node 5` or `Node 6` depending on the variable value. 
+
+This selector node automatically select the first child with satisfied conditions - so each time the player asks `Mr. Cube` to change its color it will either say the text of `Node 5` or `Node 6` depending on the variable value.
 
 This `ColorChangeRequestCount` variable will be Modified by the **Dialogue** in the next step.
 
@@ -145,7 +191,7 @@ This `ColorChangeRequestCount` variable will be Modified by the **Dialogue** in 
     - Set the `Int Value` to 1
     - Make sure that the `Delta` checkbox is checked
 
-This will increase the `ColorChangeRequestCount` variable each time the dialogue enters this node. 
+This will increase the `ColorChangeRequestCount` variable each time the dialogue enters this node.
 
 ![Export_SetupMrCube_Dialogue_NodeEnterCondition_From_SelectorNode](uploads/75b7b6132dfbc56c4149a265538ee055/Export_SetupMrCube_Dialogue_NodeEnterCondition_From_SelectorNode.png)
 
@@ -189,7 +235,7 @@ This will increase the `ColorChangeRequestCount` variable each time the dialogue
 
 ![SetupMrCube_OnDialogueEvent](uploads/19d6839f28be7279b312eaae67701a8f/SetupMrCube_OnDialogueEvent.png)
 
-# 4. Setting up the Player 
+# 4. Setting up the Player
 
 ## a. Implement the `DlgDialogueParticipant` Interface & Required **Functions**
 
@@ -241,7 +287,7 @@ This will increase the `ColorChangeRequestCount` variable each time the dialogue
 
 ## a. Setup Collision on the NPC **Blueprint**
 
-- Open the `BP_MrCube` **Blueprint** 
+- Open the `BP_MrCube` **Blueprint**
 - Add a `Sphere Collision` **Component** as a child of the `Cube` **Component**
     - Set  the `Sphere Radius` to `300.0`
 
@@ -249,7 +295,7 @@ This will increase the `ColorChangeRequestCount` variable each time the dialogue
 
 ## b. Setup Overlap Event with Player on the NPC **Blueprint**
 
-- Open the `EventGraph` on the `BP_MrCube` **Blueprint** 
+- Open the `EventGraph` on the `BP_MrCube` **Blueprint**
 - Add a **Variable** with the Name `Dialogue` of Type `DlgDialogue`
     - Set the value to `Dlg_MrCube`
 - Add a `On Component Being Overlap` on the `Sphere Collision` Component you added in [step a](#a-setup-collision-on-the-npc-blueprint).

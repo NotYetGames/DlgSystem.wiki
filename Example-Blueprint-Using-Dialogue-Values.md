@@ -1,4 +1,13 @@
-[[_TOC_]]
+- [ℹ️ NOTE: An example like here is implemented in the Example Project](#ℹ️-note-an-example-like-here-is-implemented-in-the-example-project)
+- [1. Ensure your Character implements the `DlgDialogueParticipant` interface](#1-ensure-your-character-implements-the-dlgdialogueparticipant-interface)
+- [2. Create a Blueprint Struct](#2-create-a-blueprint-struct)
+  - [Copy the Struct from the Plugin Content](#copy-the-struct-from-the-plugin-content)
+  - [Create New Struct](#create-new-struct)
+- [3. Implement Participant Interface Functions](#3-implement-participant-interface-functions)
+  - [Add a new variable with the name `DialogueDataStruct`, set the type to `DlgDataStruct` (or whatever your struct name is)](#add-a-new-variable-with-the-name-dialoguedatastruct-set-the-type-to-dlgdatastruct-or-whatever-your-struct-name-is)
+  - [Implement `Get...` functions](#implement-get-functions)
+  - [Implement `Modify...` functions](#implement-modify-functions)
+
 
 ## ℹ️ NOTE: An example like here is implemented in the [Example Project](http://bit.ly/NYDlgSystemExample)
 
@@ -44,4 +53,3 @@
 ### Implement `Modify...` functions
 
 ![Export_ImplementBlueprint_Participant_ModifyFunctions](uploads/8a385782088cf3013da4f7290e00924c/Export_ImplementBlueprint_Participant_ModifyFunctions.png)
-

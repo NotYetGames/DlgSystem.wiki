@@ -19,7 +19,7 @@
 1. [Using with C++](/Using-with-C--)
 2. [Example Blueprint - Using Dialogue Values](/Example-Blueprint-Using-Dialogue-Values)
 
-# Community 
+# Community
 
 * [Visual Novel **Video Tutorial** series by Ispheria (older version of the plugin)](https://www.youtube.com/watch?v=94AEp_dZAHU&list=PLOm1RB2Iez5sJlutZlRGurxLZuzOfVfHd)
 * [Dialogue voiceover example made by DoubleP90](https://blueprintue.com/blueprint/c5lj_7zv/)
@@ -27,6 +27,5 @@
 # Contact
 
 - [💬 Discord server](https://bit.ly/NYDiscord)
-- [Forum](https://bit.ly/DlgForum)
 - Email: support at notyet.eu
 - [Twitter](https://twitter.com/NotYetDevs)

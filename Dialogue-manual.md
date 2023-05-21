@@ -1,8 +1,52 @@
-[[_TOC_]]
+- [1. Introduction](#1-introduction)
+- [2. Dialogue](#2-dialogue)
+  - [Creation](#creation)
+  - [Node Indices](#node-indices)
+  - [Node types](#node-types)
+    - [Start Node](#start-node)
+    - [Speech Node](#speech-node)
+        - [Virtual Parent Node](#virtual-parent-node)
+    - [Speech Sequence Node](#speech-sequence-node)
+    - [Selector Node](#selector-node)
+    - [End Node](#end-node)
+  - [Edges](#edges)
+  - [Building the graph](#building-the-graph)
+  - [Conditions](#conditions)
+    - [Check class variables](#check-class-variables)
+  - [Events](#events)
+    - [Modify class variables](#modify-class-variables)
+- [3. Integration and usage](#3-integration-and-usage)
+  - [Participants](#participants)
+    - [Ensure your Character implements the `DlgDialogueParticipant` interface](#ensure-your-character-implements-the-dlgdialogueparticipant-interface)
+    - [Functions](#functions)
+      - [Implement `GetParticipantName` Function](#implement-getparticipantname-function)
+      - [Used for Event Functions](#used-for-event-functions)
+      - [Used for Condition Functions](#used-for-condition-functions)
+      - [Extra Info Functions](#extra-info-functions)
+  - [Dialogue Control](#dialogue-control)
+  - [Dialogue Memory](#dialogue-memory)
+    - [Clearing](#clearing)
+  - [Dialogue Console Commands](#dialogue-console-commands)
+  - [Speaker States](#speaker-states)
+  - [Reflection Variables (aka Class Events and Conditions)](#reflection-variables-aka-class-events-and-conditions)
+    - [Autocompletion](#autocompletion)
+  - [Text arguments (aka varstrings)](#text-arguments-aka-varstrings)
+  - [Adding your own data to the nodes](#adding-your-own-data-to-the-nodes)
+- [4. Helper tools](#4-helper-tools)
+  - [Blueprint Nodes](#blueprint-nodes)
+  - [Dialogue Browser](#dialogue-browser)
+  - [Search Window](#search-window)
+  - [Runtime Display (aka Dialogue Data Display)](#runtime-display-aka-dialogue-data-display)
+  - [Dialogue Editor Settings](#dialogue-editor-settings)
+  - [Localization](#localization)
+    - [Twine](#twine)
+      - [Export](#export)
+      - [Import](#import)
+
 
 # 1. Introduction
 
-The plugin contains a dialogue backend system with proper editor support for unreal engine. 
+The plugin contains a dialogue backend system with proper editor support for unreal engine.
 
 This document describes both the integration and the usage of the system, however it expects some general knowledge about the engine from the reader.
 
@@ -63,7 +107,7 @@ Example:
 
 The purpose of this node is to make the graph more organized - a single speech sequence node contains the data of multiple speech nodes and can be used instead of those in linear cases.
 You can extract a speech sequence node to a series of speech nodes via **Right Click** on the node and choosing **Convert to speech nodes** in the context menu.
-You can also convert more speech nodes into a sequence node, but only if they are connected with each other without any branches. Simply select them, **right click on empty space** in the grid and select **Convert…** from the context menu. 
+You can also convert more speech nodes into a sequence node, but only if they are connected with each other without any branches. Simply select them, **right click on empty space** in the grid and select **Convert…** from the context menu.
 
 ### Selector Node
 
@@ -153,11 +197,11 @@ For modify class variables please check the [Reflection Variables section](#refl
 
 ## Participants
 
-To start a dialogue some of your objects (e.g. your player character class/blueprint) need to implement the `DlgDialogueParticipant` interface. It supports both C++ and Blueprints. 
+To start a dialogue some of your objects (e.g. your player character class/blueprint) need to implement the `DlgDialogueParticipant` interface. It supports both C++ and Blueprints.
 
 In Blueprint you will get the functions you have to implement if you added the interface to the class using the Class Settings.
 
-If you work with C++ check `DlgDialogueParticipant.h`. 
+If you work with C++ check `DlgDialogueParticipant.h`.
 
 ### Ensure your Character implements the `DlgDialogueParticipant` interface
 
@@ -176,17 +220,17 @@ The only function you have to implement in all cases is the `GetParticipantName`
 
 **:information_source:️ [Example Blueprint Using Dialogue Values](/Example-Blueprint-Using-Dialogue-Values)**
 
-- **OnDialogueEvent** - Used for the event type `Event` 
-- **ModifyNameValue** - Used for the event type `Modify Dialogue Name Value` 
-- **ModifyIntValue** - Used for the event type `Modify Dialogue Int Value` 
-- **ModifyBoolValue** - Used for the event type `Modify Dialogue Bool Value` 
-- **ModifyFloatValue** - Used for the event type `Modify Dialogue Float Value` 
+- **OnDialogueEvent** - Used for the event type `Event`
+- **ModifyNameValue** - Used for the event type `Modify Dialogue Name Value`
+- **ModifyIntValue** - Used for the event type `Modify Dialogue Int Value`
+- **ModifyBoolValue** - Used for the event type `Modify Dialogue Bool Value`
+- **ModifyFloatValue** - Used for the event type `Modify Dialogue Float Value`
 
 #### Used for Condition Functions
 
 **:information_source:️ [Example Blueprint Using Dialogue Values](/Example-Blueprint-Using-Dialogue-Values)**
 
-- **GetNameValue** - Used for the condition type `Check Dialogue Name Value` 
+- **GetNameValue** - Used for the condition type `Check Dialogue Name Value`
 - **GetIntValue** - Used for the condition type `Check Dialogue Int Value`
 - **GetFloatValue** - Used for the condition type `Check Dialogue Float Value`
 - **GetBoolValue** - Used for the condition type `Check Dialogue Bool Value`
@@ -205,7 +249,7 @@ It returns with the `DialogueContext` which can be used to control the ongoing d
 
 ![start_dialogue](uploads/bd3cc45b46e7a5de37cc0d1d6076f291/start_dialogue.png)
 
-After the dialogue is started it is already executed to the point where the first player choice is required - selecting the only available option is also considered to be a choice in this case. 
+After the dialogue is started it is already executed to the point where the first player choice is required - selecting the only available option is also considered to be a choice in this case.
 
 You can get the active node data and the currently available options from the context using the following `DlgContext` functions: `GetOptionNum`, `GetOptionText`, `GetActiveNodeText`, `GetActiveParticipant`.
 
@@ -233,7 +277,7 @@ But you **don't need to do this** by default because the memory is already clear
 ![project_settings_category_runtime](uploads/c73947d86407fd8a8fa2ee8a7b52e0a3/project_settings_category_runtime.png)
 
 ## Dialogue Console Commands
-To enable commands you have to manually register them using `UDlgManager::RegisterDialogueModuleConsoleCommands` inside your 
+To enable commands you have to manually register them using `UDlgManager::RegisterDialogueModuleConsoleCommands` inside your
 `StartPlay/BeginPlay` of your GameMode and unregister them in `EndPlay` using `UDlgManager::UnRegisterDialogueModuleConsoleCommands`
 
 ![console_commands](uploads/bfe9b98c59fb9dc03af43e469ac4f084/console_commands.png)
@@ -276,7 +320,7 @@ Where `MrCube` has the following variables defined:
 Because the dialogue editor can't know what variables a participant might have you need to set the participant class for it to work.
 Click on an empty canvas inside the dialogue editor and on the left side (by default) you should see the property `DlgParticipantClasses`.
 
-![dlg_participant_classes](uploads/d6ec2cd71ce62a5e35a5bb5148c93ee6/dlg_participant_classes.png) 
+![dlg_participant_classes](uploads/d6ec2cd71ce62a5e35a5bb5148c93ee6/dlg_participant_classes.png)
 
 ![dlg_participant_classes_autocompletion](uploads/a831905f1969e66441a55df248257378/dlg_participant_classes_autocompletion.png)
 
@@ -313,7 +357,7 @@ They copy the behaviour of the Switch and Select nodes, but they get the partici
 
 ![browser_window](uploads/d2795eb5de8cf87addd792a59be05f8f/browser_window.png)
 
-Click on **Window -> Dialogue Browser** to open it. The purpose of this window is to gather and visualize dialogue related data. 
+Click on **Window -> Dialogue Browser** to open it. The purpose of this window is to gather and visualize dialogue related data.
 
 You can see all your dialogue participants here, check on the dialogues they are referenced in and see the list of associated events and variables.
 
@@ -396,5 +440,3 @@ Import the "json human text" files into the project.
 ```sh
 <path to engine bin>/UE4Editor.exe <path to uproject file> -Run=DlgHumanReadableText -Import -OutputInputDirectory=<directory of json files>
 ```
-
-

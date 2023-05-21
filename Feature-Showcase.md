@@ -1,4 +1,17 @@
-[[_TOC_]]
+- [Dialogue Editor features](#dialogue-editor-features)
+  - [Easy to use graph editor](#easy-to-use-graph-editor)
+  - [Read and write variables of your characters directly from the dialogue](#read-and-write-variables-of-your-characters-directly-from-the-dialogue)
+  - [Extend the nodes with your own data](#extend-the-nodes-with-your-own-data)
+  - [Local and global search and jump to node functionality](#local-and-global-search-and-jump-to-node-functionality)
+  - [Customized details panel where your FName identifiers are cached for auto-completion](#customized-details-panel-where-your-fname-identifiers-are-cached-for-auto-completion)
+    - [Option to check condition variables against other variables](#option-to-check-condition-variables-against-other-variables)
+    - [Reflection support](#reflection-support)
+    - [Text arguments support](#text-arguments-support)
+  - [Dialogue Browser to have an overview of the system related data](#dialogue-browser-to-have-an-overview-of-the-system-related-data)
+  - [Easy way to insert texts (e.g. character names) or numbers to your texts dynamically (text format)](#easy-way-to-insert-texts-eg-character-names-or-numbers-to-your-texts-dynamically-text-format)
+  - [Preferences panel to change editor layout and behavior](#preferences-panel-to-change-editor-layout-and-behavior)
+  - [Merge or extract nodes](#merge-or-extract-nodes)
+  - [The feature we always missed from the animation state machine](#the-feature-we-always-missed-from-the-animation-state-machine)
 
 # Dialogue Editor features
 
@@ -17,7 +30,7 @@
 ## Customized details panel where your FName identifiers are cached for auto-completion
 ![details_panel](uploads/b1285cdac69aaa45cabbdea535a77e8b/details_panel.gif)
 
-### Option to check condition variables against other variables 
+### Option to check condition variables against other variables
 ![compare_to_gif](uploads/665e00362ed517fba0f1ff6d8ad922c2/compare_to_gif.gif)
 
 ### Reflection support
@@ -41,6 +54,3 @@
 
 ## The feature we always missed from the animation state machine
 ![retarget](uploads/f1097db45ccf6902c52443633a50fb1b/retarget.gif)
-
-
-

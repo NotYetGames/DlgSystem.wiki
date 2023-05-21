@@ -1,4 +1,13 @@
-[[_TOC_]]
+- [TL;DR C++ Short Integration Guide](#tldr-c-short-integration-guide)
+- [Build.cs](#buildcs)
+- [Create Dialogue Values Struct](#create-dialogue-values-struct)
+- [Inherit and implement `IDlgDialogueParticipant` interface](#inherit-and-implement-idlgdialogueparticipant-interface)
+  - [Add headers the top of your `Character` class](#add-headers-the-top-of-your-character-class)
+  - [Inherit `IDlgDialogueParticipant`:](#inherit-idlgdialogueparticipant)
+  - [Add variables to your `Character` class](#add-variables-to-your-character-class)
+  - [Override the `IDlgDialogueParticipant` interface functions](#override-the-idlgdialogueparticipant-interface-functions)
+- [Start Dialogue and advance through it](#start-dialogue-and-advance-through-it)
+
 
 # TL;DR C++ Short Integration Guide
 
@@ -92,13 +101,13 @@ FDialogueDataValues DialogueDataStruct;
 **.h file**
 ```cpp
 FName GetParticipantName_Implementation() const override { return DialogueParticipantName; }
-FText GetParticipantDisplayName_Implementation(FName ActiveSpeaker) const override 
-{ 
-    return DialogueParticipantDisplayName; 
+FText GetParticipantDisplayName_Implementation(FName ActiveSpeaker) const override
+{
+    return DialogueParticipantDisplayName;
 }
-UTexture2D* GetParticipantIcon_Implementation(FName ActiveSpeaker, FName ActiveSpeakerState) const override 
-{ 
-    return DialogueParticipantIcon; 
+UTexture2D* GetParticipantIcon_Implementation(FName ActiveSpeaker, FName ActiveSpeakerState) const override
+{
+    return DialogueParticipantIcon;
 }
 ETextGender GetParticipantGender_Implementation() const override { return ETextGender::Neuter; }
 
@@ -227,7 +236,7 @@ bool AExampleCharacter::SelectDialogueOption(int32 Index)
     {
         return false;
     }
-    
+
     if (!DialogueContext->ChooseOption(Index) || DialogueContext->HasDialogueEnded())
     {
         // Dialogue Has Ended
