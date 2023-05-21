@@ -218,7 +218,7 @@ The only function you have to implement in all cases is the `GetParticipantName`
 
 #### Used for Event Functions
 
-**:information_source:️ [Example Blueprint Using Dialogue Values](/Example-Blueprint-Using-Dialogue-Values)**
+**:information_source:️ [Example Blueprint Using Dialogue Values](Example-Blueprint-Using-Dialogue-Values)**
 
 - **OnDialogueEvent** - Used for the event type `Event`
 - **ModifyNameValue** - Used for the event type `Modify Dialogue Name Value`
@@ -228,7 +228,7 @@ The only function you have to implement in all cases is the `GetParticipantName`
 
 #### Used for Condition Functions
 
-**:information_source:️ [Example Blueprint Using Dialogue Values](/Example-Blueprint-Using-Dialogue-Values)**
+**:information_source:️ [Example Blueprint Using Dialogue Values](Example-Blueprint-Using-Dialogue-Values)**
 
 - **GetNameValue** - Used for the condition type `Check Dialogue Name Value`
 - **GetIntValue** - Used for the condition type `Check Dialogue Int Value`

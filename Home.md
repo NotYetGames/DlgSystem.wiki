@@ -16,8 +16,8 @@
 
 **NOTE: Only for people who know what they are doing**
 
-1. [Using with C++](/Using-with-C--)
-2. [Example Blueprint - Using Dialogue Values](/Example-Blueprint-Using-Dialogue-Values)
+1. [Using with C++](Using-with-C--)
+2. [Example Blueprint - Using Dialogue Values](Example-Blueprint-Using-Dialogue-Values)
 
 # Community
 

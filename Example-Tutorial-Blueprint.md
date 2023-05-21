@@ -60,7 +60,7 @@ At the end the player character will be able to talk to our NPC, Mr. Cube and as
 # 2. Getting started
 
 - Create new project using the **Third Person Blueprint template project** with the name DlgExample.
-- Install plugin from marketplace / Get the plugin source from our repository ([Click HERE](/Getting-Started))
+- Install plugin from marketplace / Get the plugin source from our repository ([Click HERE](Getting-Started))
 
 # 3. Setting up an NPC and a Dialogue
 
