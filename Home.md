@@ -5,11 +5,11 @@
 ### [📖 Dialogue Manual](Dialogue-Manual)
 
 ### [📄 Example Tutorial](/Example-Tutorial-Blueprint)
-- **[🏢 Example Tutorial FINAL Project](http://bit.ly/NYDlgSystemExample)**
+- **[🏢 Example Tutorial FINAL Project](https://github.com/NotYetGames/NotYetDlgSystemExample)**
 
 ### [🎥 Video Tutorials](https://bit.ly/DlgSystemVideoTutorials)
 ### [💡 Tips and Frequent Issues](tips-and-frequent-issues)
-### [🐛 Patch Notes](http://bit.ly/DlgSystemPatchNotes2)
+### [🐛 Patch Notes](https://github.com/NotYetGames/DlgSystem/blob/master/Docs/CHANGELOG.md)
 ### [🛒 Marketplace](https://bit.ly/DlgMarketplace)
 
 ## Advanced

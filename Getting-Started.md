@@ -25,7 +25,7 @@ Then go to **Edit -> Plugins** and scroll down until you see the **Project Secti
 
 ### Compile the Plugin yourself
 
-ℹ️ NOTE: An [Example Project is here](http://bit.ly/NYDlgSystemExample)
+ℹ️ NOTE: An [Example Project is here](https://github.com/NotYetGames/NotYetDlgSystemExample)
 
 - Install [Visual Studio](https://visualstudio.microsoft.com/vs/)
 - Setup [Visual Studio for Unreal Engine](https://docs.unrealengine.com/en-US/Programming/Development/VisualStudioSetup/index.html)

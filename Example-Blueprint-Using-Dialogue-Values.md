@@ -9,7 +9,7 @@
   - [Implement `Modify...` functions](#implement-modify-functions)
 
 
-## ℹ️ NOTE: An example like here is implemented in the [Example Project](http://bit.ly/NYDlgSystemExample)
+## ℹ️ NOTE: An example like here is implemented in the [Example Project](https://github.com/NotYetGames/NotYetDlgSystemExample)
 
 ## 1. Ensure your Character implements the `DlgDialogueParticipant` interface
 
@@ -17,7 +17,7 @@
 
 ## 2. Create a Blueprint Struct
 
-ℹ️  An example struct `Dlg_Data_Struct` you can copy is also in the [Example Project](http://bit.ly/NYDlgSystemExample)
+ℹ️  An example struct `Dlg_Data_Struct` you can copy is also in the [Example Project](https://github.com/NotYetGames/NotYetDlgSystemExample)
 
 ### Copy the Struct from the Plugin Content
 
@@ -40,7 +40,7 @@
 
 ## 3. Implement Participant Interface Functions
 
-ℹ️  An example Blueprint `BP_ThirdPersonCharacter` you can copy/look at is also in the [Example Project](http://bit.ly/NYDlgSystemExample)
+ℹ️  An example Blueprint `BP_ThirdPersonCharacter` you can copy/look at is also in the [Example Project](https://github.com/NotYetGames/NotYetDlgSystemExample)
 
 ### Add a new variable with the name `DialogueDataStruct`, set the type to `DlgDataStruct` (or whatever your struct name is)
 

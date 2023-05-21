@@ -46,7 +46,7 @@
   - [a. Register Console Commands \& Clear History](#a-register-console-commands--clear-history)
 
 
-# ℹ️ NOTE: 🏢 The FINAL [Example Project is here](http://bit.ly/NYDlgSystemExample)
+# ℹ️ NOTE: 🏢 The FINAL [Example Project is here](https://github.com/NotYetGames/NotYetDlgSystemExample)
 # ℹ️ NOTE: 🎥 There is a video tutorial version [here in this playlist](https://bit.ly/DlgSystemVideoTutorials)
 
 # 1. Introduction
@@ -309,7 +309,7 @@ The UI will be composed from two widgets
 - `UI_DialogueOption` - Which is just a button with a text, this represents a dialogue option
 - `UI_Dialogue` - Which is the main UI widget that contains `Text`, `Participant Name` and the multiple ``UI_DialogueOption` options
 
-ℹ️  Example widgets `UI_DialogueOption` and `UI_Dialogue` you can copy/look at are in the [Example Project](http://bit.ly/NYDlgSystemExample)
+ℹ️  Example widgets `UI_DialogueOption` and `UI_Dialogue` you can copy/look at are in the [Example Project](https://github.com/NotYetGames/NotYetDlgSystemExample)
 
 ## a. Create the `UI_DialogueOption` Button Widget
 
