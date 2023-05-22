@@ -398,7 +398,7 @@ You can open the Dialogue editor settings via **Edit -> Project Settings -> Edit
 
 You can autoset namespaces for each dialogue files inside the Dialogue settings, then you can **File** -> **Save All Dialogues** to apply the changes.
 
-We use the unreal localization pipeline https://docs.unrealengine.com/en-US/Gameplay/Localization/index.html.
+We use the unreal localization pipeline https://docs.unrealengine.com/5.2/en-US/localizing-content-in-unreal-engine/.
 
 ### Twine
 
