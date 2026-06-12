@@ -400,7 +400,7 @@ You can autoset namespaces for each dialogue files inside the Dialogue settings,
 
 We use the unreal localization pipeline https://docs.unrealengine.com/5.2/en-US/localizing-content-in-unreal-engine/.
 
-### Twine
+### Twine (DEPRECATED/UNSUPPORTED)
 
 Download twine from [here](https://twinery.org/).
 
